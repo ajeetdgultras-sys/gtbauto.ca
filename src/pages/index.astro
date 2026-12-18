@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroCarousel from '../components/HeroCarousel.astro';
+import ServiceRibbon from '../components/ServiceRibbon.astro';
+import Icon from '../components/Icon.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import Brands from '../components/Brands.astro';
+import WhyChoose from '../components/WhyChoose.astro';
+import Booking from '../components/Booking.astro';
+import EuropeanCTA from '../components/EuropeanCTA.astro';
+import StatsStripe from '../components/StatsStripe.astro';
+import CareShowcase from '../components/CareShowcase.astro';
+import ServiceJourney from '../components/ServiceJourney.astro';
+import {articles,questions} from '../lib/content';
+
+---
+<Base>
+<HeroCarousel/>
+<ServiceRibbon/>
+<ServiceCards/>
+<StatsStripe/>
+<Brands/>
+<EuropeanCTA/>
+<WhyChoose/>
+<CareShowcase/>
+<ServiceJourney/>
+<section class="blog-section section homepage-blog" id="blog">
+<div class="shell">
+<div class="section-head" data-reveal><div><p class="eyebrow"><span></span> GTB AUTO resources</p><h2>Insights for the <em>road ahead.</em></h2><p class="section-sub">Practical automotive guides for Calgary drivers.</p></div><a class="button button-dark-outline" href="/blog/">View all articles</a></div>
+<div class="blog-grid">
+{articles.map((a,i)=><article class="blog-card" data-reveal style={'--reveal-delay:'+i*100+'ms'}><a href={'/blog/'+a.slug+'/'} class="blog-image"><img src={'/images/'+a.image+'.webp'} alt={a.title} width="450" height="260" loading="lazy"/></a><div class="blog-body"><p class="blog-category">{a.category}</p><h3><a href={'/blog/'+a.slug+'/'}>{a.title}</a></h3><p>{a.description}</p><a class="text-link" href={'/blog/'+a.slug+'/'}>Read article <Icon name="plus" size={17}/></a></div></article>)}
+</div>
+</div>
+</section>
+<section class="faq-section section" id="faq"><div class="shell faq-grid"><div data-reveal><p class="eyebrow"><span></span> Frequently asked questions</p><h2>How can we<br/><em>help you?</em></h2><p class="section-sub">Find out what to include when requesting service.</p><a class="text-link" href="#booking">Talk to GTB AUTO</a></div><div class="faq-list">{questions.map(([q,a],i)=><details data-reveal style={'--reveal-delay:'+(i*65)+'ms'}><summary>{q}<Icon name="plus" size={23}/></summary><p>{a}</p></details>)}</div></div></section>
+<Booking/>
+</Base>
+

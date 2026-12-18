@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import ServiceDeep from './ServiceDeep.astro';
+import {phoneHref,phoneDisplay,directionsUrl,fullAddress} from '../lib/business';
+const {data,service,book}=Astro.props;
+---
+<section class="section editorial-overview" id="overview">
+ <div class="shell editorial-split">
+  <div class="editorial-visual" data-reveal><img src={'/images/'+data.introImage+'.webp'} width="850" height="650" loading="lazy" alt={service.name+' automotive care illustration'}/><div class="editorial-badge"><strong>80</strong><span>YEARS IN<br/>BUSINESS</span></div><div class="editorial-location"><Icon name="pin" size={21}/> Calgary, Alberta</div></div>
+  <div data-reveal><p class="eyebrow"><span></span> GTB AUTO · {service.name}</p><h2>{data.introHeading}</h2>{data.intro.map((p:string)=><p class="editorial-paragraph">{p}</p>)}<div class="editorial-actions"><a href="#service-request-form" class="button">Request an appointment</a><a href={phoneHref} class="text-link">Call {phoneDisplay}</a></div></div>
+ </div>
+</section>
+<slot name="service-options"/>
+<section class="section editorial-guide" id="service-guide">
+ <div class="shell">
+  <div class="editorial-head" data-reveal><div><p class="eyebrow"><span></span> Your service guide</p><h2>{data.guideHeading}</h2></div><p>{data.guideIntro}</p></div>
+  <div class="editorial-guide-grid">{data.guide.map((g:any,i:number)=><article class="editorial-guide-card" data-reveal style={'--reveal-delay:'+i*70+'ms'}><span class="guide-icon"><Icon name={['diagnostic','calendar','shield','car'][i]} size={27}/></span><h3>{g.title}</h3><p>{g.body}</p></article>)}</div>
+  <div class="editorial-quote" data-reveal><div><p class="eyebrow light"><span></span> Request a tailored quote</p><h2>{data.costHeading}</h2><p>{data.cost}</p><a class="button" href="#service-request-form">Request a quote</a></div><div class="quote-factors"><h3>What affects your estimate</h3>{data.costFactors.map((f:string)=><div><Icon name="check" size={20}/>{f}</div>)}</div></div>
+ </div>
+</section>
+<ServiceDeep slug={service.slug} showFit={false}/>
+<section class="section editorial-local" id="calgary-service">
+ <div class="shell local-editorial-grid">
+ <div data-reveal><p class="eyebrow"><span></span> South Calgary · Macleod Trail SE</p><h2>{data.localHeading}</h2><p class="editorial-paragraph">{data.local}</p><a href={directionsUrl} target="_blank" rel="noopener" class="text-link">Get directions to GTB AUTO</a></div>
+ <div class="local-editorial-card" data-reveal><Icon name="pin" size={31}/><h3>Visit GTB AUTO</h3><address>{fullAddress}</address><a href={phoneHref} class="local-editorial-phone">{phoneDisplay}</a><a href="/contact/" class="button button-dark-outline">Contact &amp; location</a></div>
+ </div>
+</section>
+<section class="section editorial-faq" id="service-faq">
+ <div class="shell editorial-faq-grid"><div data-reveal><p class="eyebrow"><span></span> {service.name} FAQs</p><h2>Questions before you book?</h2><p>Contact the Calgary team for a quote based on your specific vehicle.</p><a href={phoneHref} class="button dark-button">Call {phoneDisplay}</a></div>
+ <div class="faq-list">{data.faqs.map(([q,a]:string[])=><details><summary>{q}<Icon name="plus" size={22}/></summary><p>{a}</p></details>)}</div></div>
+</section>
+<section class="editorial-resources"><div class="shell"><div><h2>Helpful car care resources</h2><p>Plan the next step for your vehicle.</p></div><div>{data.resources.map((r:any)=><a href={r.href}><span>{r.label}</span><Icon name="plus" size={17}/></a>)}</div></div></section>

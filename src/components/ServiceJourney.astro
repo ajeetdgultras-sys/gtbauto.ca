@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+import {directionsUrl} from '../lib/business';
+const stages=[
+ {icon:'car',title:'Choose your service',text:'Pick European maintenance, detailing, washing, repairs or tires.'},
+ {icon:'diagnostic',title:'Tell us about your vehicle',text:'Include its make, model, year and what you need help with.'},
+ {icon:'calendar',title:'Plan your visit',text:'Confirm the service scope and availability before bringing your car to GTB AUTO.'}
+];
+---
+<section class="journey" id="service-process">
+ <div class="shell journey-layout">
+  <div class="journey-intro" data-reveal>
+   <p class="eyebrow light"><span></span> Your service journey</p><h2>From request<br/>to <em>road ready.</em></h2>
+   <p>One Calgary location, five automotive services. Start with a simple service inquiry and we'll discuss what works for your vehicle.</p>
+   <a class="button" href="/book-appointment/"><Icon name="calendar" size={19}/> Request an appointment</a>
+   <a class="journey-location" href={directionsUrl} target="_blank" rel="noopener"><Icon name="pin" size={18}/> 7330 Macleod Trl SE, Calgary</a>
+  </div>
+  <div class="journey-path">
+   {stages.map((s,i)=><article class="journey-stage" data-reveal style={'--reveal-delay:'+i*150+'ms'}>
+    <div class="journey-marker"><span>{i+1}</span><Icon name={s.icon} size={27}/></div>
+    <div><h3>{s.title}</h3><p>{s.text}</p></div>
+   </article>)}
+  </div>
+ </div>
+</section>
+<style>
+.journey{background:radial-gradient(ellipse at 0% 110%,#493022 0%,#23272a 46%,#1a1e21 100%);color:white;position:relative;isolation:isolate;overflow:hidden;padding:67px 0}
+.journey::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.45;background:repeating-linear-gradient(116deg,transparent 0 80px,#ffffff08 80px 81px,transparent 81px 127px);mask-image:linear-gradient(90deg,#000,transparent 65%)}
+.journey::after{content:"";position:absolute;left:-48px;bottom:-35px;width:105px;height:190px;background:linear-gradient(145deg,#9b300d,#ee672d);transform:skew(-25deg);z-index:-1}
+.journey-layout{display:grid;grid-template-columns:.93fr 1.07fr;gap:clamp(38px,6vw,105px);align-items:center}
+.journey-intro h2{font-size:clamp(2.7rem,4.7vw,4.35rem);line-height:1.05;letter-spacing:-.045em}.journey-intro h2 em{color:#ff8050}.journey-intro>p:not(.eyebrow){font-size:1.08rem;color:#e1e4e5;line-height:1.65;margin-top:18px;max-width:445px}.journey-intro .button{margin-top:25px}.journey-location{margin-top:16px;display:flex;align-items:center;gap:7px;color:#e4e6e8;font-size:.9rem}.journey-location :global(svg){color:#ff8654;flex:none}.journey-location:hover{color:#ff986b}
+.journey-path{position:relative;display:grid;gap:19px}.journey-path::before{content:"";position:absolute;left:31px;top:34px;bottom:34px;width:2px;background:#75513e}
+.journey-stage{position:relative;display:grid;grid-template-columns:64px 1fr;align-items:center;gap:20px;padding:14px 15px 14px 0;border-bottom:1px solid #ffffff22}.journey-stage:last-child{border-bottom:0}.journey-marker{position:relative;width:64px;height:64px;display:grid;place-items:center;background:#262d31;color:#ff8a56;border:1px solid #d76a39;box-shadow:0 0 0 5px #202426;border-radius:2px}.journey-marker span{position:absolute;top:-7px;right:-8px;width:22px;height:22px;background:var(--orange-deep);display:grid;place-items:center;color:white;font-size:.75rem;font-weight:700;border-radius:50%}
+.journey-stage h3{font-size:1.45rem;color:white;letter-spacing:-.025em;margin-bottom:7px}.journey-stage p{color:#c9ced2;font-size:.97rem;line-height:1.55;max-width:430px}.journey-stage:hover .journey-marker{background:#c8400c;color:white;transition:background .2s,color .2s}
+@media(max-width:760px){.journey{padding:48px 0}.journey-layout{grid-template-columns:1fr;gap:30px}.journey-intro h2{font-size:3rem}.journey-stage{gap:15px}.journey-path{gap:10px}.journey-stage h3{font-size:1.3rem}}
+</style>

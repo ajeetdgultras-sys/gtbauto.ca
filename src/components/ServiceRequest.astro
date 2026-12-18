@@ -1,0 +1,67 @@
+---
+import Icon from './Icon.astro';
+import {services} from '../lib/content';
+import {detailingServices} from '../lib/detailing';
+import {phoneHref,phoneDisplay,email,bookService} from '../lib/business';
+const {selected='',detail='',topic=''}=Astro.props;
+---
+<aside class="quick-request" id="service-request-form" aria-label="Request an appointment">
+ <div class="quick-request-heading"><span class="quick-request-icon"><Icon name="calendar" size={25}/></span><div><h2>Request a service</h2><p>Tell us what your vehicle needs.</p></div></div>
+ <form data-quick-request method="post" action="/book-appointment/" data-email={email} data-topic={topic}>
+  <div class="quick-fields">
+   <label>Name<input name="name" autocomplete="name" required maxlength="100" placeholder="Full name"/></label>
+   <label>Phone<input type="tel" name="phone" autocomplete="tel" required maxlength="30" placeholder="(403) 555-0100"/></label>
+   <label>Email<input type="email" name="email" autocomplete="email" required maxlength="150" placeholder="Your email"/></label>
+   <label>Vehicle<input name="vehicle" required maxlength="120" placeholder="Year, make and model"/></label>
+   <label class="quick-wide">Service<select name="service" required><option value="">Choose your service</option>{services.map(s=><option value={s.name} selected={s.name===selected}>{s.name}</option>)}<option value="Other / not sure">Not sure yet</option></select></label>
+   <label class="quick-wide" data-quick-detail hidden={selected!=='Car Detailing'}>Detailing treatment<select name="detail" disabled={selected!=='Car Detailing'}><option value="">Choose treatment (optional)</option>{detailingServices.map(d=><option value={d.name} selected={d.name===detail}>{d.name}</option>)}</select></label>
+   <details class="quick-wide quick-notes"><summary>Add notes (optional)</summary><label><span class="sr-only">Service notes</span><textarea name="notes" rows="2" maxlength="900" placeholder="Your concern or preferred appointment"></textarea></label></details>
+  </div>
+  <button class="button quick-submit" type="submit">Prepare appointment request</button>
+  <p class="quick-note">Review and send through your email app. No information is sent automatically.</p>
+  <div class="quick-result" hidden role="status" tabindex="-1"><strong>Your request is ready.</strong><p>Open the email draft to review and send your request. We’ll confirm availability.</p><a data-quick-mail class="button" href={'mailto:'+email}>Open email draft</a></div>
+ </form>
+ <noscript><p><a href={'mailto:'+email}>Email GTB AUTO</a> or call to request your appointment.</p></noscript>
+ <div class="quick-bottom"><a href={phoneHref}><Icon name="phone" size={18}/> {phoneDisplay}</a><a href={selected?bookService(selected,detail):'/book-appointment/'}>Full booking form</a></div>
+</aside>
+<script>
+document.querySelectorAll<HTMLFormElement>('[data-quick-request]').forEach(form=>{
+ const service=form.elements.namedItem('service') as HTMLSelectElement;
+ const detail=form.elements.namedItem('detail') as HTMLSelectElement;
+ const detailWrap=form.querySelector<HTMLElement>('[data-quick-detail]')!;
+ const result=form.querySelector<HTMLElement>('.quick-result')!;
+ const mail=form.querySelector<HTMLAnchorElement>('[data-quick-mail]')!;
+ function sync(){const show=service.value==='Car Detailing';detailWrap.hidden=!show;detail.disabled=!show;}
+ sync();service.addEventListener('change',sync);
+ form.addEventListener('input',()=>{result.hidden=true});
+ form.addEventListener('submit',e=>{
+  e.preventDefault(); if(!form.reportValidity())return;
+  const data=new FormData(form), get=(key:string)=>String(data.get(key)||'');
+  const body=['GTB AUTO service request','Name: '+get('name'),'Phone: '+get('phone'),'Email: '+get('email'),'Vehicle: '+get('vehicle'),'Service: '+get('service'),...(get('detail')?['Detailing: '+get('detail')]:[]),...(form.dataset.topic?['Requested page: '+form.dataset.topic]:[]),'Notes: '+(get('notes')||'None'),'Please confirm service scope and appointment availability.'].join('\r\n');
+  mail.href='mailto:'+form.dataset.email+'?subject='+encodeURIComponent('GTB AUTO service request – '+get('service'))+'&body='+encodeURIComponent(body);
+  result.hidden=false;result.focus({preventScroll:true});
+ });
+});
+</script>
+<style>
+.quick-request{color:var(--ink);background:#fff;border-top:4px solid var(--orange);box-shadow:0 20px 50px #0b111a55;padding:21px 24px 16px;min-width:0;position:relative;z-index:2;width:100%}
+.quick-request-heading{display:flex;gap:13px;align-items:center;padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid #dce0e2}
+.quick-request-heading h2{font-size:clamp(1.45rem,1.85vw,1.85rem);line-height:1.1;letter-spacing:-.045em}
+.quick-request-heading p{font-size:.9rem;margin-top:5px;color:#59636e}
+.quick-request-icon{width:43px;height:43px;background:#f9e1d5;color:#bd3a0b;display:grid;place-items:center;flex:none}
+.quick-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.quick-fields label{font-size:.875rem;font-weight:700;line-height:1.3;min-width:0}
+.quick-fields label span{font-weight:400;color:#69737b}
+.quick-fields .quick-wide{grid-column:1/-1}
+.quick-fields label[hidden],.quick-result[hidden]{display:none}
+.quick-fields :is(input,select,textarea){margin-top:5px;width:100%;display:block;background:#f5f6f7;border:1px solid #cdd3d6;border-radius:2px;color:var(--ink);font-size:.94rem;line-height:1.4;padding:9px 10px;min-height:44px}
+.quick-fields textarea{resize:vertical;min-height:54px}.quick-notes summary{color:#a73109;font-weight:700;font-size:.83rem;cursor:pointer;padding:3px 0}.quick-notes textarea{margin-top:8px}.quick-notes summary:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+.quick-submit{width:100%;margin-top:14px;min-height:45px;font-size:.93rem;padding:12px}
+.quick-note{font-size:.8rem;line-height:1.45;color:#5f6870;margin:10px 0 0}
+.quick-bottom{border-top:1px solid #dce0e2;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;padding-top:12px;font-size:.8rem;flex-wrap:wrap}
+.quick-bottom a{color:#a73109;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.quick-bottom a:hover{text-decoration:underline}
+.quick-result{background:#f3f4f5;border-left:3px solid var(--orange);padding:12px;margin-top:12px;font-size:.9rem}.quick-result p{margin:5px 0 10px;line-height:1.5}.quick-result .button{min-height:40px;width:100%;font-size:.9rem}
+@media(max-width:480px){.quick-request{padding:18px 16px}.quick-fields :is(input,textarea,select){font-size:1rem}}
+@media(max-width:370px){.quick-fields{grid-template-columns:1fr}.quick-fields .quick-wide{grid-column:1/-1}.quick-request{padding-inline:14px}}
+</style>

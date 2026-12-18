@@ -1,0 +1,153 @@
+---
+import Icon from './Icon.astro';
+import {services} from '../lib/content';
+const art=[
+  {image:'diagnostics',alt:'Technician using diagnostic equipment beside a performance car brake assembly',detail:'Diagnostics · Maintenance · Repairs'},
+  {image:'detailing',alt:'Detailer polishing premium blue automotive paintwork',detail:'Interior · Exterior · Paint finish'},
+  {image:'washing',alt:'Vehicle being hand washed in a professional wash bay',detail:'Exterior wash · Road grime removal'},
+  {image:'repair',alt:'Automotive technician inspecting a European engine',detail:'Mechanical · Brakes · Suspension'},
+  {image:'tires',alt:'Performance wheels and winter tires in an automotive workshop',detail:'Seasonal changes · Tire & wheel care'}
+];
+---
+<section class="services-section service-showcase section" id="services" aria-label="Automotive services in Calgary">
+  <div class="shell">
+    <div class="section-head showcase-head" data-reveal>
+      <div><p class="eyebrow"><span></span> Complete automotive care</p><h2>Expert car care.<br/><em>Right here in Calgary.</em></h2></div>
+      <p class="section-sub">European car specialists, detailing, car washing, auto repair and tires. Find the care that suits your vehicle.</p>
+    </div>
+    <div class="showcase-toolbar"><div class="showcase-current"><span class="showcase-index" data-service-index>01 / 05</span><span data-service-title>European Car Specialists</span><span class="showcase-progress" aria-hidden="true"><i></i></span></div>
+      <div class="showcase-controls" aria-label="Service carousel controls">
+        <button type="button" class="showcase-control" data-service-prev aria-label="Previous services"><Icon name="chevron" size={20}/></button>
+
+        <button type="button" class="showcase-control" data-service-next aria-label="Next services"><Icon name="chevron" size={20}/></button>
+      </div>
+    </div>
+    <div class="showcase-viewport"><div class="showcase-track" data-service-track aria-label="Explore five automotive services">
+      {services.map((s,i)=><article data-service-card={i} data-service-name={s.name} class:list={['showcase-card',{'showcase-featured':i===0}]}>
+        <a class="showcase-link" href={'/services/'+s.slug+'/'} aria-label={s.name+' in Calgary'}>
+          <img class="showcase-photo" src={'/images/'+art[i].image+'.webp'} alt={art[i].alt} loading="lazy" width="766" height={i===0?510:340}/>
+          <div class="showcase-shade"></div>
+          <div class="showcase-icon"><Icon name={s.icon} size={29}/></div>
+          <div class="showcase-content">
+            <h3>{s.name}</h3>
+            <p class="showcase-detail">{art[i].detail}</p>
+            <p class="showcase-description">{s.description}</p>
+            <span class="showcase-cta">Explore service <Icon name="plus" size={17}/></span>
+          </div>
+        </a>
+      </article>)}
+    </div></div>
+    <nav class="showcase-links" aria-label="All Calgary automotive services">
+      {services.map(s=><a href={'/services/'+s.slug+'/'}>{s.name}</a>)}
+    </nav>
+    <div class="showcase-footer">
+      <div><strong>Not sure which service you need?</strong><p>Tell us about your vehicle and we’ll help you find the right next step.</p></div>
+      <a href="/book-appointment/" class="button">Request an appointment <Icon name="calendar" size={18}/></a>
+    </div>
+  </div>
+</section>
+<script>
+import {reduceMotion,onMotionChange} from "../lib/motion";
+const root=document.querySelector<HTMLElement>('.service-showcase')!;
+const track=root.querySelector<HTMLElement>('[data-service-track]')!;
+const viewport=root.querySelector<HTMLElement>('.showcase-viewport')!;
+const prev=root.querySelector<HTMLButtonElement>('[data-service-prev]')!;
+const next=root.querySelector<HTMLButtonElement>('[data-service-next]')!;
+let visible=false,focused=false,moving=false,timer=0,touchX=0,touchY=0;
+const delay=3700;
+const step=()=>{const card=track.firstElementChild as HTMLElement;return card.getBoundingClientRect().width+(parseFloat(getComputedStyle(track).gap)||0)};
+const canPlay=()=>!reduceMotion()&&visible&&!focused&&!document.hidden&&!moving;
+const update=()=>{
+  const cards=Array.from(track.querySelectorAll<HTMLElement>('[data-service-card]'));
+  const count=Math.max(1,Math.floor((viewport.clientWidth+(parseFloat(getComputedStyle(track).gap)||0)+2)/step()));
+  cards.forEach((card,i)=>{card.inert=i>=count;card.setAttribute('aria-hidden',String(i>=count));card.classList.toggle('showcase-featured',i===0)});
+  const first=cards[0];root.querySelector('[data-service-index]')!.textContent=String(Number(first.dataset.serviceCard)+1).padStart(2,'0')+' / 05';root.querySelector('[data-service-title]')!.textContent=first.dataset.serviceName!;
+  root.querySelectorAll('.showcase-links a').forEach((a,i)=>a.classList.toggle('is-current',i===Number(first.dataset.serviceCard)));
+};
+const schedule=()=>{
+  window.clearTimeout(timer);root.classList.remove('services-playing');
+  if(!canPlay())return;
+  void root.offsetWidth;root.classList.add('services-playing');
+  timer=window.setTimeout(()=>move(1),delay);
+};
+function move(dir:number){
+  if(moving)return;
+  if(track.contains(document.activeElement)){(dir>0?next:prev).focus({preventScroll:true});focused=false;}
+  window.clearTimeout(timer);root.classList.remove('services-playing');moving=true;
+  const distance=step();
+  track.style.transition='none';
+  if(dir<0){track.prepend(track.lastElementChild!);track.style.transform='translate3d('+(-distance)+'px,0,0)'}
+  const settle=()=>{
+    track.style.transition='none';
+    if(dir>0)track.append(track.firstElementChild!);
+    track.style.transform='translate3d(0,0,0)';moving=false;
+    update();schedule();
+  };
+  if(reduceMotion()){settle();return;}
+  void track.offsetWidth;
+  track.style.transition='transform .62s cubic-bezier(.2,.75,.24,1)';
+  track.style.transform='translate3d('+(dir>0?-distance:0)+'px,0,0)';
+  window.setTimeout(settle,640);
+}
+root.classList.add('services-enhanced'); update();
+prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
+track.addEventListener('focusin',()=>{focused=true;schedule()});
+track.addEventListener('focusout',()=>{window.setTimeout(()=>{focused=track.contains(document.activeElement);schedule()},0)});
+viewport.addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;window.clearTimeout(timer)},{passive:true});
+viewport.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1);else schedule()},{passive:true});
+viewport.addEventListener('touchcancel',schedule,{passive:true});
+document.addEventListener('visibilitychange',schedule);
+onMotionChange(schedule);
+window.addEventListener('resize',()=>{if(!moving)update()});
+if('IntersectionObserver' in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule()},{threshold:.15}).observe(viewport)}else visible=true;
+schedule();
+</script>
+<style>
+  .service-showcase{padding-block:68px 56px;background:#f4f4f3}
+  .service-showcase::after{display:none}
+  .showcase-head{align-items:flex-end;gap:38px;margin-bottom:12px}
+  .showcase-head .section-sub{max-width:435px;margin:0 0 3px;font-size:1.04rem;line-height:1.55}
+  .showcase-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+  .showcase-current{display:flex;align-items:center;gap:12px;font-size:.92rem;font-weight:700;color:var(--ink);min-width:0}
+  .showcase-index{font-family:Barlow,Arial,sans-serif;font-size:1.2rem;color:var(--orange-deep);white-space:nowrap}
+  .showcase-progress{width:90px;height:3px;background:#ddd;overflow:hidden;flex:none}.showcase-progress i{display:block;height:100%;width:100%;background:var(--orange);transform-origin:left;transform:scaleX(0)}
+  .services-playing .showcase-progress i{animation:service-count 3.7s linear forwards}@keyframes service-count{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .showcase-viewport{position:relative;overflow:hidden}
+  .services-enhanced .showcase-track{overflow:visible;scroll-snap-type:none;touch-action:pan-y;will-change:transform}
+  .services-enhanced .showcase-links a.is-current{color:var(--orange-deep);box-shadow:inset 0 -3px var(--orange);background:#fff8f4}
+  @media(max-width:640px){.showcase-progress{display:none}.showcase-current{font-size:.79rem;gap:7px}.showcase-index{font-size:1rem}.showcase-controls{flex:none}}
+  .showcase-controls{display:flex;gap:6px}
+  .showcase-control{width:40px;height:40px;display:grid;place-items:center;background:white;border:1px solid #d3d5d7;color:var(--ink);font-weight:700}
+  .showcase-control:hover{color:white;background:var(--orange-deep);border-color:var(--orange-deep)}
+  .showcase-control[data-service-prev] :global(svg){transform:rotate(180deg)}
+  .showcase-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:10px}
+  .showcase-track::-webkit-scrollbar{display:none}
+  .showcase-card{background:var(--ink);min-width:0;flex:0 0 calc((100% - 28px)/3);height:420px;position:relative;overflow:hidden;scroll-snap-align:start}
+  .showcase-link{position:relative;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden;width:100%;height:100%;color:white;padding:25px}
+  .showcase-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 34%;z-index:-3;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .showcase-featured .showcase-photo{object-position:58% center}
+  .showcase-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(0deg,#111619 0%,#121719f8 17%,#161b1ee7 31%,#13191b76 51%,#151b1d10 78%)}
+  .showcase-icon{position:absolute;top:20px;left:23px;width:51px;height:51px;display:grid;place-items:center;color:#fff;background:var(--orange-deep);border-bottom:2px solid #ff965d;clip-path:polygon(0 0,100% 0,100% 78%,80% 100%,0 100%)}
+  .showcase-content{width:100%;min-width:0}
+  .showcase-content h3{font-size:clamp(1.65rem,2.0vw,2rem);line-height:1.12;color:#fff;margin:0 0 9px;letter-spacing:-.04em}
+  .showcase-detail{font-size:.9rem;color:#eceeef;line-height:1.42;font-weight:700}
+  .showcase-description{color:#d9dddf;font-size:1rem;line-height:1.5;margin-top:12px;max-width:360px}
+  .showcase-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.91rem;font-weight:700;padding-top:15px;margin-top:16px;border-top:1px solid #e4e8eb55;transition:color .2s}
+  .showcase-cta svg{color:#ff8146;flex:none}
+  .showcase-link::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:4px;background:var(--orange);transform:scaleX(.18);transform-origin:left;transition:transform .32s}
+  .showcase-featured .showcase-link::after{transform:scaleX(1)}
+  .showcase-link:hover .showcase-photo,.showcase-link:focus-visible .showcase-photo{transform:scale(1.055)}
+  .showcase-link:hover .showcase-cta{color:#ff965d}
+  .showcase-link:hover::after,.showcase-link:focus-visible::after{transform:scaleX(1)}
+  .showcase-link:focus-visible{outline-offset:-5px}
+  .showcase-links{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#d3d5d7;margin-top:13px;border-block:1px solid #d3d5d7}
+  .showcase-links a{background:#fff;padding:14px 12px;font-size:.88rem;text-align:center;font-weight:700}
+  .showcase-links a:hover{color:var(--orange-deep);background:#fff8f4}
+  .showcase-footer{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-top:15px;padding:20px 25px;background:#e7e8e8;border-left:4px solid var(--orange)}
+  .showcase-footer strong{font-size:1.02rem}
+  .showcase-footer p{font-size:.94rem;color:#62676d;margin-top:2px}
+  .showcase-footer .button{flex:none}
+  @media(max-width:900px){.showcase-card{flex-basis:calc((100% - 14px)/2)}.showcase-head{align-items:flex-start;flex-direction:column;gap:14px}.showcase-head .section-sub{max-width:100%}.showcase-links{display:flex;flex-wrap:wrap}.showcase-links a{flex:1;min-width:130px}}
+  @media(max-width:560px){.service-showcase{padding-block:30px 36px}.showcase-track{gap:11px}.showcase-card{flex-basis:100%;height:375px}.showcase-link{padding:21px}.showcase-content h3{font-size:1.7rem}.showcase-head{margin-bottom:10px;gap:10px}.showcase-head .section-sub{font-size:.96rem;line-height:1.5}.showcase-control{width:44px;height:44px}.showcase-footer{flex-direction:column;align-items:stretch;padding:19px 17px}.showcase-footer .button{width:100%}}
+  @media(prefers-reduced-motion:reduce){.showcase-photo,.showcase-link::after{transition:none}}
+</style>

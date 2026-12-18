@@ -1,0 +1,82 @@
+---
+import Icon from './Icon.astro';
+import {services} from '../lib/content';
+import {detailingServices} from '../lib/detailing';
+const metrics=[{value:80,label:'Years in business',icon:'shield'},{value:services.length,label:'Automotive services',icon:'wrench'},{value:detailingServices.length,label:'Detailing treatments',icon:'sparkles'}];
+---
+<section class="gtb-impact" id="statistics" aria-labelledby="stats-title">
+  <div class="shell impact-inner">
+    <div class="impact-intro">
+      <h2 id="stats-title">GTB AUTO <span>in figures.</span></h2>
+
+    </div>
+    <div class="impact-metrics">
+      {metrics.map((m,i)=><div class="impact-metric" style={'--stat-delay:'+i*130+'ms'}>
+        <span class="impact-icon"><Icon name={m.icon} size={28}/></span>
+        <div><strong class="impact-number" aria-label={m.value.toLocaleString('en-CA')}><span aria-hidden="true" data-count={m.value}>{m.value.toLocaleString('en-CA')}</span></strong><p>{m.label}</p></div>
+        <span class="impact-underline" aria-hidden="true"></span>
+      </div>)}
+    </div>
+  </div>
+</section>
+<style>
+.gtb-impact{background:linear-gradient(108deg,#9e2a06 0%,#bc390b 31%,#d84b14 100%);position:relative;color:#fff;overflow:hidden;isolation:isolate;border-top:4px solid #ef7e48}
+.gtb-impact::after{content:"";position:absolute;right:-70px;top:-20px;bottom:-20px;width:210px;z-index:-1;background:repeating-linear-gradient(118deg,transparent 0 35px,#ffffff16 35px 41px,transparent 41px 56px)}
+.impact-inner{display:grid;grid-template-columns:minmax(182px,.72fr) minmax(0,3fr);align-items:stretch;padding-block:29px;gap:30px}
+.impact-intro{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;border-right:1px solid #ffffff63;padding-right:24px}
+.impact-intro h2 span{display:block}.impact-intro h2{font-size:clamp(1.85rem,2.6vw,2.65rem);color:white;line-height:1.02;letter-spacing:-.035em}
+.impact-intro>p{font-size:.79rem;color:#fff6f0;margin-top:10px;line-height:1.35}
+.impact-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:center}
+.impact-metric{position:relative;display:flex;align-items:center;gap:14px;min-width:0;padding:12px 12px 19px 5px;}
+.impact-icon{height:54px;width:54px;flex:none;display:grid;place-items:center;border:1px solid #fff6;background:#ffffff18;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);}
+.impact-number{display:block;font:700 clamp(3.1rem,4.55vw,4.85rem)/.98 Barlow,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.022em;white-space:nowrap;color:white}
+.impact-plus{font-size:.68em;margin-left:2px}
+.impact-metric p{color:white;font-size:.92rem;font-weight:700;line-height:1.35;margin-top:6px}
+.impact-underline{position:absolute;bottom:1px;left:5px;width:calc(100% - 15px);height:2px;background:#ffffff4d;overflow:hidden}
+.impact-underline::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
+.gtb-impact.is-counting .impact-underline::after{animation:impact-fill 2.25s cubic-bezier(.18,.7,.25,1) var(--stat-delay) both}
+@keyframes impact-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:1050px){.impact-inner{gap:18px;grid-template-columns:1fr}.impact-intro{padding-right:0;padding-bottom:17px;border-right:0;border-bottom:1px solid #ffffff60;flex-direction:row;align-items:center;justify-content:flex-start;gap:20px}.impact-intro h2 span{display:inline}.impact-intro>p{margin-top:0}.impact-metrics{gap:13px}.impact-icon{width:46px;height:46px}}
+@media(max-width:640px){
+  .impact-inner{padding-block:21px 18px;gap:14px}
+  .impact-intro{padding-bottom:13px;gap:0}
+  .impact-intro h2{font-size:clamp(1.32rem,5.8vw,1.8rem);line-height:1.15}
+  .impact-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:stretch}
+  .impact-metric{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:4px 5px 14px;text-align:center;border-right:1px solid #ffffff40}
+  .impact-metric:last-child{border-right:0}
+  .impact-icon{width:37px;height:37px}
+  .impact-icon :global(svg){width:22px;height:22px}
+  .impact-number{font-size:clamp(2.05rem,9vw,3rem)}
+  .impact-metric p{font-size:clamp(.79rem,3.15vw,.91rem);line-height:1.27;margin-top:5px;overflow-wrap:normal}
+  .impact-underline{left:10%;width:80%;bottom:1px}
+}
+</style>
+<script>
+import {reduceMotion,onMotionChange} from "../lib/motion";
+const stats=document.querySelector<HTMLElement>('.gtb-impact');
+if(stats){
+  const items=[...stats.querySelectorAll<HTMLElement>('[data-count]')];
+  let frame=0,inside=false;
+  const final=()=>{items.forEach(el=>el.textContent=Number(el.dataset.count).toLocaleString('en-CA'))};
+  const play=()=>{
+    if(reduceMotion()){final();return}
+    if(frame)cancelAnimationFrame(frame);
+    stats.classList.remove('is-counting');
+    items.forEach(el=>el.textContent='0');
+    // Restart the accent progress transitions without relying on an initial CSS state.
+    void stats.offsetWidth;stats.classList.add('is-counting');
+    const start=performance.now();const tick=(time:number)=>{
+      let done=true;
+      items.forEach((el,i)=>{const progress=Math.max(0,Math.min(1,(time-start-i*130)/2250));if(progress<1)done=false;el.textContent=Math.round(Number(el.dataset.count)*(1-Math.pow(1-progress,2.7))).toLocaleString('en-CA')});
+      if(!done)frame=requestAnimationFrame(tick);else{frame=0;final()}
+    };frame=requestAnimationFrame(tick);
+  };
+  const check=()=>{const box=stats.getBoundingClientRect();const isVisible=box.top<window.innerHeight*.94&&box.bottom>window.innerHeight*.06;
+    if(isVisible&&!inside)play();inside=isVisible;
+  };
+  window.addEventListener('scroll',check,{passive:true});
+  window.addEventListener('resize',check);
+  onMotionChange(()=>{if(reduceMotion()){if(frame)cancelAnimationFrame(frame);frame=0;final();stats.classList.remove('is-counting')}});
+  check();
+}
+</script>

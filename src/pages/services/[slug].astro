@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceVisualCards from '../../components/ServiceVisualCards.astro';
+import ServiceOptions from '../../components/ServiceOptions.astro';
+import ServiceEditorial from '../../components/ServiceEditorial.astro';
+import ServiceJump from '../../components/ServiceJump.astro';
+import ServiceMarques from '../../components/ServiceMarques.astro';
+import DetailingGrid from '../../components/DetailingGrid.astro';
+import {services} from '../../lib/content';
+import {serviceExtras} from '../../lib/service-extras';
+import {editorial} from '../../lib/service-editorial';
+import {bookService} from '../../lib/business';
+export const getStaticPaths=()=>services.map(service=>({params:{slug:service.slug},props:{service}}));
+const {service}=Astro.props;
+const extra=serviceExtras[service.slug];
+const data=editorial[service.slug];
+const european=service.slug==='european-car-specialists-calgary';
+const detailing=service.slug==='car-detailing-calgary';
+const related=services.filter(s=>s.slug!==service.slug);
+const bookLink=bookService(service.name);
+const breadcrumbs=[{label:'Services',href:'/services/'},{label:service.name}];
+const jumps=[{label:'Overview',href:'#overview'},{label:'Service options',href:detailing?'#detailing-services':'#service-options'},...(european?[{label:'European makes',href:'#brands'}]:[]),{label:'Service guide',href:'#service-guide'},{label:'Process',href:'#service-process'},{label:'Location',href:'#calgary-service'},{label:'FAQs',href:'#service-faq'}];
+---
+<Base title={data.title} description={data.description} active={european?'european':'services'} breadcrumbs={breadcrumbs} serviceName={service.name} serviceDescription={data.description} seoImage={service.banner}>
+<PageHero title={data.heading} accent={data.accent} description={data.description} image={service.banner} breadcrumbs={breadcrumbs} requestForm={true} selected={service.name} topic={service.name} features={data.features} href="#service-request-form" cta="Request an appointment" secondary="Explore services" secondaryHref={detailing?'#detailing-services':'#service-options'}/>
+<ServiceJump links={jumps}/>
+<ServiceEditorial data={data} service={service} book={bookLink}>
+ <Fragment slot="service-options">
+  {detailing?<DetailingGrid heading={data.optionsHeading} intro={data.optionsIntro}/>:<ServiceOptions parent={service.slug} service={service} extra={extra} heading={data.optionsHeading} intro={data.optionsIntro}/>}
+  {european&&<ServiceMarques/>}
+ </Fragment>
+</ServiceEditorial>
+<ServiceVisualCards id="related-services" eyebrow="More services at GTB AUTO" heading="Complete care for your vehicle." intro="Find the other dedicated automotive services at our Calgary location." cards={related.map(s=>({title:s.name,body:s.description,image:s.image,href:'/services/'+s.slug+'/',icon:s.icon}))} carousel={true} link="/services/" linkLabel="View all services"/>
+</Base>

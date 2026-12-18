@@ -1,0 +1,5 @@
+---
+import Icon from './Icon.astro';
+const {steps=[{icon:'car',title:'Tell us about your vehicle',body:'Share the year, make, model and the service you need.'},{icon:'diagnostic',title:'Confirm the right scope',body:'Discuss your concerns, suitability, quote and availability before proceeding.'},{icon:'calendar',title:'Arrange your visit',body:'Agree an appointment time and visit our Macleod Trail SE Calgary location.'}]}=Astro.props;
+---
+<section class="section service-guide-section" id="service-process"><div class="shell"><div class="section-head" data-reveal><div><p class="eyebrow"><span></span> Your GTB AUTO appointment</p><h2>What to expect <em>when you book.</em></h2></div></div><div class="service-guide-grid">{steps.map((s:any,i:number)=><article class="service-guide" data-reveal style={'--reveal-delay:'+i*95+'ms'}><Icon name={s.icon} size={34}/><h3>{s.title}</h3><p>{s.body}</p></article>)}</div></div></section>

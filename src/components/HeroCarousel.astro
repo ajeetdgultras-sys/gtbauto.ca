@@ -1,0 +1,150 @@
+---
+import {services} from '../lib/content';
+import * as recent from 'simple-icons';
+import * as legacy from 'simple-icons-legacy';
+const wheelBrands=['Audi','Bmw','Mercedes','Volkswagen','Porsche','Volvo'].map(key=>(recent as any)['si'+key]||(legacy as any)['si'+key]);
+const slides=[
+ {key:'european',label:'European specialists',headline:['European auto care','in Calgary.'],description:'Vehicle-specific care, diagnostics and maintenance for European cars in Calgary.',features:['Diagnostics','Scheduled maintenance','Mechanical repairs'],alt:'Metallic European performance sedan in a modern automotive workshop with the Calgary skyline'},
+ {key:'detailing',label:'Car detailing',headline:['Refined finish.','Every detail.'],description:'Bring back the pleasure of a beautifully maintained vehicle, inside and out.',features:['Interior detailing','Exterior detailing','Paint finish care'],alt:'Professional detailer polishing the glossy paint of a premium European car'},
+ {key:'wash',label:'Car washing',headline:['A cleaner car.','A better drive.'],description:'Refresh your vehicle and take on Calgary’s changing seasons with confidence.',features:['Exterior wash','Road grime removal','Interior cleaning'],alt:'Luxury SUV receiving a careful hand wash in a modern wash studio'},
+ {key:'repair',label:'Car repair',headline:['Restore confidence.','Drive with ease.'],description:'From unusual noises to routine maintenance, find the right diagnostic or repair service for your vehicle.',features:['Diagnostics','Brake & suspension care','Maintenance'],alt:'Technician carrying out a diagnostic inspection of a European vehicle'},
+ {key:'tires',label:'Tires & wheels',headline:['Ready for the road.','In every season.'],description:'Plan your next tire change and wheel service for Calgary’s changing road conditions.',features:['Seasonal tire changes','Tire selection','Wheel services'],alt:'Silver European car in a premium tire service bay with winter tires'}
+];
+---
+<section class="hero hero-carousel" aria-label="Featured automotive services" aria-roledescription="carousel" data-hero-carousel>
+  <div class="hero-stage">
+    {slides.map((slide,i)=>{
+      const s=services[i];
+      return <article class:list={['hero-panel',{'is-current':i===0}]} id={'hero-panel-'+slide.key} aria-label={slide.label} aria-roledescription="slide" hidden={i!==0} aria-hidden={i!==0 ? "true" : undefined} inert={i!==0} data-hero-panel>
+        <picture class="hero-image">
+          <source media="(max-width: 600px)" srcset={'/images/hero-'+slide.key+'-mobile.webp'}/>
+          <img src={'/images/hero-'+slide.key+'-1280.webp'} srcset={'/images/hero-'+slide.key+'-1280.webp 1280w, /images/hero-'+slide.key+'-1880.webp 1880w'} sizes="100vw" width="1880" height="818" loading="eager" fetchpriority={i===0?'high':'low'} decoding={i===0?'sync':'async'} alt={slide.alt}/>
+        </picture>
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="shell hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow light hero-kicker"><span></span>{s.name} · Calgary</p>
+            {i===0?<h1 class="hero-title">{slide.headline.map((line,index)=><span>{line}{index===0?' ':''}</span>)}</h1>:<h2 class="hero-title">{slide.headline.map((line,index)=><span>{line}{index===0?' ':''}</span>)}</h2>}
+            <p class="hero-description">{slide.description}</p>
+            <ul class="hero-features" aria-label="Service highlights">{slide.features.map(feature=><li>{feature}</li>)}</ul>
+            <div class="hero-actions">
+              <a class="button" href={'/book-appointment/?service='+encodeURIComponent(s.name)}>{i===0?'Book European car care':'Book a service'}</a>
+              <a class="button button-outline" href={'/services/'+s.slug+'/'}>Explore {slide.label==='European specialists'?'European care':slide.label.toLowerCase()}</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    })}
+    <div class="hero-wheel-accent" aria-hidden="true">
+      <div class="hero-wheel-rotor">
+        <img src="/images/gtb-performance-wheel.webp" alt="" width="560" height="560" loading="lazy" decoding="async" fetchpriority="low"/>
+        <div class="hero-wheel-hub">
+          {wheelBrands.map((brand,i)=><span class="hero-wheel-brand" data-wheel-brand={brand.title} style={'--brand-delay:'+((i-wheelBrands.length)*4)+'s'}><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d={brand.path}/></svg></span>)}
+        </div>
+      </div>
+    </div>
+    <div class="hero-slash" aria-hidden="true"></div>
+  </div>
+  <div class="hero-progress" aria-label="Banner slideshow progress">
+    <div class="shell hero-progress-inner">
+      <div class="hero-progress-markers" aria-label="Choose a featured service">
+        {slides.map((_,i)=><button type="button" class:list={['hero-marker',{'selected':i===0}]} data-hero-marker={i} aria-label={'Show '+slides[i].label} aria-current={i===0?'true':undefined}><span></span></button>)}
+      </div>
+
+      <p class="carousel-status" aria-live="polite" data-hero-status></p>
+    </div>
+  </div>
+</section>
+<script>
+import {reduceMotion,onMotionChange} from "../lib/motion";
+  const carousel=document.querySelector<HTMLElement>('[data-hero-carousel]')!;
+  const panels=Array.from(carousel.querySelectorAll<HTMLElement>('[data-hero-panel]'));
+  const markers=Array.from(carousel.querySelectorAll<HTMLElement>('[data-hero-marker]'));
+  const status=carousel.querySelector<HTMLElement>('[data-hero-status]')!;
+  const interval=5000;
+  let current=0,keyboardFocus=false,clock=0;
+  const canPlay=()=>!reduceMotion()&&!keyboardFocus&&!document.hidden;
+  function clear(){window.clearTimeout(clock);}
+  function schedule(){
+    clear();carousel.classList.remove('is-playing');
+    // Restart the progress indicator whenever the slideshow timer resets.
+    void carousel.offsetWidth;
+    carousel.classList.toggle('is-playing',canPlay());
+    if(!canPlay())return;
+    clock=window.setTimeout(()=>show(current+1,false),interval);
+  }
+  function show(index:number,manual:boolean){
+    clear();
+    const n=(index+panels.length)%panels.length;
+    if(n!==current){
+      panels[current].hidden=true;
+      panels[current].inert=true;
+      panels[current].setAttribute('aria-hidden','true');
+      panels[current].classList.remove('is-current');
+      panels[n].hidden=false;
+      panels[n].inert=false;
+      panels[n].removeAttribute('aria-hidden');
+      const img=panels[n].querySelector('img');if(img)img.loading='eager';
+      panels[n].classList.add('is-current');
+      markers[current].classList.remove('selected');markers[current].removeAttribute('aria-current');
+      markers[n].classList.add('selected');markers[n].setAttribute('aria-current','true');
+      current=n;
+      if(manual){status.textContent='Showing '+panels[current].getAttribute('aria-label');}
+    }
+    keyboardFocus=panels[current].contains(document.activeElement)&&!!document.activeElement?.matches(':focus-visible');
+    schedule();
+  }
+  markers.forEach((marker,i)=>marker.addEventListener('click',()=>show(i,true)));
+  carousel.addEventListener('keydown',e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key)||!carousel.contains(document.activeElement))return;
+    e.preventDefault();
+    show(current+(e.key==='ArrowRight'?1:-1),true);
+    markers[current].focus({preventScroll:true});
+  });
+  // Keep the carousel rotating when hovered or operated with a mouse.
+  // Only protect keyboard users who are interacting with the links in a slide.
+  function checkKeyboardFocus(){
+    const next=panels[current].contains(document.activeElement)&&!!document.activeElement?.matches(':focus-visible');
+    if(next!==keyboardFocus){keyboardFocus=next;schedule();}
+  }
+  carousel.addEventListener('focusin',checkKeyboardFocus);
+  carousel.addEventListener('focusout',()=>window.setTimeout(checkKeyboardFocus,0));
+  carousel.addEventListener('pointerdown',()=>{if(keyboardFocus){keyboardFocus=false;schedule();}});
+  let touchX=0,touchY=0;
+  const stage=carousel.querySelector<HTMLElement>('.hero-stage')!;
+  stage.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY;},{passive:true});
+  stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX;const dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5)show(current+(dx<0?1:-1),true);},{passive:true});
+  document.addEventListener('visibilitychange',schedule);
+  onMotionChange(schedule);
+  schedule();
+</script>
+
+<style>
+.hero-wheel-accent{position:absolute;z-index:1;pointer-events:none;display:none}
+.hero-wheel-rotor{position:relative;width:100%;height:100%;transform-origin:50% 50%}
+.hero-wheel-rotor>img{width:100%;height:100%;object-fit:contain;display:block}
+.hero-wheel-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:15.4%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 25%,#464b50 0%,#24292d 45%,#111517 74%);border:1px solid #b5b9bb;box-shadow:0 0 0 2px #171a1e,0 1px 5px #0009;display:grid;place-items:center;overflow:hidden;color:#fff}
+.hero-wheel-brand{position:absolute;inset:12%;display:grid;place-items:center;opacity:0}
+.hero-wheel-brand:first-child{opacity:1}
+.hero-wheel-brand svg{display:block;width:100%;height:100%;max-width:100%;max-height:100%;filter:drop-shadow(0 1px 1px #0009)}
+@media(min-width:1000px){
+  .hero-wheel-accent{--wheel-size:clamp(245px,20vw,380px);width:var(--wheel-size);height:var(--wheel-size);left:max(calc(28px - var(--wheel-size)/2),calc(max(50px,(100vw - 1320px)/2) - var(--wheel-size) - 25px));top:52%;transform:translateY(-50%);display:block;opacity:.88;filter:drop-shadow(4px 12px 16px #01030672)}
+  .hero-wheel-rotor{animation:gtb-wheel-spin 19s linear infinite;animation-play-state:paused}
+  .hero-wheel-brand{animation:gtb-hub-brand 24s linear infinite;animation-delay:var(--brand-delay);animation-play-state:paused}
+  .hero-carousel.is-playing .hero-wheel-rotor,.hero-carousel.is-playing .hero-wheel-brand{animation-play-state:running}
+  @keyframes gtb-wheel-spin{to{transform:rotate(360deg)}}
+  @keyframes gtb-hub-brand{
+    0%,14.5%,100%{opacity:1;transform:scale(1)}
+    16.667%,98.5%{opacity:0;transform:scale(.8)}
+  }
+}
+@media(min-width:1541px) and (max-width:1710px){
+  .hero-wheel-accent{--wheel-size:clamp(156px,calc((100vw - 1320px)/2 + 40px),220px);width:var(--wheel-size);height:var(--wheel-size);left:calc(27px - var(--wheel-size)/2);top:52%}
+  .hero-wheel-hub{width:17%}
+}
+@media(min-width:1000px) and (max-width:1540px){
+  .hero-wheel-accent{width:156px;height:156px;left:-45px;top:-54px;transform:none;opacity:.85}
+  .hero-wheel-hub{width:19%}
+}
+@media(prefers-reduced-motion:reduce){.hero-wheel-rotor,.hero-wheel-brand{animation:none!important}.hero-wheel-brand{opacity:0!important}.hero-wheel-brand:first-child{opacity:1!important}}
+</style>

@@ -1,0 +1,110 @@
+---
+import '../styles/global.css';
+import '../styles/subpages.css';
+import Icon from '../components/Icon.astro';
+import MegaMenu from '../components/MegaMenu.astro';
+import FooterCTA from '../components/FooterCTA.astro';
+import ExitIntent from '../components/ExitIntent.astro';
+import {business,fullAddress,directionsUrl,europeanUrl,europeanBooking,phoneHref,phoneDisplay,email} from '../lib/business';
+import {services} from '../lib/content';
+import {detailingServices,detailUrl} from '../lib/detailing';
+const {title='GTB AUTO | European Car Care, Detailing & Repairs Calgary', description='Explore European vehicle care, car detailing, car washing, auto repair and tire services at GTB AUTO in Calgary, Alberta.', active='home',breadcrumbs=[],serviceName,serviceDescription,seoImage='logo'}=Astro.props;
+const origin=import.meta.env.PUBLIC_SITE_URL;
+const canonical=origin?new URL(Astro.url.pathname,origin).href:null;
+const seoOrigin=origin||'https://gtb-auto-calgary.ajeetmauray424.chatgpt.site';
+const absolute=(path:string)=>new URL(path,seoOrigin).href;
+const breadcrumbSchema=breadcrumbs.length?{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{name:'Home',href:'/'},...breadcrumbs].map((b:any,i:number)=>({'@type':'ListItem',position:i+1,name:b.label||b.name,item:absolute(b.href||Astro.url.pathname)}))}:null;
+const serviceSchema=serviceName?{'@context':'https://schema.org','@type':'Service',name:serviceName,description:serviceDescription||description,serviceType:serviceName,url:absolute(Astro.url.pathname),image:absolute('/images/'+seoImage+'.webp'),provider:{'@type':'AutoRepair','@id':absolute('/#business'),name:business.name},areaServed:{'@type':'City',name:'Calgary'}}:null;
+const localSchema={ '@context':'https://schema.org', '@type':'AutoRepair', name:business.name,
+  description:'European car specialists, automotive repair, detailing, car washing and tires in Calgary, Alberta.',
+  telephone:'+14033348473',email,
+  '@id':absolute('/#business'),url:absolute('/'),image:absolute('/images/logo.webp'),
+  address:{'@type':'PostalAddress',streetAddress:business.street,addressLocality:business.city,addressRegion:business.region,postalCode:business.postal,addressCountry:'CA'},
+  areaServed:{'@type':'City',name:'Calgary'},
+  hasOfferCatalog:{'@type':'OfferCatalog',name:'Automotive services',itemListElement:services.map(s=>({'@type':'Offer',itemOffered:{'@type':'Service',name:s.name,...(origin?{url:new URL('/services/'+s.slug+'/',origin).href}:{})}}))}
+};
+---
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{title}</title>
+<meta name="description" content={description}/>
+{!origin&&<meta name="robots" content="noindex,nofollow"/>}
+<meta name="theme-color" content="#202327"/>
+<meta property="og:title" content={title}/>
+<meta property="og:description" content={description}/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="en_CA"/>
+<meta property="og:url" content={absolute(Astro.url.pathname)}/>
+<meta property="og:image" content={absolute('/images/'+seoImage+'.webp')}/>
+<meta name="twitter:card" content="summary_large_image"/>
+{canonical&&<link rel="canonical" href={canonical}/>}
+<script type="application/ld+json" set:html={JSON.stringify(localSchema)} is:inline></script>
+{breadcrumbSchema&&<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} is:inline></script>}
+{serviceSchema&&<script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} is:inline></script>}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="preload" href="/fonts/Manrope_700Bold.woff" as="font" type="font/woff" crossorigin/>
+<link rel="preload" href="/fonts/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin/>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="shell topbar-inner"><a class="top-address" href={directionsUrl} target="_blank" rel="noopener"><Icon name="pin" size={17}/><span>{fullAddress}</span></a><div class="topline"><a href={'mailto:'+email}>{email}</a><i></i><a href={phoneHref}>{phoneDisplay}</a><i></i><a href="/contact/">Contact &amp; location</a><i></i><a href={directionsUrl} target="_blank" rel="noopener">Get directions</a></div></div></div>
+<header class="header">
+  <div class="shell nav-inner">
+    <a href="/" class="brand" aria-label="GTB AUTO home"><img src="/images/logo.webp" width="240" height="55" alt="GTB AUTO European Auto Care"/></a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><Icon name="menu" size={27}/></button>
+    <nav id="nav" aria-label="Main navigation">
+      <a class:list={{current:active==='home'}} href="/">Home</a>
+      <MegaMenu active={active}/>
+      <a class:list={{current:active==='european'}} href={europeanUrl}>European Vehicles</a>
+      <a class:list={{current:active==='about'}} href="/about/">About</a>
+      <a class:list={{current:active==='blog'}} href="/blog/">Blog</a>
+      <a class:list={{current:active==='contact'}} href="/contact/">Contact</a>
+      <a class="mobile-nav-phone" href={phoneHref}><Icon name="phone" size={18}/> Call {phoneDisplay}</a>
+    </nav>
+    <div class="nav-action"><div class="nav-help"><Icon name="calendar" size={24}/><div><strong>Need a service?</strong><a class="nav-phone" href={phoneHref}>{phoneDisplay}</a></div></div><a class="button nav-book" href="/book-appointment/">Book appointment</a></div>
+  </div>
+</header>
+<main id="main"><slot/></main>
+<footer class="footer">
+  <FooterCTA/>
+  <div class="shell footer-grid">
+    <div class="footer-brand"><a href="/"><img src="/images/logo-light.webp" width="240" height="55" alt="GTB AUTO"/></a><p>European car specialists and complete automotive care on Macleod Trail SE, Calgary.</p><div class="footer-experience"><strong>80</strong><span>years in<br/>business</span></div></div>
+    <div><h2>Our services</h2>{services.map(s=><a href={'/services/'+s.slug+'/'}>{s.name}</a>)}<a href="/services/">All automotive services</a><a href="/services/car-wash-calgary/exterior-car-wash-calgary/">Exterior car wash</a><a href="/services/car-wash-calgary/interior-exterior-car-wash-calgary/">Interior &amp; exterior wash</a></div><div><h2>Car detailing</h2>{detailingServices.map(d=><a href={detailUrl(d.slug)}>{d.short}</a>)}</div>
+    <div><h2>European vehicles</h2><a href={europeanUrl}>European vehicle care</a><a href={europeanUrl+'diagnostics-calgary/'}>European diagnostics</a><a href={europeanUrl+'maintenance-calgary/'}>European maintenance</a><a href={europeanUrl+'repair-calgary/'}>European car repair</a><a href={europeanUrl+'#brands'}>European brands</a><a href={europeanBooking}>Book European car care</a></div>
+    <div class="footer-visit"><h2>Visit our Calgary location</h2><address><Icon name="pin" size={22}/><div><strong>{business.street}</strong><br/>{business.city}, {business.region} {business.postal}<br/>{business.country}</div></address><a class="footer-contact" href={phoneHref}>{phoneDisplay}</a><a class="footer-contact" href={'mailto:'+email}>{email}</a><a class="footer-directions" href={directionsUrl} target="_blank" rel="noopener">Get directions on Google Maps</a><a class="button button-outline" href="/book-appointment/">Request an appointment</a></div>
+  </div>
+  <nav class="shell footer-explore" aria-label="Explore GTB AUTO"><strong>Explore GTB AUTO</strong><a href="/about/">About us</a><a href="/blog/">Car care guides</a><a href="/blog/winter-tire-change-calgary/">Winter tire guide</a><a href="/#faq">Common questions</a><a href="/contact/">Contact &amp; location</a><a href="/book-appointment/">Book appointment</a></nav>
+  <div class="shell footer-bottom"><span>© {new Date().getFullYear()} GTB AUTO. All rights reserved.</span><span>Calgary, Alberta, Canada</span><a href="/contact/">Contact GTB AUTO</a><button type="button" class="footer-motion" data-motion-setting aria-pressed="false">Reduce motion</button></div>
+</footer>
+{!["booking","contact"].includes(active)&&<ExitIntent/>}
+<script>
+  const motionButton=document.querySelector<HTMLButtonElement>('[data-motion-setting]');
+  const motionMedia=matchMedia('(prefers-reduced-motion: reduce)');
+  let reduce=false;
+  try{reduce=localStorage.getItem('gtb-reduce-motion')==='true'}catch{}
+  const setMotion=()=>{
+    document.documentElement.dataset.reduceMotion=String(reduce);
+    if(motionButton){
+      motionButton.setAttribute('aria-pressed',String(reduce||motionMedia.matches));
+      motionButton.textContent=motionMedia.matches?'Reduced motion (device setting)':reduce?'Enable motion':'Reduce motion';
+      motionButton.disabled=motionMedia.matches;
+    }
+    document.dispatchEvent(new Event('gtb:motionchange'));
+  };
+  motionButton?.addEventListener('click',()=>{reduce=!reduce;try{localStorage.setItem('gtb-reduce-motion',String(reduce))}catch{}setMotion()});
+  motionMedia.addEventListener('change',setMotion);
+  setMotion();
+  const menu = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('#nav');
+  menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true'; menu.setAttribute('aria-expanded',String(!open)); nav?.classList.toggle('open',!open); menu.setAttribute('aria-label',open?'Open menu':'Close menu');});
+  nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav?.classList.remove('open');menu?.setAttribute('aria-expanded','false');menu?.setAttribute('aria-label','Open menu');}));
+  const reveal=document.querySelectorAll('[data-reveal]');
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:0.08});
+    reveal.forEach(e=>{e.classList.add('reveal-ready');obs.observe(e)});
+  }
+</script>
+</body></html>

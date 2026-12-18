@@ -1,0 +1,20 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import ServiceJump from '../../../components/ServiceJump.astro';
+import LeafServiceContent from '../../../components/LeafServiceContent.astro';
+import {detailingServices,detailUrl,detailingBase} from '../../../lib/detailing';
+import {leafEditorial} from '../../../lib/leaf-editorial';
+export const getStaticPaths=()=>detailingServices.map(detail=>({params:{detail:detail.slug},props:{detail}}));
+const {detail}=Astro.props;
+const guide=leafEditorial[detail.slug];
+const siblings=guide.related.map(slug=>detailingServices.find(s=>s.slug===slug)!).filter(Boolean);
+const related=siblings.map(s=>({name:s.name,description:s.description,image:s.image,href:detailUrl(s.slug)}));
+const breadcrumbs=[{label:'Services',href:'/services/'},{label:'Car Detailing',href:detailingBase},{label:detail.name}];
+const photos:Record<string,string>={'interior-car-detailing-calgary':'interior','exterior-car-detailing-calgary':'service-detailing-v2','full-car-detailing-calgary':'detailing'};
+---
+<Base title={detail.name+' Calgary | GTB AUTO'} description={detail.description+' Book at GTB AUTO on Macleod Trail SE.'} active="services" breadcrumbs={breadcrumbs} serviceName={detail.name} serviceDescription={detail.description} seoImage={detail.image}>
+<PageHero title={detail.name} accent="in Calgary." description={detail.description} image={detail.image} breadcrumbs={breadcrumbs} requestForm={true} selected="Car Detailing" detail={detail.name} topic={detail.name} features={detail.items.slice(0,3)} href="#service-request-form" cta="Request this treatment" secondary="Treatment details" secondaryHref="#overview"/>
+<ServiceJump links={[{label:'Overview',href:'#overview'},{label:'Treatment scope',href:'#service-options'},{label:'Treatment guide',href:'#service-guide'},{label:'Process',href:'#service-process'},{label:'Calgary location',href:'#calgary-service'},{label:'FAQs',href:'#service-faq'}]}/>
+<LeafServiceContent item={detail} guide={guide} photo={photos[detail.slug]||detail.image} related={related} parentLabel="Car detailing" parentUrl={detailingBase}/>
+</Base>

@@ -1,0 +1,91 @@
+---
+import * as recent from 'simple-icons';
+import * as legacy from 'simple-icons-legacy';
+const requested=[['BMW','Bmw'],['Mercedes-Benz','Mercedes'],['Audi','Audi'],['Volkswagen','Volkswagen'],['Porsche','Porsche'],['Volvo','Volvo'],['MINI','Mini'],['Jaguar','Jaguar'],['Land Rover','Landrover'],['Bentley','Bentley'],['Rolls-Royce','Rollsroyce'],['Aston Martin','Astonmartin'],['Maserati','Maserati'],['Alfa Romeo','Alfaromeo'],['Ferrari','Ferrari'],['Lamborghini','Lamborghini'],['Fiat','Fiat'],['Peugeot','Peugeot'],['Renault','Renault'],['Škoda','Skoda'],['Citroën','Citroen'],['Opel','Opel'],['SEAT','Seat'],['Dacia','Dacia'],['Bugatti','Bugatti'],['Polestar','Polestar'],['smart','Smart']];
+const brands=requested.map(([name,key])=>({name,path:(recent as any)['si'+key]?.path||(legacy as any)['si'+key]?.path})).filter(x=>x.path);
+const rows=[brands.slice(0,14),brands.slice(14)];
+---
+<section class="brands-section marque-showcase" id="brands" aria-label="European vehicle brands">
+  <div class="shell marque-heading" data-reveal>
+    <div><p class="eyebrow light"><span></span> European vehicle care · Calgary</p><h2>Engineering we know.<br/><em>Brands you love.</em></h2></div>
+    <div class="marque-intro"><p>From German engineering to British and Italian performance, find care for your European vehicle.</p><a href="/services/european-car-specialists-calgary/" class="marque-link">European car specialists in Calgary <span aria-hidden="true">+</span></a></div>
+
+  </div>
+  <div class="marque-motion-area">
+    {rows.map((row,i)=><div class:list={['marque-lane',{'marque-lane-reverse':i===1}]}>
+      <div class="marque-scroll">
+        {[false,true].map(duplicate=><div class="marque-group" aria-hidden={duplicate?'true':undefined} data-duplicate={duplicate?'true':undefined}>
+          {row.map(brand=><div class="marque-tile">
+            <div class="marque-mark"><svg viewBox="0 0 24 24" role="img" aria-label={brand.name}><path fill="currentColor" d={brand.path}/></svg></div>
+            <span>{brand.name}</span>
+          </div>)}
+        </div>)}
+      </div>
+    </div>)}
+  </div>
+  <div class="shell marque-note">Vehicle manufacturer logos identify the makes we service. No manufacturer affiliation is implied.</div>
+</section>
+<script>
+import {reduceMotion,onMotionChange} from "../lib/motion";
+const show=document.querySelector<HTMLElement>('.marque-showcase');
+if(show){
+  const rails=[...show.querySelectorAll<HTMLElement>('.marque-lane')].map((lane,i)=>({
+    track:lane.querySelector<HTMLElement>('.marque-scroll')!,
+    run:lane.querySelector<HTMLElement>('.marque-group')!,
+    distance:0,pos:i===0?0:240,speed:i===0?68:-79
+  }));
+  let playing=!reduceMotion(),frame=0,previous=0;
+  const normalize=(p:number,w:number)=>((p%w)+w)%w;
+  const update=()=>rails.forEach(r=>{const width=r.run.getBoundingClientRect().width;if(width>0){r.distance=width;r.pos=normalize(r.pos,width);r.track.style.transform='translate3d('+(-r.pos)+'px,0,0)'}});
+  const tick=(time:number)=>{
+    if(!playing||document.hidden){frame=0;return;}
+    const elapsed=previous?Math.min((time-previous)/1000,.08):0;
+    previous=time;
+    if(rails.some(r=>!r.distance))update();
+    rails.forEach(r=>{if(r.distance){r.pos=normalize(r.pos+r.speed*elapsed,r.distance);r.track.style.transform='translate3d('+(-r.pos)+'px,0,0)'}});
+    frame=requestAnimationFrame(tick);
+  };
+  const schedule=()=>{if(playing&&!document.hidden&&!frame){previous=0;frame=requestAnimationFrame(tick)}};
+  const refresh=()=>{
+    if(!playing&&frame){cancelAnimationFrame(frame);frame=0;}
+    schedule();
+  };
+  show.classList.add('marque-enhanced');
+  update();refresh();
+  onMotionChange(()=>{playing=!reduceMotion();refresh()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&frame){cancelAnimationFrame(frame);frame=0;}else schedule()});
+  if('ResizeObserver' in window){const resize=new ResizeObserver(update);rails.forEach(r=>resize.observe(r.run))}
+  else window.addEventListener('resize',update);
+}
+</script>
+<style>
+  .marque-showcase{padding:64px 0 28px;background:#202427;color:#fff;position:relative;overflow:hidden;border-block:1px solid #3e4449}
+  .marque-heading{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:end;margin-bottom:30px}
+  .marque-heading h2{font-size:clamp(2.15rem,3.7vw,3.32rem);color:#fff;line-height:1.09;max-width:620px}
+  .marque-heading h2 em{color:#ff7135}
+  .marque-intro p{color:#cbd0d4;font-size:1rem;line-height:1.6;margin-bottom:13px;max-width:420px}
+  .marque-link{color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:10px;padding-bottom:4px;border-bottom:1px solid #ff7135;font-size:.92rem}
+  .marque-link span{color:#ff7135;font-size:1.2rem;line-height:1}
+  .marque-motion-area{display:grid;gap:8px;position:relative}
+  .marque-lane{overflow:hidden;position:relative}
+  .marque-lane::before,.marque-lane::after{content:"";position:absolute;top:0;bottom:0;width:70px;z-index:3;pointer-events:none}
+  .marque-lane::before{left:0;background:linear-gradient(90deg,#202427,transparent)}
+  .marque-lane::after{right:0;background:linear-gradient(-90deg,#202427,transparent)}
+  .marque-scroll,.marque-group{width:max-content;display:flex;flex-shrink:0}
+  .marque-scroll{will-change:transform}
+  .marque-showcase:not(.marque-enhanced) .marque-lane{overflow-x:auto}
+  .marque-showcase:not(.marque-enhanced) .marque-group[data-duplicate]{display:none}
+  .marque-showcase:not(.marque-enhanced) .marque-motion{display:none}
+  .marque-tile{width:208px;height:151px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:1px solid #53585d;background:linear-gradient(135deg,#30363a,#25292d);margin-right:8px;color:#e5e7e8;position:relative;isolation:isolate;overflow:hidden;transition:color .2s,border-color .2s,background .2s}
+  .marque-tile::before{content:"";position:absolute;inset:0;opacity:0;transform:translateX(-100%) skewX(-20deg);background:linear-gradient(90deg,transparent,#ffffff12,transparent);transition:transform .65s,opacity .2s;z-index:-1}
+  .marque-tile:hover{color:#fff;border-color:#e95418;background:#363b3f}
+  .marque-tile:hover::before{opacity:1;transform:translateX(100%) skewX(-20deg)}
+  .marque-mark{width:111px;height:91px;display:grid;place-items:center;transition:transform .35s}
+  .marque-mark svg{width:100%;height:100%;max-width:111px;max-height:91px}
+  .marque-tile:hover .marque-mark{transform:scale(1.09)}
+  .marque-tile span{font-size:.94rem;font-weight:700;line-height:1.2;text-align:center}
+  .marque-note{font-size:.82rem;color:#b9bfc4;margin-top:20px}
+  @media(max-width:900px){.marque-heading{grid-template-columns:1fr;gap:15px}.marque-heading>div:first-child{grid-column:1/-1}.marque-heading h2{font-size:clamp(2.45rem,6vw,3.2rem)}}
+  @media(max-width:600px){.marque-showcase{padding:44px 0 24px}.marque-heading{gap:14px;margin-bottom:23px}.marque-heading h2{font-size:2.35rem}.marque-intro p{font-size:.94rem}.marque-link{font-size:.85rem}.marque-tile{width:153px;height:126px;gap:8px}.marque-mark{width:87px;height:72px}.marque-mark svg{max-width:87px;max-height:72px}.marque-tile span{font-size:.81rem}.marque-lane::before,.marque-lane::after{width:24px}.marque-note{font-size:.76rem}}
+
+</style>

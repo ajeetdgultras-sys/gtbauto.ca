@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+import ServiceRequest from './ServiceRequest.astro';
+const {title,accent,description,image='workshop',breadcrumbs=[],cta='Book an appointment',href='/book-appointment/',secondary,secondaryHref='/services/',requestForm=false,selected='',detail='',topic='',features=[]}=Astro.props;
+---
+<section class:list={['subpage-hero',{'service-hero':requestForm}]}>
+  <div class="subpage-image">{image.endsWith("-1880")?<picture><source media="(max-width:700px)" srcset={'/images/'+image.replace("-1880","-mobile")+'.webp'}/><source media="(max-width:1280px)" srcset={'/images/'+image.replace("-1880","-1280")+'.webp'}/><img src={'/images/'+image+'.webp'} alt="" width="1500" height="850" fetchpriority="high" decoding="async"/></picture>:<img src={'/images/'+image+'.webp'} alt="" width="1500" height="850" fetchpriority="high" decoding="async"/>}</div>
+  <div class="subpage-filter"></div>
+  <div class="shell subpage-hero-inner">
+    <nav class="subpage-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a>{breadcrumbs.map((b:any)=><><span aria-hidden="true">/</span>{b.href?<a href={b.href}>{b.label}</a>:<span aria-current="page">{b.label}</span>}</>)}</nav>
+    <div class="subpage-hero-main"><div class="subpage-hero-copy"><p class="eyebrow light"><span></span> GTB AUTO · CALGARY, AB</p><h1>{title}{accent&&<> <br/><em>{accent}</em></>}</h1><p>{description}</p>{features.length>0&&<ul class="service-hero-features">{features.map((f:string)=><li><Icon name="check" size={18}/>{f}</li>)}</ul>}<div class="subpage-actions"><a class="button" href={href}><Icon name="calendar" size={19}/>{cta}</a>{secondary&&<a class="button button-outline" href={secondaryHref}>{secondary}</a>}</div></div>{requestForm&&<ServiceRequest selected={selected} detail={detail} topic={topic}/>}</div>
+  </div>
+</section>

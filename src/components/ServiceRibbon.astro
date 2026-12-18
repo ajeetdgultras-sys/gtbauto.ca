@@ -1,0 +1,51 @@
+---
+const services=['European specialists','Car detailing','Car washing','Auto repair','Tires & wheels'];
+---
+<section class="gtb-racing-ribbon" aria-label="Our automotive services">
+  <div class="racing-rail racing-shadow" aria-hidden="true" data-ribbon-rail>
+    <div class="racing-belt">{[0,1,2,3,4].map(()=> <div class="racing-group">{services.map(s=><span>{s}<i aria-hidden="true"></i></span>)}</div>)}</div>
+  </div>
+  <div class="racing-rail racing-primary" data-ribbon-rail>
+    <div class="racing-belt">{[0,1,2,3,4].map((n)=><div class="racing-group" aria-hidden={n?'true':undefined}>{services.map(s=><span>{s}<i aria-hidden="true"></i></span>)}</div>)}</div>
+  </div>
+
+</section>
+<script>
+import {reduceMotion,onMotionChange} from "../lib/motion";
+const ribbon=document.querySelector<HTMLElement>('.gtb-racing-ribbon');
+if(ribbon){
+  const tracks=[...ribbon.querySelectorAll<HTMLElement>('[data-ribbon-rail]')].map((rail,i)=>({belt:rail.querySelector<HTMLElement>('.racing-belt')!,group:rail.querySelector<HTMLElement>('.racing-group')!,offset:i===0?190:0,width:0,speed:i===0?-65:92}));
+  let active=!reduceMotion(),frame=0,last=0;
+  const mod=(n:number,m:number)=>((n%m)+m)%m;
+  const measure=()=>tracks.forEach(t=>{const w=t.group.offsetWidth;if(w){t.width=w;t.offset=mod(t.offset,w);t.belt.style.transform='translate3d('+(-t.offset)+'px,0,0)'}});
+  const tick=(time:number)=>{
+    if(!active||document.hidden){frame=0;return}
+    const dt=last?Math.min((time-last)/1000,.08):0;last=time;
+    if(tracks.some(t=>!t.width))measure();
+    tracks.forEach(t=>{if(t.width){t.offset=mod(t.offset+t.speed*dt,t.width);t.belt.style.transform='translate3d('+(-t.offset)+'px,0,0)'}});
+    frame=requestAnimationFrame(tick);
+  };
+  const schedule=()=>{if(active&&!document.hidden&&!frame){last=0;frame=requestAnimationFrame(tick)}};
+  const update=()=>{
+    if(!active&&frame){cancelAnimationFrame(frame);frame=0;}schedule();
+  };
+  measure();update();
+  onMotionChange(()=>{active=!reduceMotion();update()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&frame){cancelAnimationFrame(frame);frame=0}else schedule()});
+  if('ResizeObserver' in window){const observer=new ResizeObserver(measure);tracks.forEach(t=>observer.observe(t.group))}
+  else window.addEventListener('resize',measure);
+}
+</script>
+<style>
+.gtb-racing-ribbon{height:134px;position:relative;background:#202427;overflow:hidden;isolation:isolate;display:flex;align-items:center;border-bottom:1px solid #33383c}
+.racing-rail{overflow:hidden;white-space:nowrap;display:flex;align-items:center;position:relative}
+.racing-shadow{position:absolute;inset:auto -10%;top:38%;height:47px;transform:rotate(-4.5deg);background:#343a3f;color:#c3c9cd;border-block:1px solid #73797c;opacity:.84;z-index:-1}
+.racing-primary{width:100%;height:54px;background:linear-gradient(105deg,#b7390a,#e95418 52%,#c5430e);color:#fff;border-block:2px solid #ff9564;box-shadow:0 5px 22px #10131577;transform:rotate(.2deg);z-index:1}
+.racing-belt,.racing-group{display:flex;flex-shrink:0;width:max-content;align-items:center}
+.racing-belt{will-change:transform}
+.racing-group span{display:flex;align-items:center;gap:24px;padding-inline:25px 7px;font:700 29px/1 Barlow,Arial,sans-serif;text-transform:uppercase;letter-spacing:.075em;white-space:nowrap}
+.racing-shadow span{font-size:24px;letter-spacing:.1em}
+.racing-group i{height:13px;width:22px;display:inline-block;flex:none;transform:skewX(-28deg);background:linear-gradient(90deg,currentColor 0 24%,transparent 24% 37%,currentColor 37% 61%,transparent 61% 74%,currentColor 74% 100%);opacity:.76}
+.racing-shadow .racing-group i{height:10px;width:18px;opacity:.55}
+@media(max-width:600px){.gtb-racing-ribbon{height:75px}.racing-primary{height:36px}.racing-shadow{height:27px;top:36%;transform:rotate(-6deg)}.racing-group span{font-size:19px;gap:16px;padding-inline:16px 4px}.racing-shadow span{font-size:16px}.racing-group i{width:17px;height:10px}}
+</style>

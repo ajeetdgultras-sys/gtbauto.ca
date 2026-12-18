@@ -1,0 +1,87 @@
+---
+import Icon from './Icon.astro';
+import {services} from '../lib/content';
+import {detailingServices,detailUrl} from '../lib/detailing';
+import {serviceSubtypes,subtypeUrl} from '../lib/service-subtypes';
+import {phoneHref,phoneDisplay} from '../lib/business';
+const {active}=Astro.props;
+const euro=services[0], detail=services[1], wash=services[2], repair=services[3], tires=services[4];
+const url=(s:any)=>'/services/'+s.slug+'/';
+const european=serviceSubtypes.filter(s=>s.parent===euro.slug);
+const washing=serviceSubtypes.filter(s=>s.parent===wash.slug);
+---
+<div class="mega-trigger-wrap" data-mega-wrap>
+ <div class="mega-trigger-row">
+  <a href="/services/" class:list={{current:active==='services'}}>Services</a>
+  <button type="button" class="mega-toggle" aria-expanded="false" aria-controls="services-mega" aria-label="Show service menu"><Icon name="chevron" size={17}/></button>
+ </div>
+ <div id="services-mega" class="mega-panel" hidden>
+  <div class="shell mega-shell">
+   <div class="mega-main">
+    <div class="mega-col"><a href={url(euro)} class="mega-heading"><Icon name="diagnostic" size={23}/><span>European vehicle care</span></a>
+      <ul>{european.map(s=><li><a href={subtypeUrl(s)}>{s.name.replace('European Car ','')}</a></li>)}<li><a href={url(euro)+'#brands'}>European makes we service</a></li></ul><a href={url(euro)} class="mega-all">European specialist overview</a>
+    </div>
+    <div class="mega-col"><a href={url(detail)} class="mega-heading"><Icon name="sparkles" size={23}/><span>Car detailing</span></a>
+     <ul>{detailingServices.map(s=><li><a href={detailUrl(s.slug)}>{s.short.charAt(0).toUpperCase()+s.short.slice(1)}</a></li>)}</ul><a href={url(detail)} class="mega-all">All detailing treatments</a>
+    </div>
+    <div class="mega-col"><a href={url(wash)} class="mega-heading"><Icon name="droplet" size={23}/><span>Car washing</span></a>
+     <ul>{washing.map(s=><li><a href={subtypeUrl(s)}>{s.name}</a></li>)}</ul>
+     <a href={url(repair)} class="mega-heading mega-secondary"><Icon name="wrench" size={23}/><span>Auto repair</span></a>
+     <ul><li><a href={url(repair)}>Repair & maintenance</a></li></ul>
+     <a href={url(tires)} class="mega-heading mega-secondary"><Icon name="wheel" size={23}/><span>Tire shop</span></a>
+     <ul><li><a href={url(tires)}>Tires, wheels & seasonal changes</a></li></ul>
+    </div>
+    <div class="mega-feature"><img src="/images/workshop.webp" width="560" height="370" alt="" loading="lazy"/><div><strong>80 years in business</strong><p>One destination for Calgary automotive care.</p><a class="button" href="/book-appointment/">Book an appointment</a><a class="mega-phone" href={phoneHref}><Icon name="phone" size={16}/>{phoneDisplay}</a></div></div>
+   </div>
+   <div class="mega-bottom"><a href="/services/" class="mega-all-services">View all automotive services</a><a href="/contact/"><Icon name="pin" size={17}/> 7330 Macleod Trl SE, Calgary</a></div>
+  </div>
+ </div>
+</div>
+<script>
+const wrap=document.querySelector<HTMLElement>('[data-mega-wrap]')!;
+const toggle=wrap.querySelector<HTMLButtonElement>('.mega-toggle')!;
+const panel=wrap.querySelector<HTMLElement>('.mega-panel')!;
+const desktop=matchMedia('(min-width:901px) and (hover:hover)');
+let closing:number|undefined;
+function show(open:boolean){clearTimeout(closing);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Hide service menu':'Show service menu');panel.hidden=!open;wrap.classList.toggle('mega-open',open)}
+toggle.addEventListener('click',()=>show(panel.hidden));
+wrap.addEventListener('pointerenter',()=>clearTimeout(closing));
+wrap.querySelector('.mega-trigger-row > a')?.addEventListener('pointerenter',()=>{if(desktop.matches)show(true)});
+wrap.addEventListener('pointerleave',()=>{if(desktop.matches&&!wrap.contains(document.activeElement))closing=window.setTimeout(()=>show(false),150)});
+wrap.addEventListener('focusout',()=>window.setTimeout(()=>{if(!wrap.contains(document.activeElement)&&!wrap.matches(':hover'))show(false)},0));
+document.addEventListener('pointerdown',e=>{if(!wrap.contains(e.target as Node))show(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){show(false);toggle.focus()}});
+panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>show(false)));
+document.querySelector('.menu-toggle')?.addEventListener('click',()=>show(false));
+desktop.addEventListener('change',()=>show(false));
+</script>
+<style>
+.mega-trigger-wrap{position:static}.mega-trigger-row{display:flex;align-items:center;gap:2px}.mega-toggle{display:grid;place-items:center;padding:6px 3px;border:0;background:transparent;color:var(--ink);cursor:pointer;min-height:38px}.mega-toggle :global(svg){transform:rotate(90deg);transition:transform .2s}.mega-open .mega-toggle :global(svg){transform:rotate(-90deg);color:var(--orange-deep)}
+.mega-panel{position:absolute;top:100%;left:0;right:0;background:#fff;border-top:3px solid var(--orange);box-shadow:0 22px 45px #13192035;z-index:30;white-space:normal;cursor:auto;max-height:calc(100dvh - 95px);overflow:auto}
+.mega-panel[hidden]{display:none!important}
+.mega-shell{padding-block:28px 0}
+.mega-main{display:grid;grid-template-columns:1.05fr 1.05fr 1.05fr 1.2fr;gap:clamp(14px,2vw,26px)}
+.mega-col{min-width:0;padding-right:14px;border-right:1px solid #e2e4e6}
+.mega-heading{color:#202327!important;display:flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:700;line-height:1.3}
+.mega-heading :global(svg){color:var(--orange-deep);flex:none}
+.mega-secondary{margin-top:18px}
+.mega-col ul{list-style:none;padding:0;margin:11px 0 14px}
+.mega-col li a{display:block;color:#505b62;font-size:.94rem;font-weight:400;padding:5px 0;line-height:1.35}
+.mega-col li a:hover,.mega-heading:hover{color:var(--orange-deep)!important}
+.mega-all{display:inline-block;color:var(--orange-deep);font-weight:700;font-size:.9rem;border-bottom:1px solid #e1ab92;padding-bottom:5px}
+.mega-feature{position:relative;isolation:isolate;overflow:hidden;background:#202427;color:#fff;min-height:245px;align-self:stretch;display:flex;align-items:flex-end}
+.mega-feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.mega-feature::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#151a1e 0%,#151a1edc 35%,#151a1e25);z-index:-1}
+.mega-feature>div{padding:23px;width:100%}
+.mega-feature strong{color:#fff;font-size:1.4rem;line-height:1.15;display:block}
+.mega-feature p{color:#d9dbdf;font-size:.92rem;margin:7px 0 14px}
+.mega-feature a.button{width:100%;min-height:44px;font-size:.9rem;padding:10px 13px;color:#fff}
+.mega-feature .mega-phone{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;color:#fff}
+.mega-bottom{display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:1px solid #e2e4e6;margin-top:23px;padding:14px 0;font-size:.9rem;color:#5d666d}
+.mega-bottom a{display:inline-flex;align-items:center;gap:8px}
+.mega-all-services{font-weight:700;color:var(--orange-deep)}
+@media(max-width:1150px){.mega-main{grid-template-columns:1fr 1.05fr 1fr 1.05fr;gap:13px}.mega-col{padding-right:9px}.mega-heading{font-size:.95rem}.mega-col li a{font-size:.88rem}.mega-feature>div{padding:15px}}
+@media(max-width:900px){.mega-trigger-wrap{width:100%}.mega-trigger-row{justify-content:space-between}.mega-trigger-row>a{flex:1}.mega-toggle{min-height:46px;width:50px;border-bottom:1px solid #ebedef}.mega-panel{position:static;max-height:none;overflow:visible;box-shadow:none;border-top:2px solid var(--orange);background:#f6f7f8}.mega-shell{padding:0;width:100%}.mega-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:17px}.mega-col{padding:0;border:0}.mega-col ul{margin:5px 0}.mega-col :global(a),.mega-bottom :global(a){padding:6px 0!important;border-bottom:none!important;white-space:normal;font-size:.88rem!important}.mega-heading{font-size:.95rem!important}.mega-feature{min-height:190px}.mega-feature a.button{padding:10px!important}.mega-bottom{padding:12px 17px;flex-wrap:wrap;margin-top:0}}
+@media(max-width:520px){.mega-main{grid-template-columns:1fr;gap:15px}.mega-col{padding-bottom:10px;border-bottom:1px solid #ddd}.mega-feature{min-height:215px}.mega-feature strong{font-size:1.25rem}}
+@media(prefers-reduced-motion:reduce){.mega-toggle :global(svg){transition:none}}
+</style>

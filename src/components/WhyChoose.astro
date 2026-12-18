@@ -1,0 +1,70 @@
+---
+import Icon from './Icon.astro';
+const reasons=[
+  {icon:'diagnostic',title:'Care tailored to your European car',text:'Share your make, model and year to discuss diagnostics and maintenance suited to your vehicle’s requirements.',link:'European vehicle care',href:'/services/european-car-specialists-calgary/'},
+  {icon:'shield',title:'Understand what needs attention',text:'Warning light, unusual noise or vibration? Describe the symptoms and discuss assessment and repair options before deciding on the next step.',link:'Explore auto repairs',href:'/services/car-repair-calgary/'},
+  {icon:'wheel',title:'Stay ahead of Calgary’s changing seasons',text:'Plan seasonal tire changes, road-salt cleanup and detailing to prepare your vehicle for Alberta’s changing road conditions.',link:'Explore seasonal tire care',href:'/services/tire-shop-calgary/'}
+];
+---
+<section class="why-section section" id="about" aria-labelledby="why-title">
+  <div class="shell why-layout">
+    <div class="why-content" data-reveal>
+      <p class="eyebrow"><span></span> Why choose GTB AUTO</p>
+      <h2 id="why-title">European expertise. <br/><em>Calgary-ready care.</em></h2>
+      <p class="why-intro">One Calgary destination for European vehicle maintenance, auto repair, detailing, car washing and tire services. Start with the care your vehicle actually needs.</p>
+      <div class="why-reasons">
+        {reasons.map(r=><article class="why-reason">
+          <div class="why-icon"><Icon name={r.icon} size={29}/></div>
+          <div><h3>{r.title}</h3><p>{r.text}</p><a href={r.href} class="why-link">{r.link}<Icon name="plus" size={16}/></a></div>
+        </article>)}
+      </div>
+      <div class="why-extra"><Icon name="check" size={22}/><p>Looking after the whole car? Combine your service appointment with <a href="/services/car-detailing-calgary/">detailing</a> or <a href="/services/car-wash-calgary/">car washing</a>.</p></div>
+    </div>
+    <div class="why-visual" data-reveal style="--reveal-delay:120ms">
+      <img src="/images/workshop.webp" alt="Illustration of European vehicles receiving attention in an automotive service workshop" width="1200" height="900" loading="lazy" decoding="async"/>
+      <div class="why-image-shade"></div>
+      <div class="why-photo-content">
+        <div class="why-photo-location"><Icon name="pin" size={19}/> Calgary, Alberta</div>
+        <h3>Your car deserves care built around its needs.</h3>
+        <p>Tell us your make, model and what needs attention. Start with a service request tailored to your car.</p>
+        <a href="/book-appointment/" class="button"><Icon name="calendar" size={19}/> Request a service assessment</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .why-section{position:relative;background:#fff;isolation:isolate;overflow:hidden;padding-block:66px}
+  .why-section::before{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:23%;background:linear-gradient(135deg,#f3f4f4,#e7e8e9)}
+  .why-section::after{content:"";width:190px;height:240px;position:absolute;right:-175px;bottom:25px;border-left:18px solid #e6e8e9;transform:skewX(-30deg);z-index:-1;pointer-events:none}
+  .why-layout{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(32px,4.3vw,76px);align-items:stretch}
+  .why-visual{grid-area:1/1;position:relative;min-height:585px;isolation:isolate;background:#25292c;overflow:hidden;border-bottom:5px solid var(--orange)}
+  .why-visual::before{content:"";position:absolute;top:0;left:0;width:78px;height:6px;z-index:2;background:var(--orange)}
+  .why-visual::after{content:"";position:absolute;bottom:-7px;right:-4px;width:30px;height:113px;transform:rotate(45deg);transform-origin:bottom right;background:var(--orange);pointer-events:none}
+  .why-visual>img{position:absolute;inset:0;max-width:none;width:100%;height:100%;object-fit:cover;object-position:46% 38%;z-index:-3}
+  .why-image-shade{position:absolute;inset:0;background:linear-gradient(0deg,#111619 0%,#151a1df5 12%,#15191cd9 24%,#15191c66 43%,transparent 67%);z-index:-2}
+  .why-photo-content{position:absolute;bottom:0;left:0;right:0;padding:clamp(27px,3.2vw,48px);color:#fff}
+  .why-photo-location{display:flex;align-items:center;gap:7px;font-size:.86rem;color:#f0f1f2;font-weight:700;margin-bottom:17px}
+  .why-photo-location :global(svg){color:#ff7842;flex:none}
+  .why-photo-content h3{font-size:clamp(2.05rem,3.1vw,3.08rem);line-height:1.12;letter-spacing:-.045em;color:white;max-width:470px}
+  .why-photo-content p{color:#d8dcdf;line-height:1.55;font-size:1.02rem;margin-top:15px;max-width:450px}
+  .why-photo-content .button{margin-top:23px;min-height:52px;padding:13px 19px;font-size:.95rem}
+  .why-content{grid-area:1/2;min-width:0;padding-block:9px;align-self:center}
+  .why-content h2{font-size:clamp(2.15rem,3.4vw,3.45rem);line-height:1.1;letter-spacing:-.045em}
+  .why-intro{font-size:1.01rem;line-height:1.7;color:#5b626a;margin-top:18px;max-width:650px}
+  .why-reasons{margin-top:20px;border-top:1px solid #dcdfe1}
+  .why-reason{display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:18px;padding:15px 0;border-bottom:1px solid #dcdfe1;align-items:start}
+  .why-icon{width:54px;height:54px;display:grid;place-items:center;color:var(--orange-deep);background:#fae8e0;border-left:3px solid var(--orange);transition:background .2s,color .2s}
+  .why-reason:hover .why-icon{background:var(--orange-deep);color:#fff}
+  .why-reason h3{font-size:clamp(1.18rem,1.5vw,1.4rem);line-height:1.28;letter-spacing:-.025em}
+  .why-reason p{margin-top:7px;color:#59626b;font-size:.97rem;line-height:1.54}
+  .why-link{display:inline-flex;align-items:center;gap:7px;font-size:.89rem;font-weight:700;color:var(--orange-deep);margin-top:10px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#e7b2a0}
+  .why-link:hover{text-decoration-color:currentColor}
+  .why-extra{display:flex;align-items:flex-start;gap:11px;background:#f1f3f4;padding:15px 17px;margin-top:15px;border-left:3px solid var(--orange)}
+  .why-extra :global(svg){flex:none;color:var(--orange-deep);margin-top:1px}
+  .why-extra p{font-size:.94rem;color:var(--ink);line-height:1.55}
+  .why-extra a{font-weight:700;color:var(--orange-deep);text-decoration:underline;text-underline-offset:3px}
+  @media(max-width:1050px){.why-layout{gap:32px;grid-template-columns: minmax(0,.86fr) minmax(0,1.14fr)}.why-visual{min-height:585px}.why-reason{padding-block:16px;grid-template-columns:46px minmax(0,1fr);gap:13px}.why-icon{width:46px;height:46px}.why-content h2{font-size:clamp(2rem,3.4vw,3rem)}.why-photo-content{padding:24px}.why-photo-content h3{font-size:2.15rem}}
+  @media(max-width:760px){.why-section{padding-block:52px}.why-section::before{display:none}.why-layout{grid-template-columns:1fr;gap:28px}.why-content{grid-area:auto;order:-1;padding-block:0}.why-visual{grid-area:auto;min-height:440px}.why-visual>img{object-position:center 45%}.why-photo-content h3{font-size:2.45rem}.why-intro{margin-top:13px;line-height:1.6}.why-reasons{margin-top:20px}}
+  @media(max-width:420px){.why-photo-content{padding:23px 19px}.why-photo-content h3{font-size:2rem}.why-photo-content p{font-size:.94rem}.why-visual{min-height:425px}.why-photo-content .button{font-size:.9rem;padding:12px 13px}.why-content h2{font-size:2.12rem}.why-reason h3{font-size:1.18rem}}
+  @media(prefers-reduced-motion:reduce){.why-icon{transition:none}}
+</style>

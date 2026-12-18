@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import {europeanUrl,europeanBooking} from '../lib/business';
+const {detail=false}=Astro.props;
+---
+<section class="european-cta" aria-labelledby="european-cta-title">
+  <div class="shell european-cta-inner">
+    <div class="experience-mark"><strong>80</strong><div><span>YEARS IN</span><span>BUSINESS</span></div></div>
+    <div class="european-message"><p class="eyebrow light"><span></span> European car specialists · Calgary</p><h2 id="european-cta-title">Precision care for your European vehicle.</h2><p>From diagnostics to scheduled maintenance and repairs, tell us your make, model and what your car needs.</p></div>
+    <div class="european-actions"><a class="button" href={europeanBooking}><Icon name="calendar" size={19}/> Book European car care</a>{!detail&&<a class="european-secondary" href={europeanUrl}>Explore European vehicle care</a>}</div>
+  </div>
+</section>
+<style>
+.european-cta{color:#fff;background:linear-gradient(110deg,#181b1e,#282d31);border-block:1px solid #41464b;overflow:hidden;position:relative;isolation:isolate}
+.european-cta::after{content:"";position:absolute;width:140px;height:290px;right:-85px;top:-70px;background:var(--orange);transform:skewX(-27deg);z-index:-1;opacity:.9}
+.european-cta-inner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:36px;padding-block:35px}
+.experience-mark{display:flex;align-items:center;gap:11px;padding-right:32px;border-right:1px solid #ffffff3b;white-space:nowrap}
+.experience-mark strong{font:700 104px/.84 Barlow,sans-serif;color:#ff7540;letter-spacing:-.03em}
+.experience-mark div{font-size:14px;font-weight:700;line-height:1.45;letter-spacing:.1em;display:flex;flex-direction:column}
+.european-message .eyebrow{margin-bottom:10px;font-size:.74rem}.european-message h2{font-size:clamp(1.55rem,2.3vw,2.25rem);letter-spacing:-.04em}.european-message p:not(.eyebrow){font-size:1rem;color:#d0d5d9;margin-top:11px;max-width:610px}
+.european-actions{display:flex;align-items:stretch;flex-direction:column;gap:10px}.european-actions .button{padding-inline:18px;white-space:nowrap}.european-secondary{color:#edeff1;text-align:center;font-size:.91rem;text-decoration:underline;text-underline-offset:4px}.european-secondary:hover{color:#ff8754}
+@media(max-width:1000px){.european-cta-inner{grid-template-columns:auto minmax(0,1fr);gap:24px}.european-actions{grid-column:2;justify-self:start}.experience-mark strong{font-size:86px}.experience-mark{padding-right:22px}}
+@media(max-width:600px){.european-cta-inner{grid-template-columns:1fr;gap:20px;padding-block:27px}.experience-mark{border:0;border-bottom:1px solid #ffffff3b;padding:0 0 18px;justify-self:start}.experience-mark strong{font-size:90px}.european-actions{grid-column:auto;width:100%}.european-cta::after{opacity:.4}.european-message h2{font-size:1.92rem}}
+</style>

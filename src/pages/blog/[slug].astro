@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import Callout from '../../components/Callout.astro';
+import {articles} from '../../lib/content';
+export const getStaticPaths=()=>articles.map(article=>({params:{slug:article.slug},props:{article}}));
+const {article}=Astro.props;
+---
+<Base title={article.title+' | GTB AUTO'} description={article.description} active="blog">
+<section class="inner-hero" style={'--inner-image:url(/images/'+article.image+'.webp)'}><div class="shell"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / {article.category}</div><p class="eyebrow light"><span></span> {article.category}</p><h1>{article.title}</h1><p>{article.description}</p></div></section>
+<article class="section"><div class="shell article-layout"><div class="article-content">{article.sections.map(([heading,body])=><section><h2>{heading}</h2><p>{body}</p></section>)}<a class="button" href="/book-appointment/">Request a service appointment</a></div><aside><h2>More guides</h2>{articles.filter(a=>a.slug!==article.slug).map(a=><a href={'/blog/'+a.slug+'/'}><img src={'/images/'+a.image+'.webp'} width="240" height="135" loading="lazy" alt=""/><strong>{a.title}</strong></a>)}</aside></div></article>
+<Callout/>
+</Base>

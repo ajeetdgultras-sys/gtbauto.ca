@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import Callout from '../../components/Callout.astro';
+import {articles} from '../../lib/content';
+---
+<Base title="Calgary Automotive Care Guides | GTB AUTO Blog" description="Read GTB AUTO’s guides to European car maintenance, winter tires and car detailing in Calgary." active="blog">
+<section class="inner-hero" style="--inner-image:url(/images/winter.webp)"><div class="shell"><div class="breadcrumbs"><a href="/">Home</a> / Blog</div><p class="eyebrow light"><span></span> GTB AUTO Resources</p><h1>Insights for the<br/><em>road ahead.</em></h1><p>Automotive guides for Calgary's changing seasons and your European vehicle.</p></div></section>
+<section class="section"><div class="shell blog-grid">{articles.map(a=><article class="blog-card"><a class="blog-image" href={'/blog/'+a.slug+'/'}><img src={'/images/'+a.image+'.webp'} alt={a.title} width="450" height="250" loading="lazy"/></a><div class="blog-body"><p class="blog-category">{a.category}</p><h2><a href={'/blog/'+a.slug+'/'}>{a.title}</a></h2><p>{a.description}</p><a class="text-link" href={'/blog/'+a.slug+'/'}>Read article</a></div></article>)}</div></section>
+<Callout/>
+</Base>

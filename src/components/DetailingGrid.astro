@@ -1,0 +1,9 @@
+---
+import {detailingServices,detailUrl} from '../lib/detailing';
+import ServiceVisualCards from './ServiceVisualCards.astro';
+const {limit=8,heading='Detailing for every part of your car.',intro='Choose the service that fits your vehicle and the results you want.'}=Astro.props;
+const cards=detailingServices.slice(0,limit).map(d=>({title:d.name,body:d.description,detail:d.group,image:d.image,href:detailUrl(d.slug),icon:'sparkles'}));
+---
+<ServiceVisualCards id="detailing-services" eyebrow="Detailing services in Calgary" heading={heading} intro={intro} cards={cards} carousel={true} dark={true}/>
+<div class="detailing-service-links shell"><nav aria-label="All detailing treatments">{detailingServices.slice(0,limit).map(d=><a href={detailUrl(d.slug)}>{d.short}</a>)}</nav></div>
+<style>.detailing-service-links{margin-top:-23px;padding-bottom:28px;position:relative}.detailing-service-links nav{display:flex;flex-wrap:wrap;gap:8px;padding:18px;background:#fff;border:1px solid #dbe0e3}.detailing-service-links a{padding:8px 12px;border:1px solid #d8dcdf;font-size:.94rem;font-weight:700}.detailing-service-links a:hover{color:var(--orange-deep);border-color:var(--orange)}</style>

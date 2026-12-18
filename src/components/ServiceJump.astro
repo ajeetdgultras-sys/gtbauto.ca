@@ -1,0 +1,5 @@
+---
+import Icon from './Icon.astro';
+const {links=[{label:'Overview',href:'#overview'},{label:'Service options',href:'#service-options'},{label:'Calgary location',href:'#calgary-service'},{label:'FAQs',href:'#service-faq'}]}=Astro.props;
+---
+<nav class="service-jump" aria-label="On this page"><div class="shell">{links.map((l:any)=><a href={l.href}>{l.label}</a>)}<a href="#service-request-form"><Icon name="calendar" size={18}/> Request service</a></div></nav>

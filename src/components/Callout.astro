@@ -1,0 +1,5 @@
+---
+import Icon from './Icon.astro';
+const {title='Your next service starts here.',text='European specialist care, detailing, repairs and tires — in Calgary.'}=Astro.props;
+---
+<section class="callout"><div class="shell callout-inner"><div class="callout-icon"><Icon name="calendar" size={42}/></div><div><h2>{title}</h2><p>{text}</p></div><a class="button dark-button" href="/book-appointment/">Request an appointment</a></div></section>

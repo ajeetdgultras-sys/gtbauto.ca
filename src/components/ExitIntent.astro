@@ -1,0 +1,93 @@
+---
+import Icon from './Icon.astro';
+import {phoneHref,phoneDisplay} from '../lib/business';
+import {services} from '../lib/content';
+import {detailingServices} from '../lib/detailing';
+
+const path=Astro.url.pathname;
+const service=services.find(s=>path.startsWith('/services/'+s.slug+'/'));
+const detail=detailingServices.find(d=>path.includes('/'+d.slug+'/'));
+const params=new URLSearchParams();
+if(service)params.set('service',service.name);
+if(detail)params.set('detail',detail.name);
+const bookingHref='/book-appointment/'+(params.size?'?'+params.toString():'');
+---
+<dialog class="gtb-exit" aria-labelledby="exit-heading" aria-describedby="exit-description" data-exit-dialog>
+  <div class="exit-layout">
+    <div class="exit-photo" aria-hidden="true"><span>GTB AUTO<br/><strong>CALGARY</strong></span></div>
+    <div class="exit-copy">
+      <button type="button" class="exit-close" aria-label="Close appointment suggestion" data-exit-close autofocus><span aria-hidden="true">×</span></button>
+      <p class="eyebrow"><span></span> Your next service</p>
+      <h2 id="exit-heading">Before you go,<br/> <em>let’s talk about your car.</em></h2>
+      <p id="exit-description">Tell us what your vehicle needs. We’ll help you choose the right service at our Macleod Trail SE location.</p>
+      <a class="button exit-book" href={bookingHref}><Icon name="calendar" size={20}/> Request an appointment</a>
+      <a class="exit-call" href={phoneHref}><Icon name="phone" size={18}/> Call {phoneDisplay}</a>
+      <button type="button" class="exit-continue" data-exit-close>Continue browsing</button>
+    </div>
+  </div>
+</dialog>
+<script>
+  const exit=document.querySelector<HTMLDialogElement>('[data-exit-dialog]');
+  if(exit&&typeof exit.showModal==='function'){
+    const entered=Date.now();
+    const isMobile=matchMedia('(pointer: coarse)');
+    const key='gtb-exit-suggestion-v1';
+    let displayed=false,formStarted=false,contactClicked=false,previousY=window.scrollY,furthest=previousY,upDistance=0;
+    let lastFocus:HTMLElement|null=null;
+    const alreadySeen=()=>{try{return sessionStorage.getItem(key)==='1'}catch{return displayed}};
+    const remember=()=>{displayed=true;try{sessionStorage.setItem(key,'1')}catch{}};
+    function eligible(){
+      return !displayed&&!alreadySeen()&&!formStarted&&!contactClicked&&!document.hidden&&
+        !document.querySelector('dialog[open], #nav.open')&&
+        !document.activeElement?.closest('form, input, textarea, select, [contenteditable="true"]');
+    }
+    function open(){
+      if(!eligible())return;
+      lastFocus=document.activeElement instanceof HTMLElement?document.activeElement:null;
+      remember();exit!.showModal();
+      exit!.querySelector<HTMLElement>('[data-exit-close]')?.focus({preventScroll:true});
+    }
+    // Exit intent is meaningful on a mouse; do not intercept Back, tab close, or page navigation.
+    document.addEventListener('mouseout',e=>{
+      if(!isMobile.matches&&Date.now()-entered>=12000&&e.relatedTarget===null&&e.clientY<=5)open();
+    });
+    // Touch screens have no reliable cursor exit intent. Use a deliberate return
+    // toward the top after an engaged visit instead of showing an entry interstitial.
+    window.addEventListener('scroll',()=>{
+      const y=Math.max(0,window.scrollY);
+      furthest=Math.max(y,furthest);
+      if(y<previousY)upDistance+=previousY-y;else if(y>previousY+8)upDistance=0;
+      previousY=y;
+      if(isMobile.matches&&Date.now()-entered>=30000&&furthest>=Math.max(420,window.innerHeight*.8)&&upDistance>=260&&y<window.innerHeight*.65)open();
+    },{passive:true});
+    document.addEventListener('input',e=>{if((e.target as HTMLElement)?.closest('form'))formStarted=true},{passive:true});
+    document.addEventListener('click',e=>{const link=(e.target as HTMLElement)?.closest<HTMLAnchorElement>('a[href]');if(link&&/^(tel:|mailto:|\/book-appointment\/)/.test(link.getAttribute('href')||''))contactClicked=true});
+    exit.querySelectorAll('[data-exit-close]').forEach(b=>b.addEventListener('click',()=>exit.close()));
+    exit.addEventListener('click',e=>{if(e.target===exit){const r=exit.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)exit.close()}});
+    exit.addEventListener('close',()=>{if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true})});
+  }
+</script>
+<style>
+.gtb-exit{position:fixed;inset:0;border:0;padding:0;max-width:min(760px,calc(100vw - 36px));width:760px;max-height:calc(100dvh - 28px);overflow:auto;color:var(--ink);background:#fff;margin:auto;box-shadow:0 24px 90px #0008;border-top:4px solid var(--orange);border-radius:3px}
+.gtb-exit::backdrop{background:#101519a8;backdrop-filter:blur(2px)}
+.gtb-exit[open]{animation:exit-enter .25s ease-out both}
+@keyframes exit-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.exit-layout{display:grid;grid-template-columns:minmax(0,.77fr) minmax(0,1.23fr)}
+.exit-photo{min-height:100%;background:linear-gradient(0deg,#151b1eee,#14191c0b 70%),url('/images/diagnostics.webp') center/cover;display:flex;align-items:flex-end;padding:24px;border-right:3px solid var(--orange)}
+.exit-photo span{font:700 29px/1.05 Manrope,Arial,sans-serif;letter-spacing:-.04em;color:#fff}
+.exit-photo strong{font:700 17px/1.4 Barlow,Arial,sans-serif;letter-spacing:.12em;color:#ff915c}
+.exit-copy{position:relative;padding:36px 30px 28px;min-width:0}
+.exit-close{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:#f1f2f3;color:var(--ink);font-size:28px;line-height:1;display:grid;place-items:center}
+.exit-close:hover{background:#e6e8e9}
+.exit-copy .eyebrow{font-size:.76rem;margin:1px 32px 13px 0}
+.exit-copy h2{font-size:clamp(1.75rem,3vw,2.42rem);line-height:1.12;letter-spacing:-.04em;margin:0}
+.exit-copy h2 em{color:var(--orange-deep);font-style:normal}
+.exit-copy>p:not(.eyebrow){font-size:1rem;line-height:1.6;color:#4c555e;margin:13px 0 19px}
+.exit-book{width:100%;min-height:48px;gap:9px;font-size:.94rem}
+.exit-call{display:flex;align-items:center;justify-content:center;min-height:44px;font-weight:700;gap:8px;color:var(--ink);padding:8px;border:1px solid #d3d6d8;margin-top:9px;font-size:.92rem}
+.exit-call svg{color:var(--orange-deep);flex:none}
+.exit-continue{display:block;margin:9px auto 0;background:transparent;color:#59636e;border:0;text-decoration:underline;text-underline-offset:4px;min-height:40px;font-size:.87rem}
+@media(max-width:650px){.gtb-exit{inset:auto 0 0;margin:0 auto;max-width:100%;width:100%;border-radius:10px 10px 0 0;max-height:calc(100dvh - 16px)}.exit-layout{display:block}.exit-photo{display:none}.exit-copy{padding:24px 22px max(14px,env(safe-area-inset-bottom))}.exit-copy h2{font-size:clamp(1.65rem,6vw,2.1rem)}.exit-copy h2 br{display:none}.exit-copy h2 em{display:inline}.exit-copy>p:not(.eyebrow){font-size:.94rem;margin:10px 0 14px}.exit-close{width:44px;height:44px}.exit-continue{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.gtb-exit[open]{animation:none}}
+:global(html[data-reduce-motion="true"]) .gtb-exit[open]{animation:none}
+</style>

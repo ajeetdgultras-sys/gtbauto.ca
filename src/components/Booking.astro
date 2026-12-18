@@ -1,0 +1,37 @@
+---
+import {services} from '../lib/content';
+import Icon from './Icon.astro';
+import {business,directionsUrl} from '../lib/business';
+---
+<section id="booking" class="booking section">
+  <div class="shell booking-grid">
+    <div class="booking-copy" data-reveal>
+      <p class="eyebrow light"><span></span> Request an appointment</p>
+      <h2>Let's get your<br/><em>car road-ready.</em></h2>
+      <p>Tell us what you drive and what you need. Start with a service request tailored to your vehicle.</p>
+      <div class="booking-location"><Icon name="pin" size={30}/><div><strong>{business.street}</strong><span>{business.city}, {business.region} {business.postal}, {business.country}</span><a class="booking-directions" href={directionsUrl} target="_blank" rel="noopener">Get directions</a></div></div>
+    </div>
+    <form class="appointment-form" id="appointment-form" method="post" action="/book-appointment/" data-reveal style="--reveal-delay:100ms">
+      <h3>Book a service</h3>
+      <p>Share your vehicle details and preferred service.</p>
+      <div class="form-grid">
+        <label>Full name<input name="name" required placeholder="Your name" autocomplete="name"/></label>
+        <label>Email address<input type="email" name="email" required placeholder="you@example.com" autocomplete="email"/></label>
+        <label>Vehicle make and model<input name="vehicle" required placeholder="e.g. BMW 3 Series"/></label>
+        <label>Service<select name="service" required><option value="">Select service</option>{services.map(s=><option value={s.name}>{s.name}</option>)}<option value="Other / not sure">Other / not sure</option></select></label>
+        <label class="full"><span class="field-label">Additional details <span>(optional)</span></span><textarea name="details" rows="3" placeholder="Tell us about your vehicle or service needs"></textarea></label>
+      </div>
+      <button class="button form-submit" type="submit"><Icon name="calendar" size={19}/> Prepare appointment request</button>
+      <p class="preview-note">Prefer a full appointment request? <a href="/book-appointment/">Choose your service and preferred date.</a> Your request is prepared locally and sent only when you choose to send the email.</p>
+      <div class="form-result" role="status" tabindex="-1" hidden></div>
+    </form>
+  </div>
+</section>
+<script>
+const form=document.querySelector<HTMLFormElement>('#appointment-form')!;
+const result=form.querySelector<HTMLElement>('.form-result')!;
+const params=new URLSearchParams(location.search);const from=params.get('service');
+const service=form.querySelector<HTMLSelectElement>('select[name="service"]')!;
+if(from && Array.from(service.options).some(o=>o.value===from))service.value=from;
+form.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(form);result.hidden=false;result.textContent='Your request is ready. Nothing has been sent. Open your email app and review before sending.';const a=document.createElement('a');const body=['GTB AUTO appointment request','Name: '+data.get('name'),'Email: '+data.get('email'),'Vehicle: '+data.get('vehicle'),'Service: '+data.get('service'),'Details: '+data.get('details'),'Please contact me to confirm availability.'].join('\r\n');a.href='mailto:info@gtbauto.ca?subject='+encodeURIComponent('GTB AUTO appointment request')+'&body='+encodeURIComponent(body);a.textContent=' Open email draft';a.style.textDecoration='underline';result.append(a);result.focus();});
+</script>

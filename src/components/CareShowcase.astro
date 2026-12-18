@@ -1,0 +1,48 @@
+---
+import Icon from './Icon.astro';
+const cards=[
+ {slug:'car-detailing-calgary',name:'Car Detailing',image:'service-detailing-v2',icon:'sparkles',tag:'Interior & exterior',headline:'Refresh and protect your finish.',text:'Interior and exterior detailing, paint polishing and protection tailored to your vehicle.',items:['Cabin & upholstery care','Paint finish & polishing'],className:'care-detail'},
+ {slug:'car-wash-calgary',name:'Car Washing',image:'service-wash-v2',icon:'droplet',tag:'Calgary road grime',headline:'A cleaner car, every season.',text:'Refresh your vehicle after dusty commutes, road salt and snowy Calgary days.',items:['Exterior washing','Seasonal grime removal'],className:'care-wash'},
+ {slug:'car-repair-calgary',name:'Auto Repair',image:'service-repair-v2',icon:'wrench',tag:'Mechanical care',headline:'Get back to confident driving.',text:'Discuss warning lights, unusual noises, brakes, suspension and maintenance.',items:['Diagnostic assessments','Mechanical repairs'],className:'care-repair'},
+ {slug:'tire-shop-calgary',name:'Tires & Wheels',image:'winter',icon:'wheel',tag:'Calgary seasonal care',headline:'Be ready when the weather changes.',text:'Plan seasonal tire changes, wheel fitment and installation for Calgary roads.',items:['Seasonal tire changes','Tire & wheel service'],className:'care-tire'}
+];
+---
+<section class="care-showcase" id="complete-car-care" aria-labelledby="care-title">
+ <div class="shell">
+  <div class="care-heading" data-reveal>
+   <div><p class="eyebrow"><span></span> Beyond the workshop</p><h2 id="care-title">From a refined finish<br/>to <em>road-ready confidence.</em></h2></div>
+   <p>GTB AUTO offers more than European car maintenance. Explore dedicated detailing, car wash, mechanical repair and tire services, all at our Calgary location.</p>
+  </div>
+  <div class="care-mosaic">
+   {cards.map((c,i)=><article class:list={['care-tile',c.className]} data-reveal style={'--reveal-delay:'+((i%2)*100)+'ms'}>
+    <div class="care-photo"><img src={'/images/'+c.image+'.webp'} width="900" height="650" alt={c.name+' automotive service illustration'} loading="lazy" decoding="async"/></div>
+    <div class="care-body">
+     <div class="care-meta"><span class="care-icon"><Icon name={c.icon} size={25}/></span><span>{c.name}</span><span class="care-tag">{c.tag}</span></div>
+     <h3>{c.headline}</h3><p>{c.text}</p>
+     <ul>{c.items.map(item=><li><Icon name="check" size={16}/>{item}</li>)}</ul>
+     <a class="care-link" href={'/services/'+c.slug+'/'}>Explore {c.name.toLowerCase()} <Icon name="plus" size={19}/></a>
+    </div>
+   </article>)}
+  </div>
+ </div>
+</section>
+<style>
+.care-showcase{background:#f0f1f2;padding:78px 0 82px;position:relative;isolation:isolate;overflow:hidden}
+.care-showcase::before{content:"";position:absolute;width:420px;height:420px;border:1px solid #dfe1e3;transform:rotate(36deg);right:-250px;top:-210px;z-index:-1;box-shadow:0 0 0 24px #e7e8e9,0 0 0 25px #dfe1e3}
+.care-heading{display:grid;grid-template-columns:1.4fr .72fr;gap:42px;align-items:end;margin-bottom:36px}.care-heading h2{font-size:clamp(2.45rem,4vw,3.62rem);line-height:1.08;letter-spacing:-.045em}.care-heading>p{font-size:1.04rem;line-height:1.65;color:#555f66;margin-bottom:4px;max-width:410px}
+.care-mosaic{display:grid;grid-template-columns:1.13fr .87fr;gap:15px}
+.care-tile{position:relative;min-width:0;min-height:400px;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden;background:#191e21;color:#fff}
+.care-photo{position:absolute;inset:0;z-index:-2;overflow:hidden}.care-photo img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .85s cubic-bezier(.2,.75,.25,1)}
+.care-tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#141719 0%,#161a1de8 22%,#171c1f8a 55%,#15191c12 85%)}
+.care-tile::after{content:"";position:absolute;height:4px;left:0;bottom:0;width:100%;background:var(--orange);transform-origin:left;transform:scaleX(.19);transition:transform .42s}
+.care-tile:hover::after,.care-tile:focus-within::after{transform:scaleX(1)}.care-tile:hover img,.care-tile:focus-within img{transform:scale(1.045)}
+.care-detail{min-height:483px}.care-wash{min-height:483px}.care-detail img{object-position:center 39%}.care-wash img{object-position:center 45%}
+.care-body{padding:28px 31px;width:100%;min-width:0}.care-meta{display:flex;align-items:center;gap:11px;margin-bottom:13px;color:#fff;font-size:.92rem;font-weight:700;flex-wrap:wrap}.care-icon{width:43px;height:43px;background:var(--orange-deep);display:grid;place-items:center;flex:none;clip-path:polygon(0 0,100% 0,100% 75%,75% 100%,0 100%)}.care-tag{font-size:.76rem;color:#d6d9dc;font-weight:500;border-left:1px solid #ffffff55;padding-left:11px}
+.care-body h3{color:white;font-size:clamp(1.85rem,2.45vw,2.65rem);line-height:1.08;letter-spacing:-.035em;max-width:500px}.care-body>p{font-size:1rem;line-height:1.55;color:#e4e7e9;margin-top:12px;max-width:490px}.care-body ul{padding:0;list-style:none;display:flex;gap:7px 17px;flex-wrap:wrap;margin:15px 0}.care-body li{display:flex;align-items:center;gap:6px;color:#f2f3f5;font-size:.88rem;font-weight:700}.care-body li :global(svg){color:#ff8a52;flex:none}
+.care-link{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#202327;padding:11px 15px;font-weight:700;font-size:.94rem;transition:background .2s,color .2s}.care-link :global(svg){color:var(--orange-deep)}.care-link:hover{background:var(--orange-deep);color:white}.care-link:hover :global(svg){color:white}
+.care-repair,.care-tire{min-height:330px;align-items:stretch;display:grid;grid-template-columns:.9fr 1.1fr;background:#fff;color:var(--ink);border:1px solid #dfe2e4}.care-repair .care-photo,.care-tire .care-photo{position:relative;z-index:0;grid-column:1;grid-row:1}.care-repair::before,.care-tire::before{display:none}.care-repair .care-body,.care-tire .care-body{grid-column:2;grid-row:1;align-self:center;padding:23px 21px}.care-repair .care-meta,.care-tire .care-meta{color:var(--ink);gap:9px;margin-bottom:11px}.care-repair .care-icon,.care-tire .care-icon{color:white;width:37px;height:37px}.care-repair .care-tag,.care-tire .care-tag{color:#606a72;border:0;padding:0;display:none}.care-repair .care-body h3,.care-tire .care-body h3{color:#202327;font-size:clamp(1.45rem,1.8vw,1.9rem);line-height:1.12}.care-repair .care-body>p,.care-tire .care-body>p{color:#59646d;font-size:.94rem;margin-top:9px}.care-repair .care-body li,.care-tire .care-body li{color:#333e45;font-size:.82rem}.care-repair .care-body li :global(svg),.care-tire .care-body li :global(svg){color:var(--orange-deep)}.care-repair .care-body ul,.care-tire .care-body ul{margin:12px 0 16px;gap:5px}.care-repair .care-link,.care-tire .care-link{background:#202327;color:white;font-size:.83rem;padding:10px 12px}.care-repair .care-link :global(svg),.care-tire .care-link :global(svg){color:#ff8652}.care-tire img{object-position:52% center}
+@media(max-width:1000px){.care-mosaic{grid-template-columns:1fr 1fr}.care-repair,.care-tire{grid-template-columns:1fr}.care-repair .care-photo,.care-tire .care-photo{height:188px;grid-column:1;grid-row:1}.care-repair .care-body,.care-tire .care-body{grid-column:1;grid-row:2}.care-heading{gap:22px}.care-detail,.care-wash{min-height:460px}}
+@media(max-width:700px){.care-showcase{padding:50px 0}.care-heading{grid-template-columns:1fr;gap:14px;margin-bottom:25px}.care-heading h2{font-size:2.35rem}.care-heading>p{max-width:100%;font-size:1rem}.care-mosaic{grid-template-columns:1fr;gap:12px}.care-detail,.care-wash{min-height:420px}.care-body{padding:23px}.care-body h3{font-size:2rem}.care-repair,.care-tire{grid-template-columns:1fr 1.2fr;min-height:300px}.care-repair .care-photo,.care-tire .care-photo{height:auto;grid-column:1;grid-row:1}.care-repair .care-body,.care-tire .care-body{grid-column:2;grid-row:1;padding:18px 13px}.care-repair .care-body h3,.care-tire .care-body h3{font-size:1.35rem}.care-repair .care-meta,.care-tire .care-meta{font-size:.82rem}.care-repair .care-body>p,.care-tire .care-body>p{font-size:.87rem}.care-link{font-size:.88rem}}
+@media(max-width:370px){.care-repair,.care-tire{grid-template-columns:1fr}.care-repair .care-photo,.care-tire .care-photo{height:172px;grid-row:1}.care-repair .care-body,.care-tire .care-body{grid-column:1;grid-row:2}.care-body{padding:20px}.care-detail,.care-wash{min-height:450px}}
+@media(prefers-reduced-motion:reduce){.care-photo img,.care-tile::after{transition:none}}
+</style>

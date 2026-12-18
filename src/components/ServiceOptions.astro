@@ -1,0 +1,13 @@
+---
+import ServiceVisualCards from './ServiceVisualCards.astro';
+import {serviceSubtypes,subtypeUrl} from '../lib/service-subtypes';
+const {parent,extra,service,heading='Choose your service',intro=extra.subtitle}=Astro.props;
+const children=serviceSubtypes.filter(s=>s.parent===parent);
+const optionImages:Record<string,string[]>={
+ 'car-repair-calgary':['diagnostics','repair'],
+ 'tire-shop-calgary':['winter','tires']
+};
+const childImages:Record<string,string>={'diagnostics-calgary':'diagnostics','maintenance-calgary':'workshop','repair-calgary':'repair','exterior-car-wash-calgary':'washing','interior-exterior-car-wash-calgary':'interior'};
+const cards=children.length?children.map(s=>({title:s.name,body:s.description.replace(' inquiries',' services').replace('appointments','services'),items:s.items.slice(0,3),image:childImages[s.slug]||s.image,icon:s.icon,href:subtypeUrl(s)})):extra.sections.map((s:any,i:number)=>({...s,image:optionImages[parent]?.[i]||service.image,icon:service.icon,href:undefined}));
+---
+<ServiceVisualCards id="service-options" eyebrow={service.name} heading={heading} intro={intro} cards={cards.map((s:any)=>({...s,href:s.href||'#service-request-form',cta:s.href?'Explore service':'Request this service',detail:s.items?.slice(0,2).join(' · ')}))} carousel={true} dark={true}/>

@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import {business,directionsUrl} from '../lib/business';
+---
+<section class="footer-booking" aria-label="Book your Calgary automotive service">
+  <div class="shell footer-banner">
+    <div class="footer-banner-copy" data-reveal>
+      <p class="eyebrow light"><span></span> Calgary automotive specialists</p>
+      <h2>Car trouble?<br/>Let's get you road-ready.</h2>
+      <p>European car care, detailing, car washing, repairs and tires.</p>
+    </div>
+    <div class="footer-banner-photo" data-reveal style="--reveal-delay:100ms" aria-hidden="true">
+      <img src="/images/cta-technician.webp" width="658" height="720" loading="lazy" decoding="async" alt=""/>
+    </div>
+    <div class="footer-banner-actions">
+      <a class="button dark-button" href="/book-appointment/"><Icon name="calendar" size={21}/> Book an appointment</a>
+      <a class="cta-location" href={directionsUrl} target="_blank" rel="noopener"><Icon name="pin" size={19}/><span>{business.street}, Calgary<br/><strong>Get directions</strong></span></a>
+    </div>
+  </div>
+</section>
+<style>
+.footer-booking{background:linear-gradient(180deg,#fff 0% 44%,#181c1f 44% 100%);padding:44px 0 0;position:relative}
+.footer-banner{min-height:224px;position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(210px,.78fr) minmax(220px,.9fr);align-items:center;gap:18px;isolation:isolate;background:linear-gradient(110deg,#b83809,#de541b 68%,#bf3d0b);border-top:4px solid #ff8b4d;color:#fff;padding:30px 34px 30px 37px}
+.footer-banner::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(125deg,transparent 54%,#0d101220 54% 78%,transparent 78%);pointer-events:none}
+.footer-banner-copy{z-index:2;min-width:0}
+.footer-banner-copy .eyebrow{color:#fff;margin:0 0 11px;font-size:.73rem}.footer-banner-copy .eyebrow span{background:white}
+.footer-banner .footer-banner-copy h2{color:white;font-size:clamp(1.8rem,2.45vw,2.6rem);line-height:1.12;letter-spacing:-.04em;margin:0}
+.footer-banner .footer-banner-copy p:not(.eyebrow){color:#fff5ed;margin:12px 0 0;font-size:1rem;line-height:1.45}
+.footer-banner-photo{position:relative;align-self:stretch;min-height:160px;pointer-events:none;z-index:1}
+.footer-banner-photo img{position:absolute;width:auto;max-width:none;height:calc(100% + 88px);bottom:-30px;left:50%;transform:translateX(-50%);object-fit:contain;object-position:bottom;filter:drop-shadow(1px 5px 10px #63230153)}
+.footer-banner-actions{display:flex;flex-direction:column;align-items:stretch;gap:13px;position:relative;z-index:3}
+.footer-banner-actions .button{background:#202327;color:white;min-height:54px;padding:13px 14px;white-space:nowrap;font-size:.96rem}
+.footer-banner-actions .button:hover{background:#101315}
+.cta-location{display:flex;align-items:center;justify-content:center;gap:9px;line-height:1.4;font-size:.9rem;color:#fff}
+.cta-location :global(svg){flex:none}.cta-location strong{text-decoration:underline;text-underline-offset:3px}.cta-location:hover strong{color:#fff3d7}
+@media(max-width:1050px){.footer-banner{grid-template-columns:minmax(0,1.1fr) 190px minmax(205px,.85fr);gap:12px;padding-inline:23px}.footer-banner-photo img{height:calc(100% + 64px)}.footer-banner .footer-banner-copy h2{font-size:2rem}}
+@media(max-width:800px){.footer-banner{grid-template-columns:minmax(0,1fr) 180px;gap:22px;padding:27px}.footer-banner-photo{grid-column:2;grid-row:1/3}.footer-banner-photo img{height:calc(100% + 48px);max-width:250px}.footer-banner-actions{grid-column:1;align-items:flex-start}.footer-banner-actions .button{white-space:normal}.cta-location{justify-content:flex-start}}
+@media(max-width:560px){.footer-booking{padding-top:27px}.footer-banner{grid-template-columns:1fr;padding:24px 20px 0;gap:18px}.footer-banner-copy{grid-row:1}.footer-banner-actions{grid-row:2;width:100%;align-items:stretch}.footer-banner-photo{grid-column:1;grid-row:3;min-height:182px;margin-top:4px}.footer-banner-photo img{height:200px;max-width:90%;bottom:0}.cta-location{justify-content:center}.footer-banner .footer-banner-copy h2{font-size:1.95rem}}
+</style>
