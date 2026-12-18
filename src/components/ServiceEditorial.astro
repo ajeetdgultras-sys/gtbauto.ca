@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import ServiceDeep from './ServiceDeep.astro';
+import ServiceDecisionGuide from './ServiceDecisionGuide.astro';
 import {phoneHref,phoneDisplay,directionsUrl,fullAddress} from '../lib/business';
 const {data,service,book}=Astro.props;
 ---
@@ -11,10 +12,9 @@ const {data,service,book}=Astro.props;
  </div>
 </section>
 <slot name="service-options"/>
-<section class="section editorial-guide" id="service-guide">
+<ServiceDecisionGuide slug={service.slug} id="service-guide"/>
+<section class="section editorial-guide" id="service-pricing">
  <div class="shell">
-  <div class="editorial-head" data-reveal><div><p class="eyebrow"><span></span> Your service guide</p><h2>{data.guideHeading}</h2></div><p>{data.guideIntro}</p></div>
-  <div class="editorial-guide-grid">{data.guide.map((g:any,i:number)=><article class="editorial-guide-card" data-reveal style={'--reveal-delay:'+i*70+'ms'}><span class="guide-icon"><Icon name={['diagnostic','calendar','shield','car'][i]} size={27}/></span><h3>{g.title}</h3><p>{g.body}</p></article>)}</div>
   <div class="editorial-quote" data-reveal><div><p class="eyebrow light"><span></span> Request a tailored quote</p><h2>{data.costHeading}</h2><p>{data.cost}</p><a class="button" href="#service-request-form">Request a quote</a></div><div class="quote-factors"><h3>What affects your estimate</h3>{data.costFactors.map((f:string)=><div><Icon name="check" size={20}/>{f}</div>)}</div></div>
  </div>
 </section>

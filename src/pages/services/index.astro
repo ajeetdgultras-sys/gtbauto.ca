@@ -6,6 +6,7 @@ import DetailingGrid from '../../components/DetailingGrid.astro';
 import ServiceCards from '../../components/ServiceCards.astro';
 import ServiceJump from '../../components/ServiceJump.astro';
 import ServiceLocal from '../../components/ServiceLocal.astro';
+import ServiceDecisionGuide from '../../components/ServiceDecisionGuide.astro';
 import {services} from '../../lib/content';
 import {serviceSubtypes,subtypeUrl} from '../../lib/service-subtypes';
 import {bookService,phoneHref,phoneDisplay} from '../../lib/business';
@@ -34,13 +35,7 @@ const faq=[
 <div class="service-map-grid">{services.map((s,i)=><article data-reveal><Icon name={s.icon} size={30}/><h3><a href={'/services/'+s.slug+'/'}>{copy[i].headline}</a></h3><p>{copy[i].body}</p>{copy[i].links.length>0&&<ul>{copy[i].links.map(l=><li><a href={l.href}>{l.label}</a></li>)}</ul>}<a class="service-map-link" href={'/services/'+s.slug+'/'}>Explore {s.short.toLowerCase()} <Icon name="plus" size={17}/></a></article>)}</div>
 </div></section>
 <DetailingGrid heading="The right detailing treatment for your vehicle." intro="Choose interior, exterior or full care, or protect your finish with specialist treatments. Each service has a dedicated guide and appointment form."/>
-<section class="section catalogue-guide" id="service-guide"><div class="shell"><div class="editorial-head" data-reveal><div><p class="eyebrow light"><span></span> Choose the right care</p><h2>What does your vehicle need?</h2></div><p>Start with the problem you want to solve.</p></div><div class="catalogue-scenarios">
-{[
- ['Dashboard warning or running issue','Start with European diagnostics or general car repair.','/services/european-car-specialists-calgary/diagnostics-calgary/','diagnostic'],
- ['Dirty cabin or dull paint','Choose interior or exterior detailing based on the condition.','/services/car-detailing-calgary/','sparkles'],
- ['Everyday road grime','An exterior wash or an inside-and-out refresh may be enough.','/services/car-wash-calgary/','droplet'],
- ['Seasonal tires or wheel concerns','Discuss tire specifications, changeovers and wheel care.','/services/tire-shop-calgary/','wheel'],
-].map(([h,p,href,icon])=><a data-reveal href={href}><Icon name={icon} size={30}/><h3>{h}</h3><p>{p}</p><span>Find service <Icon name="plus" size={18}/></span></a>)}</div><div class="catalogue-help"><div><h3>Not sure where to start?</h3><p>Tell us about your vehicle and what you need help with.</p></div><a class="button" href="#service-request-form">Request a service</a><a class="button button-outline" href={phoneHref}>Call {phoneDisplay}</a></div></div></section>
+<ServiceDecisionGuide slug="services" id="service-guide" theme="dark"/>
 <section class="section hub-planning" id="service-process"><div class="shell hub-plan-grid"><div data-reveal><p class="eyebrow"><span></span> Plan your appointment</p><h2>One Calgary location. The right care for your car.</h2><p>Tell us the year, make and model, the work you are looking for, and any current symptoms or finish concerns. We can help you select the right service and discuss appointment availability.</p><a class="button" href="#service-request-form">Request a service</a></div><div class="hub-plan-steps" data-reveal><article><Icon name="car" size={28}/><div><h3>Choose your service</h3><p>Start with routine maintenance, a repair assessment, wash, detailing or tire care.</p></div></article><article><Icon name="diagnostic" size={28}/><div><h3>Tell us the vehicle condition</h3><p>Share the relevant warning, paint finish, existing protection, cabin concerns or tire setup.</p></div></article><article><Icon name="calendar" size={28}/><div><h3>Discuss your quote and appointment</h3><p>Confirm the agreed scope, availability and estimate before the visit.</p></div></article></div></div></section>
 <ServiceLocal/>
 <section class="section editorial-faq" id="service-faq"><div class="shell editorial-faq-grid"><div data-reveal><p class="eyebrow"><span></span> Common questions</p><h2>Before you visit GTB AUTO.</h2><p>Have another question? Contact our Calgary location.</p><a class="button dark-button" href={phoneHref}>Call {phoneDisplay}</a></div><div class="faq-list">{faq.map(([q,a])=><details><summary>{q}<Icon name="plus" size={22}/></summary><p>{a}</p></details>)}</div></div></section>

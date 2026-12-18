@@ -22,3 +22,12 @@ Homepage targets GTB AUTO + European car care and the full local service offerin
 
 ## Next measurement steps
 Establish baseline impressions, clicks, queries and conversions in Search Console and GA4. Compare service-level visibility and actual calls/appointment submissions. Refine page titles and copy in response to evidence, not unsupported search-volume guesses. Confirm Google Business Profile ownership, accurate address, opening hours, photos, reviews and services. Local links and genuine citations matter; adding pages alone cannot guarantee rankings.
+
+## Service-page editorial system
+The directory, five pillar pages, and all 24 existing child pages now have a focused, crawlable decision guide in `src/lib/service-decisions.ts`. Keep the choices, links, Calgary context, prep checklist and references specific to the page's intent. The client-side selection enhances the server-rendered content; non-JavaScript visitors retain the complete guide.
+
+- Use actual workshop and customer-approved photographs when provided. Existing imagery is illustrative, not a case study or testimonial.
+- Do not imply dealer affiliation, factory certification, particular diagnostic equipment, warranty coverage, fixed prices, guaranteed outcomes or availability without confirmation.
+- Cite appropriate manufacturer guidance for maintenance, City of Calgary information for winter road materials, and Transport Canada winter-tire guidance. Link to authoritative sources only when they clarify the page's subject.
+- Avoid copying case studies or adding keyword-swapped pages. For verified jobs, record the vehicle (with owner permission), concern, actual findings, work performed and documented result.
+- Keep the right-hand quote form and requested service context. Current requests prepare a local email draft; they are not submitted automatically and do not represent confirmed bookings. Connect the approved lead backend separately before launch.

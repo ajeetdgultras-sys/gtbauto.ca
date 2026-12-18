@@ -2,6 +2,7 @@
 import Icon from './Icon.astro';
 import ServiceVisualCards from './ServiceVisualCards.astro';
 import ServiceDeep from './ServiceDeep.astro';
+import ServiceDecisionGuide from './ServiceDecisionGuide.astro';
 import {depth} from '../lib/service-depth';
 import {phoneHref,phoneDisplay,directionsUrl,fullAddress} from '../lib/business';
 const {item,guide,photo,related,parentLabel,parentUrl}=Astro.props;
@@ -17,13 +18,14 @@ for(const card of crossLinks) if(relatedCards.length<4&&!relatedCards.some((s:an
   <div class="leaf-visual" data-reveal><img src={'/images/'+photo+'.webp'} width="850" height="625" loading="lazy" alt={item.name+' service illustration'}/><div><span>GTB AUTO · 80 years in business</span><strong>{item.name}</strong></div></div>
  </div>
 </section>
-<ServiceVisualCards id="service-options" eyebrow={item.name} heading="What’s included in this service?" intro="Here are the key areas we address. We’ll confirm the exact work for your vehicle before the appointment." cards={extra.scope} carousel={false} dark={true}/>
-<section class="section leaf-advice" id="service-guide"><div class="shell">
+<ServiceVisualCards id="service-options" eyebrow={item.name} heading={item.name+" service scope"} intro="Explore the areas this service can address; the exact scope depends on the vehicle and its condition." cards={extra.scope} carousel={false} dark={true}/>
+<ServiceDecisionGuide slug={item.slug} id="service-guide"/>
+<section class="section leaf-advice" id="service-pricing"><div class="shell">
  <div class="editorial-head" data-reveal><div><p class="eyebrow"><span></span> Understanding your service</p><h2>{guide.heading}</h2></div><p>{guide.context}</p></div>
  <div class="leaf-advice-grid">{item.sections.map(([t,b]:string[],i:number)=><article data-reveal style={'--reveal-delay:'+i*85+'ms'}><Icon name={i===0?'diagnostic':'shield'} size={33}/><h3>{t}</h3><p>{b}</p></article>)}</div>
  <div class="editorial-quote" data-reveal><div><p class="eyebrow light"><span></span> Service pricing</p><h2>Request a tailored quote.</h2><p>{guide.pricing}</p><a href="#service-request-form" class="button">Get a service quote</a></div><div class="quote-factors"><h3>Factors that affect pricing</h3>{guide.factors.map((f:string)=><div><Icon name="check" size={20}/>{f}</div>)}</div></div>
  </div></section>
-<ServiceDeep slug={item.slug}/>
+<ServiceDeep slug={item.slug} showFit={false}/>
 <section class="section leaf-visit" id="calgary-service"><div class="shell local-editorial-grid"><div data-reveal><p class="eyebrow"><span></span> Plan your visit</p><h2>Before you bring your vehicle.</h2><p class="editorial-paragraph">{guide.prep}</p><p class="editorial-paragraph">Find GTB AUTO on Macleod Trail SE in South Calgary. Contact us to confirm service suitability and appointment availability.</p><a class="text-link" href={directionsUrl} target="_blank" rel="noopener">Get directions</a></div><div class="local-editorial-card" data-reveal><Icon name="pin" size={31}/><h3>GTB AUTO Calgary</h3><address>{fullAddress}</address><a href={phoneHref} class="local-editorial-phone">{phoneDisplay}</a><a class="button button-dark-outline" href="/contact/">Contact & location</a></div></div></section>
 <section class="section editorial-faq" id="service-faq"><div class="shell editorial-faq-grid"><div data-reveal><p class="eyebrow"><span></span> {item.name} FAQs</p><h2>Questions before you book?</h2><p>We're happy to discuss the right approach for your vehicle.</p><a href={phoneHref} class="button dark-button">Call {phoneDisplay}</a></div><div class="faq-list">{item.faqs.map(([q,a]:string[])=><details><summary>{q}<Icon name="plus" size={22}/></summary><p>{a}</p></details>)}</div></div></section>
 <ServiceVisualCards id="related-services" eyebrow="Explore more services" heading="Related vehicle care." intro="Find complementary treatments and services for your vehicle." cards={relatedCards} carousel={true} link={parentUrl} linkLabel={'All '+parentLabel.toLowerCase()+' options'}/>

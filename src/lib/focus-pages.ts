@@ -5,8 +5,8 @@ export type FocusPage = {
 };
 const euro='european-car-specialists-calgary', repair='car-repair-calgary', tire='tire-shop-calgary';
 const brand=(slug:string,name:string,description:string,lead:string,intro:string,items:string[],sections:string[][],faqs:string[][],prep:string):FocusPage=>({
- parent:euro,slug:slug+'-service-calgary',name:name+' Service & Repair',short:name+' service',title:name+' Repair & Service Calgary | GTB AUTO',description,image:'european',banner:'hero-european-1880',icon:'diagnostic',lead,intro,items,sections,faqs,prep,brand:name,
- pricing:'The quote depends on the model, year, the requested maintenance or diagnostic assessment and any inspection findings. Discuss the requirements and estimated cost with our Calgary team before confirming work.',factors:['Model, year and engine','Current service history','Diagnostic or inspection scope','Parts and specifications required']
+ parent:euro,slug:slug+'-service-calgary',name:name+' Service & Repair',short:name+' service',title:name+' Repair & Service Calgary | GTB AUTO',description,image:name==='BMW'?'european':name==='Audi'?'workshop':'diagnostics',banner:name==='BMW'?'hero-european-1880':name==='Audi'?'workshop':'diagnostics',icon:'diagnostic',lead,intro,items,sections,faqs,prep,brand:name,
+ pricing:'The quote depends on the model, year, the requested maintenance or diagnostic assessment and any inspection findings. Discuss the requirements and estimated cost with our Calgary team before confirming work.',factors:['Model, year and powertrain','Current service history','Diagnostic or inspection scope','Parts and vehicle specifications']
 });
 export const brandPages:FocusPage[]=[
  brand('bmw','BMW','BMW service, maintenance and auto repair in Calgary. Discuss dashboard warnings, scheduled service and mechanical concerns at GTB AUTO on Macleod Trail SE.','BMW service that starts with the model.',

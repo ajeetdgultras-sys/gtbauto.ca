@@ -1,16 +1,19 @@
 ---
 import Icon from './Icon.astro';
 import ServiceVisualCards from './ServiceVisualCards.astro';
+import ServiceDecisionGuide from './ServiceDecisionGuide.astro';
 import {phoneHref,phoneDisplay,directionsUrl,fullAddress} from '../lib/business';
 import type {FocusPage} from '../lib/focus-pages';
 const {item,related,parentUrl,parentLabel}=Astro.props as {item:FocusPage;related:any[];parentUrl:string;parentLabel:string};
 const cards=related.slice(0,4).map(s=>({title:s.name,body:s.description,image:s.image,href:s.href,icon:item.icon}));
 ---
 <section class="section leaf-overview" id="overview"><div class="shell editorial-split">
-<div data-reveal><p class="eyebrow"><span></span> {parentLabel} · Calgary</p><h2>{item.lead}</h2><p class="editorial-paragraph">{item.intro}</p><div class="leaf-scope" id="service-options"><h3>Service options to discuss</h3><ul>{item.items.map(x=><li><Icon name="check" size={19}/>{x}</li>)}</ul></div><a href="#service-request-form" class="button">Request this service</a></div>
+<div data-reveal><p class="eyebrow"><span></span> {parentLabel} · Calgary</p><h2>{item.lead}</h2><p class="editorial-paragraph">{item.intro}</p><div class="leaf-scope"><h3>Service options to discuss</h3><ul>{item.items.map(x=><li><Icon name="check" size={19}/>{x}</li>)}</ul></div><a href="#service-request-form" class="button">Request this service</a></div>
 <div class="leaf-visual" data-reveal><img src={'/images/'+item.image+'.webp'} width="850" height="625" loading="lazy" decoding="async" alt={item.brand?'European vehicle workshop illustration':'Automotive service workshop illustration'}/><div><span>GTB AUTO · Calgary</span><strong>{item.name}</strong></div></div>
-</div></section>
-<section class="section leaf-advice" id="service-guide"><div class="shell"><div class="editorial-head" data-reveal><div><p class="eyebrow"><span></span> Service advice</p><h2>What to consider before booking.</h2></div></div>
+</div>{item.brand&&<p class="shell marque-note">Manufacturer names identify the vehicles we service; no manufacturer affiliation is implied. Workshop image is illustrative.</p>}</section>
+<ServiceVisualCards id="service-options" eyebrow={item.brand?item.brand+" service paths":"Related service options"} heading={item.brand?"Choose care for your "+item.brand+".":"Find the right related service."} intro="Each service has a dedicated guide. Choose the work that matches your concern and confirm scope with GTB AUTO." cards={cards} carousel={true} dark={true} link={parentUrl} linkLabel={'All '+parentLabel.toLowerCase()+' options'}/>
+<ServiceDecisionGuide slug={item.slug} id="service-guide"/>
+<section class="section leaf-advice" id="service-pricing"><div class="shell"><div class="editorial-head" data-reveal><div><p class="eyebrow"><span></span> Service advice</p><h2>{item.brand ? "Service considerations for your "+item.brand+"." : "What to know before your appointment."}</h2></div></div>
 <div class="leaf-advice-grid">{item.sections.map(([title,body],i)=><article data-reveal><Icon name={i===0?'diagnostic':'shield'} size={32}/><h3>{title}</h3><p>{body}</p></article>)}</div>
 <div class="editorial-quote" data-reveal><div><p class="eyebrow light"><span></span> Service pricing</p><h2>Request a tailored quote.</h2><p>{item.pricing}</p><a class="button" href="#service-request-form">Get a service quote</a></div><div class="quote-factors"><h3>Factors that affect pricing</h3>{item.factors.map(f=><div><Icon name="check" size={20}/>{f}</div>)}</div></div>
 </div></section>
@@ -19,7 +22,7 @@ const cards=related.slice(0,4).map(s=>({title:s.name,body:s.description,image:s.
 </div></div></section>
 <section class="section leaf-visit" id="calgary-service"><div class="shell local-editorial-grid"><div data-reveal><p class="eyebrow"><span></span> Calgary, Alberta</p><h2>Visit GTB AUTO in South Calgary.</h2><p class="editorial-paragraph">From European vehicle maintenance to general automotive care, GTB AUTO is located on Macleod Trail SE. Call or request an appointment to confirm availability for your vehicle.</p><a class="text-link" href={directionsUrl} target="_blank" rel="noopener">Get directions</a></div><div class="local-editorial-card" data-reveal><Icon name="pin" size={31}/><h3>GTB AUTO Calgary</h3><address>{fullAddress}</address><a href={phoneHref} class="local-editorial-phone">{phoneDisplay}</a><a class="button button-dark-outline" href="/contact/">Contact &amp; location</a></div></div></section>
 <section class="section editorial-faq" id="service-faq"><div class="shell editorial-faq-grid"><div><p class="eyebrow"><span></span> {item.name} FAQs</p><h2>Questions before you book?</h2><a class="button dark-button" href={phoneHref}>Call {phoneDisplay}</a></div><div class="faq-list">{item.faqs.map(([q,a])=><details><summary>{q}<Icon name="plus" size={22}/></summary><p>{a}</p></details>)}</div></div></section>
-<ServiceVisualCards id="related-services" eyebrow="Explore more services" heading="Related automotive care." intro="Compare your options at GTB AUTO." cards={cards} carousel={true} link={parentUrl} linkLabel={'All '+parentLabel.toLowerCase()+' options'}/>
+
 <style>
-.focus-process{background:#202528;color:white}.focus-process-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.focus-process-grid article{background:#2d3336;padding:24px;border-bottom:3px solid var(--orange);min-width:0}.focus-process-grid svg{color:#ff915f;margin-bottom:16px}.focus-process-grid h3{margin-bottom:10px;font-size:1.3rem}.focus-process-grid p{color:#d5dade;line-height:1.6}@media(max-width:750px){.focus-process-grid{grid-template-columns:1fr}}
+.marque-note{font-size:.88rem;color:#58636c;margin:18px auto 0;line-height:1.5}.focus-process{background:#202528;color:white}.focus-process-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.focus-process-grid article{background:#2d3336;padding:24px;border-bottom:3px solid var(--orange);min-width:0}.focus-process-grid svg{color:#ff915f;margin-bottom:16px}.focus-process-grid h3{margin-bottom:10px;font-size:1.3rem}.focus-process-grid p{color:#d5dade;line-height:1.6}@media(max-width:750px){.focus-process-grid{grid-template-columns:1fr}}
 </style>

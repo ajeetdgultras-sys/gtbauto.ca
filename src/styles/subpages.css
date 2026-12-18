@@ -141,3 +141,11 @@
 
 .detailing-directory .detail-grid{grid-auto-rows:1fr}
 @media(max-width:480px){.detailing-directory .detail-grid{grid-auto-rows:auto}}
+
+/* Service page navigation and quote block: clear anchors and fewer redundant gaps. */
+.service-jump .shell{justify-content:flex-start;gap:0 3px}
+.service-jump a{padding-inline:clamp(9px,1vw,16px)}
+#service-pricing{padding-top:36px}
+#service-pricing.editorial-guide{padding-top:18px}
+#service-pricing.editorial-guide .editorial-quote{margin-top:0}
+@media(max-width:700px){.service-jump .shell{gap:0}.service-jump a{padding:11px 8px}#service-pricing{padding-top:28px}}

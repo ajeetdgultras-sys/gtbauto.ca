@@ -20,7 +20,7 @@ const detailing=service.slug==='car-detailing-calgary';
 const related=services.filter(s=>s.slug!==service.slug);
 const bookLink=bookService(service.name);
 const breadcrumbs=[{label:'Services',href:'/services/'},{label:service.name}];
-const jumps=[{label:'Overview',href:'#overview'},{label:'Service options',href:detailing?'#detailing-services':'#service-options'},...(european?[{label:'European makes',href:'#brands'}]:[]),{label:'Service guide',href:'#service-guide'},{label:'Process',href:'#service-process'},{label:'Location',href:'#calgary-service'},{label:'FAQs',href:'#service-faq'}];
+const jumps=[{label:'Overview',href:'#overview'},{label:'Service options',href:detailing?'#detailing-services':'#service-options'},...(european?[{label:'European makes',href:'#brands'}]:[]),{label:'Service guide',href:'#service-guide'},{label:'Pricing',href:'#service-pricing'},{label:'Process',href:'#service-process'},{label:'Location',href:'#calgary-service'},{label:'FAQs',href:'#service-faq'}];
 ---
 <Base title={data.title} description={data.description} active={european?'european':'services'} breadcrumbs={breadcrumbs} serviceName={service.name} serviceDescription={data.description} seoImage={service.banner} faqItems={data.faqs}>
 <PageHero title={data.heading} accent={data.accent} description={data.description} image={service.banner} breadcrumbs={breadcrumbs} requestForm={true} selected={service.name} topic={service.name} features={data.features} href="#service-request-form" cta="Request an appointment" secondary="Explore services" secondaryHref={detailing?'#detailing-services':'#service-options'}/>

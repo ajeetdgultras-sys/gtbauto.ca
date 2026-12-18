@@ -1,0 +1,64 @@
+---
+import Icon from './Icon.astro';
+import {decisions} from '../lib/service-decisions';
+import {phoneHref,phoneDisplay} from '../lib/business';
+const {slug,id='service-decisions',theme='light'}=Astro.props as {slug:string,id?:string,theme?:'light'|'dark'};
+const data=decisions[slug];
+if(!data)throw new Error('Missing service-specific decision guide: '+slug);
+const images:Record<string,string>={diagnostic:'diagnostics',calendar:'workshop',wrench:'repair',car:'european',wheel:'tires',droplet:'washing',sparkles:'detail-polish',shield:'detail-ppf',check:'workshop'};
+const detailImages:Record<string,string>={'interior-car-detailing-calgary':'detail-interior','exterior-car-detailing-calgary':'washing','full-car-detailing-calgary':'detailing','paint-correction-calgary':'detail-polish','ceramic-coating-calgary':'detail-ceramic','paint-protection-film-calgary':'detail-ppf','engine-bay-detailing-calgary':'detail-engine','headlight-restoration-calgary':'detail-headlight'};
+const imageFor=(choice:typeof data.choices[number])=>{
+ const parts=choice.href.split('/').filter(Boolean),target=parts.at(-1)||'';
+ if(choice.href.startsWith('#')&&detailImages[slug])return detailImages[slug];
+ return detailImages[target]||images[choice.icon]||'workshop';
+}
+---
+<section class:list={['section service-decisions',{'decisions-dark':theme==='dark'}]} id={id} aria-labelledby={id+'-heading'} data-service-decisions>
+ <div class="shell">
+  <div class="decision-header" data-reveal><div><p class:list={['eyebrow',{'light':theme==='dark'}]}><span></span> Choose the right service</p><h2 id={id+'-heading'}>{data.heading}</h2></div><p>{data.intro}</p></div>
+  <div class="decision-workbench">
+   <div class="decision-controls" data-decision-controls hidden>
+    <h3>What are you looking for?</h3>
+    <div class="decision-buttons" role="group" aria-label="Choose your service concern">
+     {data.choices.map((choice,i)=><button type="button" aria-pressed={i===0?'true':'false'} aria-controls={id+'-choice-'+i} data-decision-choice={i}><span><Icon name={choice.icon} size={26}/></span><strong>{choice.label}</strong><span class="decision-indicator" aria-hidden="true"></span></button>)}
+    </div>
+    <div class="decision-help"><p>Unsure which applies?</p><a href={phoneHref}>Call {phoneDisplay}</a></div>
+   </div>
+   <div class="decision-panels" data-decision-panels>
+    {data.choices.map((choice,i)=><article class="decision-panel" id={id+'-choice-'+i} data-decision-panel={i}>
+     <div class="decision-photo"><img src={'/images/'+imageFor(choice)+'.webp'} width="720" height="460" alt="" loading="lazy" decoding="async"/><span class="decision-photo-icon"><Icon name={choice.icon} size={32}/></span></div>
+     <div class="decision-content"><p class="decision-label">{choice.label}</p><h3>{choice.title}</h3><p>{choice.body}</p><a class="button" href={choice.href}>{choice.next}</a></div>
+    </article>)}
+   </div>
+  </div>
+  <div class="decision-bottom" data-reveal>
+   <article class="decision-local"><span class="decision-local-icon"><Icon name="pin" size={27}/></span><div><h3>What this means in Calgary</h3><p>{data.local}</p>{data.source&&<a href={data.source.href} target="_blank" rel="noopener noreferrer">{data.source.label}</a>}</div></article>
+   <article class="decision-prep"><h3>Have these ready when you book</h3><ul>{data.prep.map(item=><li><Icon name="check" size={19}/>{item}</li>)}</ul></article>
+  </div>
+ </div>
+</section>
+<script>
+document.querySelectorAll<HTMLElement>('[data-service-decisions]').forEach(root=>{
+ const controls=root.querySelector<HTMLElement>('[data-decision-controls]')!;
+ const buttons=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-decision-choice]'));
+ const panels=Array.from(root.querySelectorAll<HTMLElement>('[data-decision-panel]'));
+ const select=(index:number)=>{
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+  panels.forEach((panel,i)=>{panel.hidden=i!==index;});
+ };
+ controls.hidden=false;root.classList.add('decisions-enhanced');select(0);
+ buttons.forEach((button,i)=>button.addEventListener('click',()=>select(i)));
+});
+</script>
+<style>
+.service-decisions{background:#f3f4f5;scroll-margin-top:125px}.service-decisions.decisions-dark{background:#202528;color:white}.decision-header{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:end;margin-bottom:28px}.decision-header h2{font-size:clamp(2rem,3.4vw,3.4rem);line-height:1.11;letter-spacing:-.043em;max-width:720px}.decision-header>p{color:#53606a;font-size:1.04rem;line-height:1.65;max-width:475px}.decisions-dark .decision-header>p{color:#dce0e3}
+.decision-workbench{display:grid;gap:16px}.decisions-enhanced .decision-workbench{grid-template-columns:minmax(250px,.82fr) minmax(0,1.8fr);gap:0;border:1px solid #343a3e;box-shadow:0 14px 40px #10161716}.decision-controls{background:#202528;color:white;padding:25px 23px;display:flex;flex-direction:column;gap:16px;border-top:4px solid var(--orange)}.decision-controls[hidden],.decision-panel[hidden]{display:none!important}.decision-controls h3{font-size:1.22rem;letter-spacing:-.02em}.decision-buttons{display:grid;gap:9px}.decision-buttons button{display:flex;align-items:center;gap:11px;text-align:left;background:#2c3236;border:1px solid #4a5359;color:#fff;padding:14px 12px;min-height:64px;cursor:pointer;transition:background .2s,border-color .2s;min-width:0;font:inherit}.decision-buttons button>span:first-child{flex:none;color:#ff8e59;display:grid;place-items:center;width:27px}.decision-buttons button strong{font-size:.98rem;line-height:1.3;flex:1}.decision-buttons button[aria-pressed=true]{background:#4c3024;border-color:#f7692e}.decision-indicator{width:9px;height:9px;border-radius:50%;border:1px solid #89959c;flex:none}.decision-buttons button[aria-pressed=true] .decision-indicator{background:#ff8e59;border-color:#ff8e59;box-shadow:0 0 0 4px #ff8e591c}.decision-buttons button:hover{border-color:#ff8e59}.decision-buttons button:focus-visible,.decision-content a:focus-visible{outline:3px solid #ffab85;outline-offset:3px}.decision-help{border-top:1px solid #51595e;margin-top:auto;padding-top:13px;display:flex;flex-wrap:wrap;gap:5px 12px;align-items:center}.decision-help p{color:#c5ced4;font-size:.92rem}.decision-help a{color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:#ff8e59;text-underline-offset:4px}
+.decision-panels{display:grid;gap:12px;min-width:0}.decision-panel{background:#fff;display:grid;grid-template-columns:minmax(150px,.8fr) minmax(0,1.2fr);color:#202528;min-height:340px;isolation:isolate;overflow:hidden}.decision-photo{min-width:0;min-height:250px;position:relative;background:#202528;overflow:hidden}.decision-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .55s}.decision-panel:hover .decision-photo img{transform:scale(1.035)}.decision-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#10171b00 45%,#121719b5)}.decision-photo-icon{position:absolute;z-index:1;bottom:0;left:0;background:var(--orange-deep);color:white;width:68px;height:68px;display:grid;place-items:center;clip-path:polygon(0 0,100% 0,100% 76%,76% 100%,0 100%)}.decision-content{padding:clamp(24px,3vw,44px);display:flex;align-items:flex-start;justify-content:center;flex-direction:column;min-width:0}.decision-label{font-size:.82rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--orange-deep);margin-bottom:10px}.decision-content h3{font-size:clamp(1.55rem,2.2vw,2.3rem);line-height:1.15;letter-spacing:-.035em;margin-bottom:14px}.decision-content>p:not(.decision-label){font-size:1.04rem;line-height:1.65;color:#46535b}.decision-content .button{margin-top:24px;white-space:normal;text-align:center;min-height:48px}
+.decision-bottom{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:18px}.decision-bottom article{background:#fff;color:#202528;padding:23px;border:1px solid #d7dde0}.decision-local{display:flex;align-items:flex-start;gap:16px;border-left:4px solid var(--orange)!important}.decision-local-icon{flex:none;background:#fbe7de;color:var(--orange-deep);width:48px;height:48px;display:grid;place-items:center}.decision-bottom h3{font-size:1.15rem;line-height:1.25;margin-bottom:8px}.decision-bottom p,.decision-bottom li{font-size:.98rem;line-height:1.6;color:#4e5b63}.decision-local a{display:inline-block;font-size:.9rem;color:var(--orange-deep);font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-top:10px}.decision-prep ul{display:grid;gap:9px;list-style:none;margin:0;padding:0}.decision-prep li{display:flex;align-items:flex-start;gap:9px}.decision-prep li :global(svg){color:var(--orange-deep);flex:none;margin-top:2px}
+@media(max-width:1100px){.decisions-enhanced .decision-workbench{grid-template-columns:minmax(235px,.85fr) minmax(0,1.65fr)}.decision-panel{grid-template-columns:1fr}.decision-photo{min-height:190px;max-height:240px}.decision-content{padding:23px}.decision-control{padding:20px}.decision-panel{min-height:0}}
+@media(max-width:760px){.decision-header,.decision-bottom{grid-template-columns:1fr;gap:13px}.decisions-enhanced .decision-workbench{grid-template-columns:1fr}.decision-controls{padding:17px;gap:12px}.decision-buttons{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.decision-buttons button{padding:11px 8px;gap:7px;min-height:62px}.decision-buttons button strong{font-size:.89rem}.decision-buttons button>span:first-child{width:22px}.decision-buttons button>span:first-child :global(svg){width:22px;height:22px}.decision-indicator{width:6px;height:6px}.decision-help{padding-top:10px}.decision-photo{min-height:210px}.decision-content{padding:21px}.decision-content .button{width:100%}.decision-bottom article{padding:18px}.decision-local{gap:12px}.decision-local-icon{width:37px;height:37px}.decision-local-icon :global(svg){width:22px}.decision-header h2{font-size:2rem}}
+@media(prefers-reduced-motion:reduce){.decision-photo img,.decision-buttons button{transition:none}.decision-panel:hover .decision-photo img{transform:none}}
+</style>
+<style>
+@media(max-width:760px){.decision-buttons button:last-child:nth-child(odd){grid-column:1/-1}}
+</style>
