@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+import {business,fullAddress,phoneDisplay,phoneHref,email,directionsUrl} from '../lib/business';
+import {seoConfig,siteOrigin} from '../lib/seo';
+---
+<section class="home-location section" id="calgary-location" aria-labelledby="home-location-title">
+ <div class="shell location-layout">
+  <div class="location-content" data-reveal>
+   <p class="eyebrow"><span></span> Visit us in South Calgary</p>
+   <h2 id="home-location-title">Your local<br/><em>auto care destination.</em></h2>
+   <p>GTB AUTO is on Macleod Trail SE in Calgary. Find European vehicle service, mechanical repairs, tire changes, detailing and washing at one address. If you’re coming from the south Calgary area, plan your route and confirm your appointment before visiting.</p>
+   <div class="location-contact">
+    <div><Icon name="pin" size={26}/><address><strong>{business.street}</strong>{business.city}, {business.region} {business.postal}, {business.country}</address></div>
+    <div><Icon name="phone" size={23}/><a href={phoneHref}>{phoneDisplay}</a></div>
+    <div><Icon name="mail" size={23}/><a href={'mailto:'+email}>{email}</a></div>
+   </div>
+   <div class="location-actions"><a href={directionsUrl} target="_blank" rel="noopener" class="button"><Icon name="pin" size={18}/> Get directions</a><a href="/contact/" class="button button-dark-outline">Contact the shop</a></div>
+   {siteOrigin&&seoConfig.businessProfile&&<a class="location-profile" href={seoConfig.businessProfile} target="_blank" rel="noopener">View GTB AUTO on Google</a>}
+  </div>
+  <div class="location-map" data-reveal style="--reveal-delay:120ms">
+   <div class="location-preview">
+    <img src="/images/hero-european-1280.webp" width="1280" height="557" alt="European performance vehicle with Calgary skyline in the background, illustrative image" loading="lazy" decoding="async"/>
+    <div class="location-map-shade"></div>
+    <div class="location-map-marker"><Icon name="pin" size={30}/></div>
+    <div class="location-map-copy"><h3>7330 Macleod Trail SE</h3><p>Calgary, Alberta · T2H 0L8</p><button type="button" class="location-map-button" data-home-map-load>Load interactive map <Icon name="plus" size={19}/></button></div>
+   </div>
+   <div class="location-map-foot"><Icon name="pin" size={19}/><span>{fullAddress}</span><a href={directionsUrl} target="_blank" rel="noopener">Open in Maps</a></div>
+  </div>
+ </div>
+</section>
+<script>
+const load=document.querySelector<HTMLButtonElement>('[data-home-map-load]');
+load?.addEventListener('click',()=>{
+ const preview=load.closest('.location-preview');
+ if(!preview)return;
+ const iframe=document.createElement('iframe');iframe.title='Map showing the address of GTB AUTO on Macleod Trail SE, Calgary';iframe.src='https://maps.google.com/maps?q='+encodeURIComponent('7330 Macleod Trl SE, Calgary, AB T2H 0L8, Canada')+'&t=&z=15&ie=UTF8&iwloc=&output=embed';iframe.referrerPolicy='no-referrer-when-downgrade';
+ preview.replaceChildren(iframe);preview.classList.add('map-loaded');
+});
+</script>
+<style>
+.home-location{padding:70px 0;background:white}.location-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,75px);align-items:center}.location-content h2{font-size:clamp(2.35rem,3.9vw,3.55rem);line-height:1.08;letter-spacing:-.045em}.location-content>p:not(.eyebrow){color:#59636a;font-size:1.02rem;line-height:1.67;margin:16px 0 23px}.location-contact{display:grid;gap:13px;padding:18px 0;border-block:1px solid #dce0e1}.location-contact>div{display:flex;align-items:center;gap:13px;min-height:35px;color:#22282d;font-weight:700}.location-contact :global(svg){color:var(--orange-deep);flex:none}.location-contact address{font-style:normal;font-size:.96rem;font-weight:500;line-height:1.45}.location-contact address strong{display:block;font-size:1.05rem}.location-contact a{overflow-wrap:anywhere}.location-contact a:hover{color:var(--orange-deep)}.location-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:23px}.location-profile{display:inline-block;font-weight:700;color:var(--orange-deep);margin-top:16px;text-decoration:underline;text-underline-offset:3px}
+.location-map{background:#202427;color:white;border-top:4px solid var(--orange);min-width:0;box-shadow:0 9px 24px #17202618}.location-preview{height:380px;position:relative;isolation:isolate;overflow:hidden;background:#252b2f;display:flex;align-items:center;justify-content:center;flex-direction:column}.location-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}.location-map-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(0deg,#151819ef,#171a1cc1 52%,#171a1c55)}.location-map-marker{display:grid;place-items:center;background:#b6390b;border:2px solid #ff985f;width:69px;height:69px;border-radius:50%;box-shadow:0 0 0 9px #f36a3229,0 0 0 18px #f36a3217;margin-bottom:25px}.location-map-copy{text-align:center;padding:0 20px}.location-map-copy h3{color:white;font-size:clamp(1.65rem,2.4vw,2.2rem);line-height:1.17}.location-map-copy p{color:#dce1e4;margin:9px 0 19px;font-size:.97rem}.location-map-button{display:inline-flex;align-items:center;gap:12px;min-height:45px;color:white;background:#ffffff12;border:1px solid #ffffff85;padding:10px 17px;font-size:.94rem;font-weight:700}.location-map-button:hover{background:#ae370b}.location-map-button:focus-visible{outline:2px solid white;outline-offset:3px}.location-preview iframe{width:100%;height:100%;border:0;display:block}.location-map-foot{display:flex;align-items:center;gap:10px;padding:17px 18px;color:#d4d9dc;font-size:.86rem;line-height:1.4;flex-wrap:wrap}.location-map-foot :global(svg){color:#ff8957;flex:none}.location-map-foot span{flex:1}.location-map-foot a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+@media(max-width:750px){.home-location{padding:50px 0}.location-layout{grid-template-columns:1fr;gap:26px}.location-content h2{font-size:2.45rem}.location-preview{height:300px}.location-map-marker{width:60px;height:60px;margin-bottom:22px}.location-map-foot{padding:15px}.location-actions .button{flex:1;white-space:normal}}
+</style>

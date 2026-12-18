@@ -1,36 +1,29 @@
 ---
 import Icon from './Icon.astro';
-import {directionsUrl} from '../lib/business';
+import {directionsUrl,phoneHref,phoneDisplay} from '../lib/business';
 const stages=[
- {icon:'car',title:'Choose your service',text:'Pick European maintenance, detailing, washing, repairs or tires.'},
- {icon:'diagnostic',title:'Tell us about your vehicle',text:'Include its make, model, year and what you need help with.'},
- {icon:'calendar',title:'Plan your visit',text:'Confirm the service scope and availability before bringing your car to GTB AUTO.'}
+ {icon:'calendar',title:'Request your appointment',text:'Choose European car care, repairs, tires, detailing or washing. Include the make, model, year and any concerns.',link:'Request a service',href:'/book-appointment/'},
+ {icon:'diagnostic',title:'Discuss your vehicle',text:'Bring your vehicle details and service history. Confirm the scope of the assessment or service with the shop.',link:'Explore diagnostics',href:'/services/car-repair-calgary/car-diagnostics-calgary/'},
+ {icon:'shield',title:'Review your options',text:'Discuss the recommended work, estimated cost and availability before arranging the next step.',link:'Explore all services',href:'/services/'},
+ {icon:'car',title:'Collect your vehicle',text:'Arrange collection with GTB AUTO and ask about any follow-up care, maintenance or seasonal needs.',link:'Contact our Calgary shop',href:'/contact/'}
 ];
 ---
-<section class="journey" id="service-process">
- <div class="shell journey-layout">
-  <div class="journey-intro" data-reveal>
-   <p class="eyebrow light"><span></span> Your service journey</p><h2>From request<br/>to <em>road ready.</em></h2>
-   <p>One Calgary location, five automotive services. Start with a simple service inquiry and we'll discuss what works for your vehicle.</p>
-   <a class="button" href="/book-appointment/"><Icon name="calendar" size={19}/> Request an appointment</a>
-   <a class="journey-location" href={directionsUrl} target="_blank" rel="noopener"><Icon name="pin" size={18}/> 7330 Macleod Trl SE, Calgary</a>
+<section class="journey" id="service-process" aria-labelledby="journey-title">
+ <div class="shell">
+  <div class="journey-head" data-reveal><div><p class="eyebrow light"><span></span> Your service journey</p><h2 id="journey-title">From request<br/>to <em>road-ready.</em></h2></div><p>Know what to expect from your first inquiry to the next time you drive away. Discuss the service and confirm the appointment with our Calgary team.</p></div>
+  <div class="journey-route">
+    {stages.map((s,i)=><article class="journey-stage" data-reveal style={'--reveal-delay:'+i*100+'ms'}>
+      <div class="journey-node"><span class="journey-number">{String(i+1).padStart(2,'0')}</span><div class="journey-icon"><Icon name={s.icon} size={34}/></div></div>
+      <div class="journey-body"><h3>{s.title}</h3><p>{s.text}</p><a href={s.href}>{s.link} <Icon name="plus" size={17}/></a></div>
+    </article>)}
   </div>
-  <div class="journey-path">
-   {stages.map((s,i)=><article class="journey-stage" data-reveal style={'--reveal-delay:'+i*150+'ms'}>
-    <div class="journey-marker"><span>{i+1}</span><Icon name={s.icon} size={27}/></div>
-    <div><h3>{s.title}</h3><p>{s.text}</p></div>
-   </article>)}
-  </div>
+  <div class="journey-cta"><div><strong>Ready to discuss your vehicle?</strong><a href={directionsUrl} target="_blank" rel="noopener"><Icon name="pin" size={18}/> 7330 Macleod Trl SE, Calgary</a></div><div class="journey-actions"><a class="journey-phone" href={phoneHref}><Icon name="phone" size={18}/>{phoneDisplay}</a><a class="button" href="/book-appointment/">Book an appointment</a></div></div>
  </div>
 </section>
 <style>
-.journey{background:radial-gradient(ellipse at 0% 110%,#493022 0%,#23272a 46%,#1a1e21 100%);color:white;position:relative;isolation:isolate;overflow:hidden;padding:67px 0}
-.journey::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.45;background:repeating-linear-gradient(116deg,transparent 0 80px,#ffffff08 80px 81px,transparent 81px 127px);mask-image:linear-gradient(90deg,#000,transparent 65%)}
-.journey::after{content:"";position:absolute;left:-48px;bottom:-35px;width:105px;height:190px;background:linear-gradient(145deg,#9b300d,#ee672d);transform:skew(-25deg);z-index:-1}
-.journey-layout{display:grid;grid-template-columns:.93fr 1.07fr;gap:clamp(38px,6vw,105px);align-items:center}
-.journey-intro h2{font-size:clamp(2.7rem,4.7vw,4.35rem);line-height:1.05;letter-spacing:-.045em}.journey-intro h2 em{color:#ff8050}.journey-intro>p:not(.eyebrow){font-size:1.08rem;color:#e1e4e5;line-height:1.65;margin-top:18px;max-width:445px}.journey-intro .button{margin-top:25px}.journey-location{margin-top:16px;display:flex;align-items:center;gap:7px;color:#e4e6e8;font-size:.9rem}.journey-location :global(svg){color:#ff8654;flex:none}.journey-location:hover{color:#ff986b}
-.journey-path{position:relative;display:grid;gap:19px}.journey-path::before{content:"";position:absolute;left:31px;top:34px;bottom:34px;width:2px;background:#75513e}
-.journey-stage{position:relative;display:grid;grid-template-columns:64px 1fr;align-items:center;gap:20px;padding:14px 15px 14px 0;border-bottom:1px solid #ffffff22}.journey-stage:last-child{border-bottom:0}.journey-marker{position:relative;width:64px;height:64px;display:grid;place-items:center;background:#262d31;color:#ff8a56;border:1px solid #d76a39;box-shadow:0 0 0 5px #202426;border-radius:2px}.journey-marker span{position:absolute;top:-7px;right:-8px;width:22px;height:22px;background:var(--orange-deep);display:grid;place-items:center;color:white;font-size:.75rem;font-weight:700;border-radius:50%}
-.journey-stage h3{font-size:1.45rem;color:white;letter-spacing:-.025em;margin-bottom:7px}.journey-stage p{color:#c9ced2;font-size:.97rem;line-height:1.55;max-width:430px}.journey-stage:hover .journey-marker{background:#c8400c;color:white;transition:background .2s,color .2s}
-@media(max-width:760px){.journey{padding:48px 0}.journey-layout{grid-template-columns:1fr;gap:30px}.journey-intro h2{font-size:3rem}.journey-stage{gap:15px}.journey-path{gap:10px}.journey-stage h3{font-size:1.3rem}}
+.journey{background:radial-gradient(ellipse at 0% 110%,#3c2c25 0%,#23272a 47%,#191d20 100%);color:#fff;position:relative;isolation:isolate;overflow:hidden;padding:72px 0}.journey:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(116deg,transparent 0 88px,#ffffff09 88px 89px,transparent 89px 139px);mask-image:linear-gradient(90deg,#000,transparent 75%)}.journey-head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:39px}.journey-head h2{font-size:clamp(2.65rem,4.2vw,3.9rem);line-height:1.07;letter-spacing:-.045em;color:#fff}.journey-head h2 em{color:#ff8a55}.journey-head>p{color:#d8dcdf;font-size:1.05rem;line-height:1.65;max-width:460px}
+.journey-route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative}.journey-route:before{content:"";position:absolute;left:10%;right:10%;top:44px;border-top:2px dashed #b36747}.journey-stage{min-width:0;position:relative;display:flex;flex-direction:column}.journey-node{height:88px;width:88px;background:#2a3034;border:1px solid #e9713c;display:grid;place-items:center;position:relative;margin:0 0 22px 20px;box-shadow:0 0 0 8px #212527}.journey-icon{color:#ff8952;transform:rotate(-0deg)}.journey-number{position:absolute;top:-8px;right:-8px;background:#b93f0e;color:#fff;font:700 1rem Barlow,Manrope,sans-serif;padding:5px 8px;line-height:1}.journey-body{background:#272d31;border:1px solid #454b50;border-top:3px solid #e85a23;padding:25px 21px 20px;height:100%;display:flex;flex-direction:column}.journey-body h3{font-size:1.28rem;color:white;letter-spacing:-.025em;line-height:1.22}.journey-body p{font-size:.96rem;color:#d2d7da;line-height:1.58;margin:12px 0 17px;flex:1}.journey-body a{display:flex;align-items:center;gap:5px;color:#fff;font-size:.92rem;font-weight:700;border-top:1px solid #495156;padding-top:13px;line-height:1.4;justify-content:space-between}.journey-body a :global(svg){color:#ff8952;flex:none}.journey-body a:hover{color:#ff9e75}.journey-stage:hover .journey-node{border-color:#ff9e75;background:#433027}
+.journey-cta{margin-top:24px;background:#15191c;border:1px solid #4d5357;border-left:4px solid var(--orange);padding:21px 24px;display:flex;align-items:center;justify-content:space-between;gap:22px}.journey-cta>div:first-child strong{font-size:1.13rem;display:block;margin-bottom:7px}.journey-cta>div:first-child a{display:flex;align-items:center;gap:7px;color:#d8dce0;font-size:.92rem}.journey-cta :global(svg){color:#ff8750;flex:none}.journey-actions{display:flex;align-items:center;gap:21px;flex-wrap:wrap}.journey-phone{display:flex;align-items:center;gap:9px;font-weight:700}.journey-actions .button{white-space:normal}
+@media(max-width:950px){.journey-route{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.journey-route:before{display:none}.journey-node{width:64px;height:64px;margin:0 0 12px 11px}.journey-body{padding:22px 19px}.journey-cta{flex-wrap:wrap}}
+@media(max-width:600px){.journey{padding:49px 0}.journey-head{grid-template-columns:1fr;gap:14px;margin-bottom:28px}.journey-head h2{font-size:2.65rem}.journey-head>p{font-size:1rem}.journey-route{grid-template-columns:1fr;gap:13px}.journey-stage{display:grid;grid-template-columns:60px minmax(0,1fr);align-items:start;gap:13px}.journey-node{width:51px;height:51px;margin:12px 0 0 1px;box-shadow:none}.journey-icon :global(svg){width:27px;height:27px}.journey-number{font-size:.84rem;padding:4px 6px;right:-6px;top:-7px}.journey-body{padding:17px 16px 15px}.journey-body h3{font-size:1.2rem}.journey-body p{font-size:.95rem}.journey-cta{padding:18px 16px;margin-top:19px}.journey-actions{gap:13px;width:100%}.journey-actions .button{width:100%}}
 </style>

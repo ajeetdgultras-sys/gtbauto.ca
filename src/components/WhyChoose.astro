@@ -1,32 +1,34 @@
 ---
 import Icon from './Icon.astro';
+const euro='/services/european-car-specialists-calgary/';
+const makes=[['BMW','bmw'],['Audi','audi'],['Mercedes-Benz','mercedes-benz'],['Volkswagen','volkswagen'],['Porsche','porsche'],['Volvo','volvo']];
 const reasons=[
-  {icon:'diagnostic',title:'Care tailored to your European car',text:'Share your make, model and year to discuss diagnostics and maintenance suited to your vehicle’s requirements.',link:'European vehicle care',href:'/services/european-car-specialists-calgary/'},
-  {icon:'shield',title:'Understand what needs attention',text:'Warning light, unusual noise or vibration? Describe the symptoms and discuss assessment and repair options before deciding on the next step.',link:'Explore auto repairs',href:'/services/car-repair-calgary/'},
-  {icon:'wheel',title:'Stay ahead of Calgary’s changing seasons',text:'Plan seasonal tire changes, road-salt cleanup and detailing to prepare your vehicle for Alberta’s changing road conditions.',link:'Explore seasonal tire care',href:'/services/tire-shop-calgary/'}
+  {icon:'diagnostic',title:'Vehicle-specific diagnostics',text:'European models use different electronic systems and maintenance requirements. Share fault messages, your exact model and when the problem occurs.',link:'European vehicle care',href:'/services/european-car-specialists-calgary/'},
+  {icon:'shield',title:'Assessment before repair',text:'Describe warning lights, noises or vibration so we can discuss the appropriate diagnostic or mechanical repair path for your vehicle.',link:'Explore auto repairs',href:'/services/car-repair-calgary/'},
+  {icon:'wheel',title:'Maintenance built around your vehicle',text:'Service requirements vary by model, age and mileage. Bring your service history so we can discuss the next maintenance visit.',link:'European car maintenance',href:euro+'maintenance-calgary/'}
 ];
 ---
 <section class="why-section section" id="about" aria-labelledby="why-title">
   <div class="shell why-layout">
     <div class="why-content" data-reveal>
       <p class="eyebrow"><span></span> Why choose GTB AUTO</p>
-      <h2 id="why-title">European expertise. <br/><em>Calgary-ready care.</em></h2>
-      <p class="why-intro">One Calgary destination for European vehicle maintenance, auto repair, detailing, car washing and tire services. Start with the care your vehicle actually needs.</p>
+      <h2 id="why-title">European engineering.<br/><em>Specialised care.</em></h2>
+      <p class="why-intro">European vehicles deserve a model-specific approach. GTB AUTO in Calgary brings diagnostics, mechanical repair and scheduled maintenance together, with tire and detailing services available at the same location.</p>
       <div class="why-reasons">
         {reasons.map(r=><article class="why-reason">
           <div class="why-icon"><Icon name={r.icon} size={29}/></div>
           <div><h3>{r.title}</h3><p>{r.text}</p><a href={r.href} class="why-link">{r.link}<Icon name="plus" size={16}/></a></div>
         </article>)}
       </div>
-      <div class="why-extra"><Icon name="check" size={22}/><p>Looking after the whole car? Combine your service appointment with <a href="/services/car-detailing-calgary/">detailing</a> or <a href="/services/car-wash-calgary/">car washing</a>.</p></div>
+      <div class="why-makes"><h3>Find service for your make</h3><div>{makes.map(([name,slug])=><a href={euro+slug+'-service-calgary/'}>{name}<Icon name="plus" size={15}/></a>)}</div></div><div class="why-extra"><Icon name="check" size={22}/><p>Looking after the whole car? Combine your service appointment with <a href="/services/car-detailing-calgary/">detailing</a> or <a href="/services/car-wash-calgary/">car washing</a>.</p></div>
     </div>
     <div class="why-visual" data-reveal style="--reveal-delay:120ms">
       <img src="/images/workshop.webp" alt="Illustration of European vehicles receiving attention in an automotive service workshop" width="1200" height="900" loading="lazy" decoding="async"/>
       <div class="why-image-shade"></div>
       <div class="why-photo-content">
         <div class="why-photo-location"><Icon name="pin" size={19}/> Calgary, Alberta</div>
-        <h3>Your car deserves care built around its needs.</h3>
-        <p>Tell us your make, model and what needs attention. Start with a service request tailored to your car.</p>
+        <h3>Precision begins with understanding.</h3>
+        <p>Tell us your make, model and what needs attention. Discuss a service tailored to your European vehicle.</p>
         <a href="/book-appointment/" class="button"><Icon name="calendar" size={19}/> Request a service assessment</a>
       </div>
     </div>
@@ -63,6 +65,7 @@ const reasons=[
   .why-extra :global(svg){flex:none;color:var(--orange-deep);margin-top:1px}
   .why-extra p{font-size:.94rem;color:var(--ink);line-height:1.55}
   .why-extra a{font-weight:700;color:var(--orange-deep);text-decoration:underline;text-underline-offset:3px}
+  .why-makes{margin-top:19px}.why-makes h3{font-size:1.13rem;margin-bottom:11px}.why-makes>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.why-makes a{display:flex;align-items:center;justify-content:space-between;gap:5px;border:1px solid #d6dadd;padding:11px 9px;min-height:44px;font-size:.9rem;font-weight:700;background:#fff;line-height:1.2}.why-makes a :global(svg){flex:none;color:var(--orange-deep)}.why-makes a:hover{border-color:var(--orange);color:var(--orange-deep)}@media(max-width:420px){.why-makes>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:1050px){.why-layout{gap:32px;grid-template-columns: minmax(0,.86fr) minmax(0,1.14fr)}.why-visual{min-height:585px}.why-reason{padding-block:16px;grid-template-columns:46px minmax(0,1fr);gap:13px}.why-icon{width:46px;height:46px}.why-content h2{font-size:clamp(2rem,3.4vw,3rem)}.why-photo-content{padding:24px}.why-photo-content h3{font-size:2.15rem}}
   @media(max-width:760px){.why-section{padding-block:52px}.why-section::before{display:none}.why-layout{grid-template-columns:1fr;gap:28px}.why-content{grid-area:auto;order:-1;padding-block:0}.why-visual{grid-area:auto;min-height:440px}.why-visual>img{object-position:center 45%}.why-photo-content h3{font-size:2.45rem}.why-intro{margin-top:13px;line-height:1.6}.why-reasons{margin-top:20px}}
   @media(max-width:420px){.why-photo-content{padding:23px 19px}.why-photo-content h3{font-size:2rem}.why-photo-content p{font-size:.94rem}.why-visual{min-height:425px}.why-photo-content .button{font-size:.9rem;padding:12px 13px}.why-content h2{font-size:2.12rem}.why-reason h3{font-size:1.18rem}}

@@ -1,0 +1,77 @@
+---
+import Icon from './Icon.astro';
+import {bookService,phoneHref,phoneDisplay} from '../lib/business';
+const repair='/services/car-repair-calgary/';
+const tire='/services/tire-shop-calgary/';
+const euro='/services/european-car-specialists-calgary/';
+const problems=[
+ {icon:'diagnostic',label:'Check engine light',title:'Start with a diagnostic assessment.',copy:'A warning light can have more than one cause. Tell us when it appeared, what you noticed and your vehicle details so we can discuss the appropriate assessment.',href:repair+'car-diagnostics-calgary/',link:'Explore car diagnostics'},
+ {icon:'disc',label:'Brake noises',title:'Discuss your braking concerns.',copy:'Squeaking, grinding or changes in brake feel are worth investigating. Share the symptoms with GTB AUTO and arrange a suitable assessment.',href:repair+'brake-suspension-repair-calgary/',link:'Explore brake & suspension repair'},
+ {icon:'wheel',label:'Steering or vibration',title:'Find the source of a change in handling.',copy:'Describe when vibration starts, whether it changes with speed, and whether you recently changed tires. We can discuss tire fitment, steering or suspension concerns.',href:repair+'brake-suspension-repair-calgary/',link:'Explore steering & suspension care'},
+ {icon:'calendar',label:'Service reminder',title:'Plan your next maintenance visit.',copy:'Tell us the make, model, year, mileage and known service history. Request maintenance suited to your vehicle and its requirements.',href:repair+'vehicle-maintenance-calgary/',link:'Explore vehicle maintenance'},
+ {icon:'battery',label:'Starting difficulty',title:'Let’s discuss the starting issue.',copy:'A slow start or intermittent starting problem needs an assessment rather than a guess. Let us know the conditions and symptoms.',href:repair+'car-diagnostics-calgary/',link:'Explore diagnostic appointments'},
+ {icon:'wheel',label:'Tire concerns',title:'Get your wheels ready for the road.',copy:'Share your vehicle, current tire size and whether you need seasonal changes, installation or fitment advice.',href:tire,link:'Explore tire & wheel services'}
+];
+const groups=[
+ {icon:'wrench',title:'Mechanical repair',text:'Address changes in performance, braking or handling.',items:[['Auto repair',repair],['Brake & suspension repair',repair+'brake-suspension-repair-calgary/'],['European vehicle repair',euro+'repair-calgary/']]},
+ {icon:'diagnostic',title:'Diagnostics & maintenance',text:'A planned approach to warning lights and routine upkeep.',items:[['Car diagnostics',repair+'car-diagnostics-calgary/'],['Vehicle maintenance',repair+'vehicle-maintenance-calgary/'],['European maintenance',euro+'maintenance-calgary/']]},
+ {icon:'wheel',title:'Tires & wheels',text:'Practical tire care through Calgary’s changing seasons.',items:[['Tire shop',tire],['Seasonal tire changes',tire+'seasonal-tire-change-calgary/'],['Tire installation & fitment',tire+'tire-installation-calgary/']]}
+];
+---
+<section class="repair-directory section" id="repair-directory" aria-labelledby="repair-directory-title">
+  <div class="shell">
+    <div class="rd-head" data-reveal>
+      <div><p class="eyebrow"><span></span> Auto repair & maintenance</p><h2 id="repair-directory-title">Car troubles?<br/><em>Find the right service.</em></h2></div>
+      <p>From a warning light to routine servicing, explore mechanical repair, diagnostics and tire care at GTB AUTO in Calgary. Start with what you’re experiencing.</p>
+    </div>
+    <div class="rd-console" data-reveal>
+      <div class="rd-picker">
+        <h3>What are you noticing?</h3>
+        <p>Select a concern to find a relevant service.</p>
+        <div class="rd-controls" aria-label="Select your vehicle concern">
+          {problems.map((p,i)=><button type="button" class:list={['rd-choice',{'selected':i===0}]} data-problem={i} aria-pressed={i===0?'true':'false'} aria-controls={'rd-panel-'+i}><Icon name={p.icon} size={28}/><span>{p.label}</span><span class="rd-choice-light" aria-hidden="true"></span></button>)}
+        </div>
+        <p class="rd-safety">If your vehicle feels unsafe to drive, stop somewhere safe and arrange appropriate assistance.</p>
+      </div>
+      <div class="rd-result">
+        <img src="/images/diagnostics.webp" width="900" height="650" alt="Automotive diagnostic equipment beside a European vehicle, illustrative image" loading="lazy" decoding="async"/>
+        <div class="rd-result-content">
+          {problems.map((p,i)=><div class="rd-panel" id={'rd-panel-'+i} data-problem-panel={i}>
+            <span class="rd-result-label"><Icon name={p.icon} size={20}/>{p.label}</span>
+            <h3>{p.title}</h3><p>{p.copy}</p>
+            <a class="button" href={p.href}>{p.link}</a>
+          </div>)}
+        </div>
+      </div>
+    </div>
+    <div class="rd-catalogue">
+      {groups.map((g,i)=><article class="rd-card" data-reveal style={'--reveal-delay:'+i*90+'ms'}>
+        <div class="rd-card-heading"><span><Icon name={g.icon} size={28}/></span><h3>{g.title}</h3></div>
+        <p>{g.text}</p>
+        <ul>{g.items.map(([label,href])=><li><a href={href}><span>{label}</span><Icon name="plus" size={18}/></a></li>)}</ul>
+      </article>)}
+    </div>
+    <div class="rd-bottom"><p><strong>Not sure which repair service you need?</strong> Tell us what your car is doing.</p><div><a href={phoneHref} class="rd-phone"><Icon name="phone" size={19}/>{phoneDisplay}</a><a class="button" href={bookService('Car Repair')}>Request a service</a></div></div>
+  </div>
+</section>
+<script>
+const dir=document.querySelector<HTMLElement>('#repair-directory');
+if(dir){
+ const choices=[...dir.querySelectorAll<HTMLButtonElement>('[data-problem]')];
+ const panels=[...dir.querySelectorAll<HTMLElement>('[data-problem-panel]')];
+ const select=(n:number)=>{choices.forEach((c,i)=>{c.classList.toggle('selected',i===n);c.setAttribute('aria-pressed',String(i===n))});panels.forEach((p,i)=>{p.hidden=i!==n});};
+ dir.classList.add('rd-ready');select(0);
+ choices.forEach((c,i)=>c.addEventListener('click',()=>select(i)));
+}
+</script>
+<style>
+.repair-directory{background:#f0f1f2;padding:76px 0;overflow:hidden}.rd-head{display:grid;grid-template-columns:1.2fr .8fr;align-items:end;gap:40px;margin-bottom:31px}.rd-head h2{font-size:clamp(2.3rem,4.2vw,3.65rem);line-height:1.08;letter-spacing:-.045em}.rd-head>p{color:#525e66;font-size:1.05rem;line-height:1.65;max-width:490px}
+.rd-console{display:grid;grid-template-columns:1fr 1fr;background:#202427;color:#fff;border-top:4px solid var(--orange);overflow:hidden;box-shadow:0 9px 30px #17202615}.rd-picker{padding:clamp(22px,3vw,42px);min-width:0}.rd-picker h3{color:white;font-size:1.65rem;letter-spacing:-.035em}.rd-picker>p{color:#c9cdd1;font-size:.97rem;margin-top:7px}.rd-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:22px 0 16px}.rd-choice{display:flex;align-items:center;gap:11px;text-align:left;padding:15px 14px;border:1px solid #545b61;background:#2b3035;color:#edeff0;min-height:70px;position:relative;font:700 .93rem/1.32 DM,Arial,sans-serif;transition:background .2s,border-color .2s}.rd-choice :global(svg){color:#ff925c;flex:none}.rd-choice span:first-of-type{flex:1}.rd-choice-light{width:8px;height:8px;border:1px solid #8d9399;flex:none;border-radius:50%}.rd-choice:hover,.rd-choice.selected{background:#433027;border-color:#ed6c36}.rd-choice.selected .rd-choice-light{background:#ff7540;border-color:#ff7540;box-shadow:0 0 9px #ff754080}.rd-choice:focus-visible{outline:2px solid #fff;outline-offset:3px}.rd-picker .rd-safety{font-size:.85rem;line-height:1.5;color:#c9cdd1;margin-top:13px}
+.rd-result{position:relative;min-width:0;display:flex;align-items:flex-end;isolation:isolate;background:#282d31;min-height:375px}.rd-result>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.rd-result:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#101518 1%,#161a1ce8 43%,#171c2050 90%)}.rd-result-content{padding:clamp(24px,3vw,43px);width:100%}.rd-panel{margin:8px 0 20px}.rd-ready .rd-panel{margin:0;animation:rd-enter .3s ease-out}.rd-panel[hidden]{display:none}.rd-result-label{display:inline-flex;align-items:center;gap:9px;color:#ff9b6d;font-size:.9rem;font-weight:700;margin-bottom:12px}.rd-panel h3{font-size:clamp(1.75rem,2.65vw,2.65rem);color:#fff;letter-spacing:-.045em;line-height:1.12}.rd-panel p{margin:13px 0 20px;color:#e0e4e7;font-size:1rem;line-height:1.6;max-width:505px}.rd-panel .button{width:max-content;max-width:100%;white-space:normal}.repair-directory:not(.rd-ready) .rd-controls{display:none}@keyframes rd-enter{from{opacity:.7;transform:translateY(5px)}to{opacity:1;transform:none}}
+.rd-catalogue{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}.rd-card{background:#fff;border:1px solid #dce0e2;border-bottom:3px solid #c4c9cc;padding:25px 24px 15px;min-width:0;transition:border-color .2s}.rd-card:hover{border-bottom-color:var(--orange)}.rd-card-heading{display:flex;align-items:center;gap:13px}.rd-card-heading>span{height:50px;width:50px;display:grid;place-items:center;flex:none;color:var(--orange-deep);background:#fae9df;clip-path:polygon(0 0,100% 0,100% 80%,80% 100%,0 100%)}.rd-card h3{font-size:1.3rem;letter-spacing:-.035em;margin:0;line-height:1.2}.rd-card>p{color:#59646b;line-height:1.5;font-size:.95rem;margin:12px 0 16px}.rd-card ul{list-style:none;padding:0;border-top:1px solid #dce0e2}.rd-card li a{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.95rem;font-weight:700;min-height:47px;padding:11px 0;border-bottom:1px solid #e5e7e8}.rd-card li:last-child a{border-bottom:0}.rd-card li a :global(svg){color:var(--orange-deep);flex:none}.rd-card li a:hover{color:var(--orange-deep)}
+.rd-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#e1e4e6;margin-top:19px;border-left:4px solid var(--orange);padding:17px 20px}.rd-bottom p{color:#45525a;font-size:.95rem;line-height:1.5}.rd-bottom strong{display:block;color:#202427}.rd-bottom>div{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.rd-phone{display:flex;gap:8px;align-items:center;font-weight:700;color:#242a2d;white-space:nowrap}.rd-phone :global(svg){color:var(--orange-deep)}
+@media(max-width:950px){.rd-head{gap:22px}.rd-choice{padding:12px 10px;gap:8px}.rd-choice :global(svg){width:23px}.rd-card{padding:19px 16px 10px}.rd-card-heading{gap:9px}.rd-card-heading>span{width:43px;height:43px}.rd-card h3{font-size:1.18rem}.rd-bottom{flex-wrap:wrap}}
+@media(max-width:720px){.repair-directory{padding:49px 0}.rd-head,.rd-console,.rd-catalogue{grid-template-columns:1fr}.rd-head{gap:11px;margin-bottom:24px}.rd-head h2{font-size:2.4rem}.rd-head>p{font-size:1rem}.rd-picker{padding:23px 18px}.rd-picker h3{font-size:1.5rem}.rd-choice{min-height:68px;font-size:.89rem;padding:12px 10px}.rd-result{min-height:330px}.rd-result-content{padding:23px 20px}.rd-panel h3{font-size:1.95rem}.rd-catalogue{gap:10px;margin-top:13px}.rd-card{padding:19px 20px 10px}.rd-card h3{font-size:1.3rem}.rd-bottom{padding:18px 16px}.rd-bottom>div{gap:13px}.rd-bottom .button{min-height:46px}}
+@media(prefers-reduced-motion:reduce){.rd-panel{animation:none!important}.rd-choice,.rd-card{transition:none}}
+:global(html[data-reduce-motion="true"]) .rd-panel{animation:none!important}
+</style>
