@@ -1,0 +1,20 @@
+{
+  "/": {
+    "title": "European Car Specialists & Auto Repair Calgary | GTB AUTO",
+    "description": "Calgary European auto repair and car mechanics at GTB AUTO. Book maintenance, tire changes, detailing and car washing on Macleod Trail SE.",
+    "image": "hero-european-1880"
+  },
+  "/services/": {
+    "title": "Auto Repair, Tires & Car Care Calgary | GTB AUTO",
+    "description": "Choose European vehicle service, auto repair, tire changes, car detailing and car washing at GTB AUTO in South Calgary."
+  },
+  "/book-appointment/": {
+    "title": "Book an Auto Service Appointment Calgary | GTB AUTO"
+  },
+  "/privacy/": {
+    "index": false
+  },
+  "/404/": {
+    "index": false
+  }
+}

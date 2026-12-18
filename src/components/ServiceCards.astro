@@ -38,7 +38,7 @@ const art=[
       </article>)}
     </div></div>
     <nav class="showcase-links" aria-label="All Calgary automotive services">
-      {services.map(s=><a href={'/services/'+s.slug+'/'}>{s.name}</a>)}
+      {[services[0],services[3],services[4],services[1],services[2]].map(s=><a href={'/services/'+s.slug+'/'}>{s.slug==='car-repair-calgary'?'Auto Repair & Car Mechanic':s.name}</a>)}
     </nav>
     <div class="showcase-footer">
       <div><strong>Not sure which service you need?</strong><p>Tell us about your vehicle and we’ll help you find the right next step.</p></div>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import {email,phoneHref,phoneDisplay,fullAddress} from '../lib/business';
+---
+<Base title="Website privacy information | GTB AUTO" description="Information about appointment drafts, contact requests and optional website analytics on GTB AUTO." active="privacy" noindex={true}>
+<section class="section"><div class="shell privacy-copy"><p class="eyebrow"><span></span> GTB AUTO</p><h1>Website privacy information</h1><p>GTB AUTO at {fullAddress}.</p>
+<h2>Appointment requests</h2><p>Online forms on this version of our website prepare a draft on your device. The form does not automatically send or store the details you enter. If you choose to send the draft, your email application and email provider will process the message, and GTB AUTO will receive the details you send to discuss your request. An appointment is confirmed separately by the shop.</p>
+<h2>Website preferences and analytics</h2><p>The website can store motion and analytics preferences on your device. If optional analytics is configured, it is loaded only after you allow analytics using the preferences notice. Analytics may help measure page visits and interactions such as appointment draft preparation and phone clicks; the custom events do not include the content of your appointment form. You can change your preference using the footer controls when analytics is enabled, or clear the website’s stored preferences in your browser.</p>
+<h2>Links and maps</h2><p>Map and directions links open Google Maps, and contact links open your email or phone application. These third-party services have their own privacy information and settings.</p>
+<h2>Contact us</h2><p>Questions about the website or your appointment information? Contact <a href={'mailto:'+email}>{email}</a> or <a href={phoneHref}>{phoneDisplay}</a>.</p></div></section>
+</Base>
+<style>.privacy-copy{max-width:850px}.privacy-copy h1{font-size:clamp(2.25rem,4.8vw,4.1rem);line-height:1.08;margin:16px 0 24px}.privacy-copy h2{font-size:1.5rem;margin:28px 0 9px}.privacy-copy p{line-height:1.75}.privacy-copy a{color:#a73109;text-decoration:underline}</style>

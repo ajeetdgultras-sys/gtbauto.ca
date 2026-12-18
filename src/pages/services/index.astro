@@ -11,11 +11,11 @@ import {serviceSubtypes,subtypeUrl} from '../../lib/service-subtypes';
 import {bookService,phoneHref,phoneDisplay} from '../../lib/business';
 const crumbs=[{label:'Services'}];
 const copy=[
- {headline:'European car specialists',body:'Model-specific diagnostic assessments, maintenance and mechanical repairs for European vehicles, including BMW, Audi, Mercedes-Benz, Volkswagen and more.',links:serviceSubtypes.filter(s=>s.parent==='european-car-specialists-calgary').map(s=>({label:s.short,href:subtypeUrl(s)}))},
+ {headline:'European car specialists',body:'Model-specific diagnostic assessments, maintenance and mechanical repairs for European vehicles, including BMW, Audi, Mercedes-Benz, Volkswagen and more.',links:serviceSubtypes.filter(s=>s.parent==='european-car-specialists-calgary'&&!('brand' in s && s.brand)).map(s=>({label:s.short,href:subtypeUrl(s)}))},
  {headline:'Car detailing',body:'Restore and protect your vehicle’s appearance with interior, exterior and full detailing, paint correction, ceramic coating and PPF.',links:[{label:'Interior detailing',href:'/services/car-detailing-calgary/interior-car-detailing-calgary/'},{label:'Ceramic coating',href:'/services/car-detailing-calgary/ceramic-coating-calgary/'},{label:'All 8 treatments',href:'#detailing-services'}]},
  {headline:'Car washing',body:'Keep road film, Calgary dust and seasonal residue under control with exterior wash care or a light cabin refresh.',links:serviceSubtypes.filter(s=>s.parent==='car-wash-calgary').map(s=>({label:s.short,href:subtypeUrl(s)}))},
- {headline:'Car repair',body:'Discuss warning lights, brake, suspension and other mechanical concerns to establish an inspection and repair plan.',links:[]},
- {headline:'Tire shop',body:'Explore suitable tires, seasonal changeovers and wheel services for Calgary’s changing road conditions.',links:[]},
+ {headline:'Auto repair & mechanic services',body:'Discuss warning lights, brake, suspension and other mechanical concerns to establish an inspection and repair plan.',links:serviceSubtypes.filter(s=>s.parent==='car-repair-calgary').map(s=>({label:s.short,href:subtypeUrl(s)}))},
+ {headline:'Tire shop',body:'Explore suitable tires, seasonal changeovers and wheel services for Calgary’s changing road conditions.',links:serviceSubtypes.filter(s=>s.parent==='tire-shop-calgary').map(s=>({label:s.short,href:subtypeUrl(s)}))},
 ];
 const faq=[
  ['Do you only work on European cars?','European vehicles are our specialist focus. We also offer car detailing, washing, general repair and tire services. Share your make and model so we can confirm the appropriate service.'],
@@ -25,7 +25,7 @@ const faq=[
  ['Where is GTB AUTO located?','Visit 7330 Macleod Trl SE, Calgary, AB T2H 0L8, Canada. Call +1 (403) 334-8473 to discuss your visit.'],
 ];
 ---
-<Base title="Auto Services Calgary | European Repair, Detailing & Car Wash | GTB AUTO" description="Explore European car specialists, car detailing, car wash, repairs and tire services at GTB AUTO on Macleod Trail SE in Calgary, Alberta." active="services" breadcrumbs={crumbs} seoImage="hero-european-1880">
+<Base title="Auto Services Calgary | European Repair, Detailing & Car Wash | GTB AUTO" description="Explore European car specialists, car detailing, car wash, repairs and tire services at GTB AUTO on Macleod Trail SE in Calgary, Alberta." active="services" breadcrumbs={crumbs} seoImage="hero-european-1880" faqItems={faq}>
 <PageHero title="Automotive services" accent="in Calgary." description="European vehicle care, premium detailing, car washing, mechanical repairs and seasonal tire services. Find the right service for your vehicle at GTB AUTO." image="hero-european-1880" breadcrumbs={crumbs} requestForm={true} features={['80 years in business','Five core automotive services','Macleod Trail SE, Calgary']} href="#service-request-form" cta="Request a service" secondary="Explore services" secondaryHref="#services"/>
 <ServiceJump links={[{label:'All five services',href:'#services'},{label:'Detailing treatments',href:'#detailing-services'},{label:'Choosing a service',href:'#service-guide'},{label:'Process',href:'#service-process'},{label:'Location',href:'#calgary-service'},{label:'FAQs',href:'#service-faq'}]}/>
 <ServiceCards/>

@@ -1,0 +1,48 @@
+---
+import {seoConfig,siteOrigin} from '../lib/seo';
+const config={gtm:siteOrigin?seoConfig.gtm:'',ga4:siteOrigin&&!seoConfig.gtm?seoConfig.ga4:'',clarity:siteOrigin?seoConfig.clarity:''};
+const enabled=Boolean(config.gtm||config.ga4||config.clarity);
+---
+{enabled&&<>
+<div class="analytics-consent" id="analytics-consent" role="region" aria-label="Analytics preferences" hidden data-gtm={config.gtm} data-ga4={config.ga4} data-clarity={config.clarity}>
+ <div><strong>Analytics preferences</strong><p>Allow optional website analytics to help us understand and improve your experience. <a href="/privacy/">Privacy information</a>.</p></div>
+ <div class="analytics-consent-actions"><button class="button button-dark-outline" type="button" data-consent-choice="denied">Decline</button><button class="button" type="button" data-consent-choice="granted">Allow analytics</button></div>
+</div>
+<button type="button" class="analytics-preferences" id="analytics-preferences">Analytics preferences</button>
+<script>
+const banner=document.querySelector<HTMLElement>('#analytics-consent');
+const preference=document.querySelector<HTMLButtonElement>('#analytics-preferences');
+if(banner&&preference){
+ const win=window as any;const key='gtb-analytics-consent-v1';let choice='';let loaded=false;
+ try{choice=localStorage.getItem(key)||''}catch{}
+ const add=(src:string)=>{const s=document.createElement('script');s.src=src;s.async=true;document.head.appendChild(s)};
+ function load(){
+   if(loaded)return;loaded=true;win.dataLayer=win.dataLayer||[];
+   win.gtag=win.gtag||function(){win.dataLayer.push(arguments)};
+   if(banner!.dataset.gtm){win.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});add('https://www.googletagmanager.com/gtm.js?id='+banner!.dataset.gtm)}
+   else if(banner!.dataset.ga4){win.gtag('js',new Date());win.gtag('config',banner!.dataset.ga4,{page_location:location.origin+location.pathname,allow_google_signals:false,allow_ad_personalization_signals:false});add('https://www.googletagmanager.com/gtag/js?id='+banner!.dataset.ga4)}
+   if(banner!.dataset.clarity){win.clarity=win.clarity||function(){(win.clarity.q=win.clarity.q||[]).push(arguments)};add('https://www.clarity.ms/tag/'+banner!.dataset.clarity)}
+ }
+ function track(event:string){if(choice!=='granted')return;const fields={page_path:location.pathname};if(banner!.dataset.gtm)win.dataLayer.push({event,...fields});else if(banner!.dataset.ga4)win.gtag('event',event,fields);}
+ if(choice==='granted')load();else if(choice!=='denied')banner.hidden=false;
+ banner.querySelectorAll<HTMLButtonElement>('[data-consent-choice]').forEach(button=>button.addEventListener('click',()=>{
+   choice=button.dataset.consentChoice!;try{localStorage.setItem(key,choice)}catch{}
+   banner.hidden=true;if(choice==='granted')load();else if(loaded){location.reload()}
+ }));
+ preference.addEventListener('click',()=>{banner.hidden=false;banner.querySelector('button')?.focus()});
+ const footer=document.querySelector('.footer-bottom');footer?.append(preference);
+ document.addEventListener('click',e=>{
+   const a=(e.target as HTMLElement).closest('a');if(!a)return;
+   const href=a.getAttribute('href')||'';
+   if(href.startsWith('tel:'))track('phone_click');
+   else if(href.startsWith('mailto:'))track(href.includes('body=')?'appointment_email_draft_open':'email_click');
+   else if(href.includes('google.com/maps')||href.includes('maps.google.com'))track('directions_click');
+   else if(href.startsWith('/book-appointment/'))track('booking_page_click');
+ });
+ document.addEventListener('gtb:request-prepared',()=>track('appointment_request_prepared'));
+}
+</script>
+<style>
+.analytics-consent{position:fixed;bottom:20px;left:20px;right:20px;z-index:1000;max-width:880px;margin:auto;display:flex;align-items:center;gap:24px;background:#fff;color:#202427;border-top:4px solid var(--orange);box-shadow:0 8px 45px #0004;padding:20px 23px}.analytics-consent[hidden]{display:none}.analytics-consent p{font-size:.92rem;line-height:1.45;margin-top:5px}.analytics-consent p a{text-decoration:underline;color:#a73109}.analytics-consent-actions{display:flex;gap:8px;flex:none}.analytics-consent-actions .button{min-height:42px;font-size:.88rem;padding:10px 14px}.analytics-preferences{background:transparent;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}@media(max-width:650px){.analytics-consent{left:12px;right:12px;bottom:12px;flex-direction:column;align-items:stretch;gap:12px;padding:16px}.analytics-consent-actions{display:grid;grid-template-columns:1fr 1fr}}
+</style>
+</>}

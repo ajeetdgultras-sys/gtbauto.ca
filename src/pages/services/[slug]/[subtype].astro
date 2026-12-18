@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
 import ServiceJump from '../../../components/ServiceJump.astro';
 import LeafServiceContent from '../../../components/LeafServiceContent.astro';
+import FocusServiceContent from '../../../components/FocusServiceContent.astro';
 import {serviceSubtypes,subtypeParent,subtypeUrl} from '../../../lib/service-subtypes';
 import {leafEditorial} from '../../../lib/leaf-editorial';
 import {services} from '../../../lib/content';
@@ -10,14 +11,14 @@ export const getStaticPaths=()=>serviceSubtypes.map(sub=>({params:{slug:sub.pare
 const {sub}=Astro.props;
 const parent=subtypeParent(sub),parentUrl='/services/'+parent.slug+'/';
 const guide=leafEditorial[sub.slug];
-const related=serviceSubtypes.filter(s=>s.parent===sub.parent&&s.slug!==sub.slug).map(s=>({name:s.name,description:s.description,image:s.image,href:subtypeUrl(s)}));
+const related=serviceSubtypes.filter(s=>s.parent===sub.parent&&s.slug!==sub.slug&&!('brand' in s && s.brand)).map(s=>({name:s.name,description:s.description,image:s.image,href:subtypeUrl(s)}));
 related.push({name:parent.name,description:parent.description,image:parent.image,href:parentUrl});
 if(related.length<3){const s=services.find(s=>s.slug==='car-detailing-calgary')!;related.push({name:s.name,description:s.description,image:s.image,href:'/services/'+s.slug+'/'});}
 const name=sub.slug==='repair-calgary'?'European Mechanical Repair':sub.name;
 const crumbs=[{label:'Services',href:'/services/'},{label:parent.name,href:parentUrl},{label:sub.name}];
 ---
-<Base title={name+' Calgary | GTB AUTO'} description={sub.description+' Request an appointment on Macleod Trail SE.'} active={sub.parent==='european-car-specialists-calgary'?'european':'services'} breadcrumbs={crumbs} serviceName={name} serviceDescription={sub.description} seoImage={sub.banner}>
+<Base title={'title' in sub?sub.title:name+' Calgary | GTB AUTO'} description={sub.description} active={sub.parent==='european-car-specialists-calgary'?'european':'services'} breadcrumbs={crumbs} serviceName={name} serviceDescription={sub.description} seoImage={sub.banner} faqItems={sub.faqs}>
 <PageHero title={name} accent="in Calgary." description={sub.description} image={sub.banner} breadcrumbs={crumbs} requestForm={true} selected={parent.name} topic={sub.name} features={sub.items.slice(0,3)} href="#service-request-form" cta="Request this service" secondary="Service details" secondaryHref="#overview"/>
 <ServiceJump links={[{label:'Overview',href:'#overview'},{label:'Service scope',href:'#service-options'},{label:'Service guide',href:'#service-guide'},{label:'Process',href:'#service-process'},{label:'Calgary location',href:'#calgary-service'},{label:'FAQs',href:'#service-faq'}]}/>
-<LeafServiceContent item={sub} guide={guide} photo={sub.slug==='maintenance-calgary'?'workshop':sub.image} related={related} parentLabel={parent.short} parentUrl={parentUrl}/>
+{'title' in sub?<FocusServiceContent item={sub} related={related} parentUrl={parentUrl} parentLabel={parent.short}/>:<LeafServiceContent item={sub} guide={guide} photo={sub.slug==='maintenance-calgary'?'workshop':sub.image} related={related} parentLabel={parent.short} parentUrl={parentUrl}/>}
 </Base>

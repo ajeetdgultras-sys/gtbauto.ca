@@ -7,7 +7,7 @@ import {phoneHref,phoneDisplay} from '../lib/business';
 const {active}=Astro.props;
 const euro=services[0], detail=services[1], wash=services[2], repair=services[3], tires=services[4];
 const url=(s:any)=>'/services/'+s.slug+'/';
-const european=serviceSubtypes.filter(s=>s.parent===euro.slug);
+const european=serviceSubtypes.filter(s=>s.parent===euro.slug&&!('brand' in s && s.brand));
 const washing=serviceSubtypes.filter(s=>s.parent===wash.slug);
 ---
 <div class="mega-trigger-wrap" data-mega-wrap>
@@ -27,9 +27,9 @@ const washing=serviceSubtypes.filter(s=>s.parent===wash.slug);
     <div class="mega-col"><a href={url(wash)} class="mega-heading"><Icon name="droplet" size={23}/><span>Car washing</span></a>
      <ul>{washing.map(s=><li><a href={subtypeUrl(s)}>{s.name}</a></li>)}</ul>
      <a href={url(repair)} class="mega-heading mega-secondary"><Icon name="wrench" size={23}/><span>Auto repair</span></a>
-     <ul><li><a href={url(repair)}>Repair & maintenance</a></li></ul>
+     <ul>{serviceSubtypes.filter(s=>s.parent===repair.slug).map(s=><li><a href={subtypeUrl(s)}>{s.short}</a></li>)}</ul>
      <a href={url(tires)} class="mega-heading mega-secondary"><Icon name="wheel" size={23}/><span>Tire shop</span></a>
-     <ul><li><a href={url(tires)}>Tires, wheels & seasonal changes</a></li></ul>
+     <ul>{serviceSubtypes.filter(s=>s.parent===tires.slug).map(s=><li><a href={subtypeUrl(s)}>{s.short}</a></li>)}</ul>
     </div>
     <div class="mega-feature"><img src="/images/workshop.webp" width="560" height="370" alt="" loading="lazy"/><div><strong>80 years in business</strong><p>One destination for Calgary automotive care.</p><a class="button" href="/book-appointment/">Book an appointment</a><a class="mega-phone" href={phoneHref}><Icon name="phone" size={16}/>{phoneDisplay}</a></div></div>
    </div>

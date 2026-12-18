@@ -7,7 +7,7 @@ const {selected='',detail='',topic=''}=Astro.props;
 ---
 <aside class="quick-request" id="service-request-form" aria-label="Request an appointment">
  <div class="quick-request-heading"><span class="quick-request-icon"><Icon name="calendar" size={25}/></span><div><h2>Request a service</h2><p>Tell us what your vehicle needs.</p></div></div>
- <form data-quick-request method="post" action="/book-appointment/" data-email={email} data-topic={topic}>
+ <form data-clarity-mask="true" data-quick-request method="post" action="/book-appointment/" data-email={email} data-topic={topic}>
   <div class="quick-fields">
    <label>Name<input name="name" autocomplete="name" required maxlength="100" placeholder="Full name"/></label>
    <label>Phone<input type="tel" name="phone" autocomplete="tel" required maxlength="30" placeholder="(403) 555-0100"/></label>
@@ -39,7 +39,7 @@ document.querySelectorAll<HTMLFormElement>('[data-quick-request]').forEach(form=
   const data=new FormData(form), get=(key:string)=>String(data.get(key)||'');
   const body=['GTB AUTO service request','Name: '+get('name'),'Phone: '+get('phone'),'Email: '+get('email'),'Vehicle: '+get('vehicle'),'Service: '+get('service'),...(get('detail')?['Detailing: '+get('detail')]:[]),...(form.dataset.topic?['Requested page: '+form.dataset.topic]:[]),'Notes: '+(get('notes')||'None'),'Please confirm service scope and appointment availability.'].join('\r\n');
   mail.href='mailto:'+form.dataset.email+'?subject='+encodeURIComponent('GTB AUTO service request – '+get('service'))+'&body='+encodeURIComponent(body);
-  result.hidden=false;result.focus({preventScroll:true});
+  result.hidden=false;document.dispatchEvent(new Event('gtb:request-prepared'));result.focus({preventScroll:true});
  });
 });
 </script>

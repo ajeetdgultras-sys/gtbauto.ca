@@ -19,3 +19,6 @@ The central catalogue is `src/lib/blog.ts`. Add a post with a unique slug, categ
 
 ## Source control
 Mirror each reviewed and built update to `https://github.com/ajeetdgultras-sys/gtbauto.ca` on `main`, using a normal commit against the current repository head, never a force push. Do not include credentials, local preview configuration or private deployment manifests.
+
+## SEO workspace and launch
+Every `npm run build` now includes the automated SEO audit. Open `reports/seo-audit.html` locally for the searchable page inventory, editable title/description/canonical/index settings, and export. Import the exported JSON using `npm run seo:import -- /path/to/seo-overrides.json` and rebuild. Reports are not deployed. See [Calgary search intent map](docs/seo-keyword-map.md) and [production launch checklist](docs/seo-launch-checklist.md).

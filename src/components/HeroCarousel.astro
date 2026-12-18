@@ -4,7 +4,7 @@ import * as recent from 'simple-icons';
 import * as legacy from 'simple-icons-legacy';
 const wheelBrands=['Audi','Bmw','Mercedes','Volkswagen','Porsche','Volvo'].map(key=>(recent as any)['si'+key]||(legacy as any)['si'+key]);
 const slides=[
- {key:'european',label:'European specialists',headline:['European auto care','in Calgary.'],description:'Vehicle-specific care, diagnostics and maintenance for European cars in Calgary.',features:['Diagnostics','Scheduled maintenance','Mechanical repairs'],alt:'Metallic European performance sedan in a modern automotive workshop with the Calgary skyline'},
+ {key:'european',label:'European specialists',headline:['European car specialists','in Calgary.'],description:'European auto repair, diagnostics and maintenance from GTB AUTO on Macleod Trail SE.',features:['Diagnostics','Scheduled maintenance','Mechanical repairs'],alt:'Metallic European performance sedan in a modern automotive workshop with the Calgary skyline'},
  {key:'detailing',label:'Car detailing',headline:['Refined finish.','Every detail.'],description:'Bring back the pleasure of a beautifully maintained vehicle, inside and out.',features:['Interior detailing','Exterior detailing','Paint finish care'],alt:'Professional detailer polishing the glossy paint of a premium European car'},
  {key:'wash',label:'Car washing',headline:['A cleaner car.','A better drive.'],description:'Refresh your vehicle and take on Calgary’s changing seasons with confidence.',features:['Exterior wash','Road grime removal','Interior cleaning'],alt:'Luxury SUV receiving a careful hand wash in a modern wash studio'},
  {key:'repair',label:'Car repair',headline:['Restore confidence.','Drive with ease.'],description:'From unusual noises to routine maintenance, find the right diagnostic or repair service for your vehicle.',features:['Diagnostics','Brake & suspension care','Maintenance'],alt:'Technician carrying out a diagnostic inspection of a European vehicle'},
@@ -18,7 +18,7 @@ const slides=[
       return <article class:list={['hero-panel',{'is-current':i===0}]} id={'hero-panel-'+slide.key} aria-label={slide.label} aria-roledescription="slide" hidden={i!==0} aria-hidden={i!==0 ? "true" : undefined} inert={i!==0} data-hero-panel>
         <picture class="hero-image">
           <source media="(max-width: 600px)" srcset={'/images/hero-'+slide.key+'-mobile.webp'}/>
-          <img src={'/images/hero-'+slide.key+'-1280.webp'} srcset={'/images/hero-'+slide.key+'-1280.webp 1280w, /images/hero-'+slide.key+'-1880.webp 1880w'} sizes="100vw" width="1880" height="818" loading="eager" fetchpriority={i===0?'high':'low'} decoding={i===0?'sync':'async'} alt={slide.alt}/>
+          <img src={'/images/hero-'+slide.key+'-1280.webp'} srcset={'/images/hero-'+slide.key+'-1280.webp 1280w, /images/hero-'+slide.key+'-1880.webp 1880w'} sizes="100vw" width="1880" height="818" loading={i===0?'eager':'lazy'} fetchpriority={i===0?'high':'low'} decoding={i===0?'sync':'async'} alt={slide.alt}/>
         </picture>
         <div class="hero-overlay" aria-hidden="true"></div>
         <div class="shell hero-inner">
@@ -66,7 +66,8 @@ import {reduceMotion,onMotionChange} from "../lib/motion";
   const canPlay=()=>!reduceMotion()&&!keyboardFocus&&!document.hidden;
   function clear(){window.clearTimeout(clock);}
   function schedule(){
-    clear();carousel.classList.remove('is-playing');
+    clear();
+    const nextImage=panels[(current+1)%panels.length].querySelector('img');if(nextImage&&canPlay())nextImage.loading='eager';carousel.classList.remove('is-playing');
     // Restart the progress indicator whenever the slideshow timer resets.
     void carousel.offsetWidth;
     carousel.classList.toggle('is-playing',canPlay());

@@ -2,7 +2,7 @@
 import ServiceVisualCards from './ServiceVisualCards.astro';
 import {serviceSubtypes,subtypeUrl} from '../lib/service-subtypes';
 const {parent,extra,service,heading='Choose your service',intro=extra.subtitle}=Astro.props;
-const children=serviceSubtypes.filter(s=>s.parent===parent);
+const children=serviceSubtypes.filter(s=>s.parent===parent&&!('brand' in s && s.brand));
 const optionImages:Record<string,string[]>={
  'car-repair-calgary':['diagnostics','repair'],
  'tire-shop-calgary':['winter','tires']

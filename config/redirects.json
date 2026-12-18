@@ -1,0 +1,8 @@
+[
+  { "from": "/european-auto-repair-calgary/", "to": "/services/european-car-specialists-calgary/", "status": 301 },
+  { "from": "/auto-repair-calgary/", "to": "/services/car-repair-calgary/", "status": 301 },
+  { "from": "/car-mechanic-calgary/", "to": "/services/car-repair-calgary/", "status": 301 },
+  { "from": "/tire-shop-calgary/", "to": "/services/tire-shop-calgary/", "status": 301 },
+  { "from": "/car-detailing-calgary/", "to": "/services/car-detailing-calgary/", "status": 301 },
+  { "from": "/car-wash-calgary/", "to": "/services/car-wash-calgary/", "status": 301 }
+]

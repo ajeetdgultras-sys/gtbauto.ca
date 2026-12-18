@@ -14,7 +14,7 @@ const ctaIndex=Math.min(2,Math.max(0,post.sections.length-2));
 const breadcrumbs=[{label:'Blog',href:'/blog/'},{label:post.title,href:articleUrl(post)}];
 const primaryCTA=post.service==='Car Detailing'?'Find the right detailing treatment.':'Plan your next vehicle service.';
 ---
-<Base title={post.title+' | GTB AUTO'} description={post.description} active="blog" seoImage={post.image} breadcrumbs={breadcrumbs} articleMeta={{title:post.title,category,publishedAt:post.publishedAt,updatedAt:post.updatedAt}}>
+<Base title={post.title+' | GTB AUTO'} description={post.description} active="blog" seoImage={post.image} breadcrumbs={breadcrumbs} faqItems={post.faq?.map(f=>[f.question,f.answer])||[]} articleMeta={{title:post.title,category,publishedAt:post.publishedAt,updatedAt:post.updatedAt}}>
 <section class="post-hero">
   <div class="shell">
     <nav class="journal-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span aria-current="page">{category}</span></nav>

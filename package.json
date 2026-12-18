@@ -4,9 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "astro build",
+    "build": "astro build && node scripts/seo-audit.mjs",
     "preview": "astro preview --host 0.0.0.0",
-    "dev:local": "astro dev --host 0.0.0.0"
+    "dev:local": "astro dev --host 0.0.0.0",
+    "seo:audit": "node scripts/seo-audit.mjs",
+    "seo:import": "node scripts/import-seo.mjs"
   },
   "dependencies": {
     "astro": "7.5.2",
