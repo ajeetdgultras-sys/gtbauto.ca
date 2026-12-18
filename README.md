@@ -10,6 +10,12 @@ Astro static site, with custom CSS animation and locally served vehicle imagery,
 ## Hostinger deployment
 The private preview intentionally emits noindex/nofollow and disallows crawling. Set PUBLIC_SITE_URL to the verified production HTTPS domain before building for public launch (e.g., in the deployment build environment). This enables canonical URLs, robots.txt and the sitemap. Upload the contents of dist/ to the correct Hostinger public directory, or configure the Hostinger build/deployment workflow supported by the plan. Ensure old URLs have appropriate redirects where relevant. Do not overwrite a live site until backup and authorization.
 
-The appointment forms are client-side previews only and does not send or store data; connect a validated, spam-protected backend to the confirmed destination before production. Add verified phone, street address, hours, actual service coverage, customer reviews, privacy information and analytics/consent configuration at launch. Add appropriate structured data based on verified business information. Check desktop/mobile layouts and real-world Core Web Vitals after deployment.
+The appointment forms are client-side previews only and do not send or store data; connect a validated, spam-protected backend to the confirmed destination before production. Add verified phone, street address, hours, actual service coverage, customer reviews, privacy information and analytics/consent configuration at launch. Add appropriate structured data based on verified business information. Check desktop/mobile layouts and real-world Core Web Vitals after deployment.
 
 The site uses Simple Icons and legacy Simple Icons for monochrome marque identification. Font licences are in public/fonts.
+
+## Blog publishing workflow
+The central catalogue is `src/lib/blog.ts`. Add a post with a unique slug, category, SEO title and description, image and alt text, article sections, useful links, and the actual publication date (ISO YYYY-MM-DD). Use `status: 'draft'` until approved, then switch to `published`. Published entries automatically populate their article URL, category filters, the three latest homepage cards, related posts, article metadata and the sitemap. The homepage is not edited separately. Dates on migrated guides are omitted until confirmed. Run `npm run build` before deployment.
+
+## Source control
+Mirror each reviewed and built update to `https://github.com/ajeetdgultras-sys/gtbauto.ca` on `main`, using a normal commit against the current repository head, never a force push. Do not include credentials, local preview configuration or private deployment manifests.

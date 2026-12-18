@@ -1,12 +1,68 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Callout from '../../components/Callout.astro';
-import {articles} from '../../lib/content';
-export const getStaticPaths=()=>articles.map(article=>({params:{slug:article.slug},props:{article}}));
-const {article}=Astro.props;
+import Icon from '../../components/Icon.astro';
+import ServiceRequest from '../../components/ServiceRequest.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import {articleUrl,publishedPosts,categoryLabel,categoryUrl,formatPostDate,readMinutes,relatedPosts,type BlogPost} from '../../lib/blog';
+import {phoneHref,phoneDisplay,business} from '../../lib/business';
+export const getStaticPaths=()=>publishedPosts.map(post=>({params:{slug:post.slug},props:{post}}));
+const {post}=Astro.props as {post:BlogPost};
+const category=categoryLabel(post.category);
+const related=relatedPosts(post);
+const ctaIndex=Math.min(2,Math.max(0,post.sections.length-2));
+const breadcrumbs=[{label:'Blog',href:'/blog/'},{label:post.title,href:articleUrl(post)}];
+const primaryCTA=post.service==='Car Detailing'?'Find the right detailing treatment.':'Plan your next vehicle service.';
 ---
-<Base title={article.title+' | GTB AUTO'} description={article.description} active="blog">
-<section class="inner-hero" style={'--inner-image:url(/images/'+article.image+'.webp)'}><div class="shell"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / {article.category}</div><p class="eyebrow light"><span></span> {article.category}</p><h1>{article.title}</h1><p>{article.description}</p></div></section>
-<article class="section"><div class="shell article-layout"><div class="article-content">{article.sections.map(([heading,body])=><section><h2>{heading}</h2><p>{body}</p></section>)}<a class="button" href="/book-appointment/">Request a service appointment</a></div><aside><h2>More guides</h2>{articles.filter(a=>a.slug!==article.slug).map(a=><a href={'/blog/'+a.slug+'/'}><img src={'/images/'+a.image+'.webp'} width="240" height="135" loading="lazy" alt=""/><strong>{a.title}</strong></a>)}</aside></div></article>
-<Callout/>
+<Base title={post.title+' | GTB AUTO'} description={post.description} active="blog" seoImage={post.image} breadcrumbs={breadcrumbs} articleMeta={{title:post.title,category,publishedAt:post.publishedAt,updatedAt:post.updatedAt}}>
+<section class="post-hero">
+  <div class="shell">
+    <nav class="journal-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span aria-current="page">{category}</span></nav>
+    <div class="post-hero-grid">
+      <div class="post-hero-copy">
+        <p class="eyebrow light"><span></span> <a href={categoryUrl(post.category)}>{category}</a></p>
+        <h1>{post.title}</h1>
+        <p class="post-description">{post.description}</p>
+        <div class="post-byline"><span class="post-author-logo"><img src="/favicon.svg" width="27" height="27" alt=""/></span><div><strong>GTB AUTO</strong><div class="post-byline-meta">{post.publishedAt&&<time datetime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>}<span><Icon name="clock" size={17}/> {readMinutes(post)} min read</span></div></div></div>
+      </div>
+      <div class="post-hero-photo"><img src={'/images/'+post.image+'.webp'} alt={post.imageAlt} width="1000" height="690" fetchpriority="high" decoding="async"/></div>
+    </div>
+  </div>
+</section>
+<section class="post-main">
+  <div class="shell post-layout">
+    <article class="post-prose">
+      {post.intro?.length?<div class="post-intro">{post.intro.map(p=><p>{p}</p>)}</div>:<p class="post-intro">{post.description}</p>}
+      {post.takeaway&&<div class="post-takeaway"><Icon name="check" size={26}/><div><h2>Quick answer</h2><p>{post.takeaway}</p></div></div>}
+      <nav class="post-toc" aria-label="Table of contents">
+        <h2>In this article</h2>
+        <ul>{post.sections.map(s=><li><a href={'#'+s.id}>{s.heading}</a></li>)}{post.faq?.length&&<li><a href="#article-faq">Frequently asked questions</a></li>}</ul>
+      </nav>
+      {post.sections.map((section,i)=><Fragment>
+        <section id={section.id} class="post-chapter">
+          <h2>{section.heading}</h2>
+          {section.paragraphs.map(p=><p>{p}</p>)}
+          {section.bullets?.length&&<ul class="post-bullets">{section.bullets.map(item=><li>{item}</li>)}</ul>}
+          {section.links?.length&&<ul class="post-context-links" aria-label="Related services for this topic">{section.links.map(link=><li><a href={link.href}>{link.label}</a></li>)}</ul>}
+          {section.image&&<figure class="post-figure"><img src={'/images/'+section.image.name+'.webp'} alt={section.image.alt} width="508" height="508" loading="lazy" decoding="async"/><figcaption>{section.image.caption}</figcaption></figure>}
+        </section>
+        {i===ctaIndex&&<section class="post-mid-cta" aria-label="Request your next service">
+          <div class="post-mid-cta-copy"><p>GTB AUTO · Calgary</p><h2>{primaryCTA}</h2><p>Tell us what your vehicle needs and we’ll discuss the right service options for you.</p><div class="post-cta-actions"><a class="button" href="#service-request-form">Request a service</a><a class="button button-outline" href={phoneHref}>Call {phoneDisplay}</a></div></div>
+          <img src={'/images/'+(post.service==='Car Detailing'?'detail-polish':post.image)+'.webp'} width="260" height="260" alt="" loading="lazy"/>
+        </section>}
+      </Fragment>)}
+      {post.faq?.length&&<section id="article-faq" class="post-faq"><h2>Frequently asked questions</h2><div class="faq-list">{post.faq.map(item=><details><summary>{item.question}<Icon name="plus" size={23}/></summary><p>{item.answer}</p></details>)}</div></section>}
+      {post.references?.length&&<section class="post-references"><h2>Further reading</h2><ul>{post.references.map(link=><li><a href={link.href} target="_blank" rel="noopener">{link.label}</a></li>)}</ul></section>}
+      <section class="post-bottom-note"><h2>Ready to look after your vehicle?</h2><p>Request a service at GTB AUTO on {business.street}, Calgary, or call to discuss your vehicle and appointment availability.</p><a href={post.serviceUrl} class="text-link">Explore {post.service.toLowerCase()}</a></section>
+    </article>
+    <div class="post-sidebar">
+      <div class="post-sticky"><ServiceRequest selected={post.service} topic={post.title}/></div>
+      {post.relatedServices?.length&&<aside class="post-side-services"><h2>Related services</h2>{post.relatedServices.map(service=><a href={service.href}><strong>{service.label}</strong>{service.description&&<span>{service.description}</span>}<Icon name="plus" size={19}/></a>)}</aside>}
+    </div>
+  </div>
+</section>
+{related.length>0&&<section class="post-related section">
+  <div class="shell"><div class="section-head"><div><p class="eyebrow"><span></span> More from GTB AUTO</p><h2>Keep <em>reading.</em></h2></div><a class="button button-dark-outline" href="/blog/">All articles</a></div><div class="blog-grid journal-grid">{related.map((p,i)=><BlogCard post={p} index={i}/>)}</div></div>
+</section>}
+<Callout title="Your vehicle deserves the right care." text="European auto care, detailing, washing, repairs and tires on Macleod Trail SE in Calgary."/>
 </Base>

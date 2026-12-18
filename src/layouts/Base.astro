@@ -1,20 +1,23 @@
 ---
 import '../styles/global.css';
 import '../styles/subpages.css';
+import '../styles/blog.css';
 import Icon from '../components/Icon.astro';
 import MegaMenu from '../components/MegaMenu.astro';
+import BlogMenu from '../components/BlogMenu.astro';
 import FooterCTA from '../components/FooterCTA.astro';
 import ExitIntent from '../components/ExitIntent.astro';
 import {business,fullAddress,directionsUrl,europeanUrl,europeanBooking,phoneHref,phoneDisplay,email} from '../lib/business';
 import {services} from '../lib/content';
 import {detailingServices,detailUrl} from '../lib/detailing';
-const {title='GTB AUTO | European Car Care, Detailing & Repairs Calgary', description='Explore European vehicle care, car detailing, car washing, auto repair and tire services at GTB AUTO in Calgary, Alberta.', active='home',breadcrumbs=[],serviceName,serviceDescription,seoImage='logo'}=Astro.props;
+const {title='GTB AUTO | European Car Care, Detailing & Repairs Calgary', description='Explore European vehicle care, car detailing, car washing, auto repair and tire services at GTB AUTO in Calgary, Alberta.', active='home',breadcrumbs=[],serviceName,serviceDescription,seoImage='logo',articleMeta}=Astro.props;
 const origin=import.meta.env.PUBLIC_SITE_URL;
 const canonical=origin?new URL(Astro.url.pathname,origin).href:null;
 const seoOrigin=origin||'https://gtb-auto-calgary.ajeetmauray424.chatgpt.site';
 const absolute=(path:string)=>new URL(path,seoOrigin).href;
 const breadcrumbSchema=breadcrumbs.length?{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{name:'Home',href:'/'},...breadcrumbs].map((b:any,i:number)=>({'@type':'ListItem',position:i+1,name:b.label||b.name,item:absolute(b.href||Astro.url.pathname)}))}:null;
 const serviceSchema=serviceName?{'@context':'https://schema.org','@type':'Service',name:serviceName,description:serviceDescription||description,serviceType:serviceName,url:absolute(Astro.url.pathname),image:absolute('/images/'+seoImage+'.webp'),provider:{'@type':'AutoRepair','@id':absolute('/#business'),name:business.name},areaServed:{'@type':'City',name:'Calgary'}}:null;
+const articleSchema=articleMeta?{'@context':'https://schema.org','@type':'BlogPosting',headline:articleMeta.title,description:description,image:[absolute('/images/'+seoImage+'.webp')],mainEntityOfPage:{'@type':'WebPage','@id':absolute(Astro.url.pathname)},url:absolute(Astro.url.pathname),author:{'@type':'Organization',name:business.name,url:absolute('/')},publisher:{'@type':'Organization',name:business.name,logo:{'@type':'ImageObject',url:absolute('/images/logo.webp')}},inLanguage:'en-CA',articleSection:articleMeta.category,...(articleMeta.publishedAt?{datePublished:articleMeta.publishedAt}:{}),...(articleMeta.updatedAt?{dateModified:articleMeta.updatedAt}:{})}:null;
 const localSchema={ '@context':'https://schema.org', '@type':'AutoRepair', name:business.name,
   description:'European car specialists, automotive repair, detailing, car washing and tires in Calgary, Alberta.',
   telephone:'+14033348473',email,
@@ -35,7 +38,9 @@ const localSchema={ '@context':'https://schema.org', '@type':'AutoRepair', name:
 <meta name="theme-color" content="#202327"/>
 <meta property="og:title" content={title}/>
 <meta property="og:description" content={description}/>
-<meta property="og:type" content="website"/>
+<meta property="og:type" content={articleMeta?"article":"website"}/>
+{articleMeta?.publishedAt&&<meta property="article:published_time" content={articleMeta.publishedAt}/>}
+{articleMeta?.updatedAt&&<meta property="article:modified_time" content={articleMeta.updatedAt}/>}
 <meta property="og:locale" content="en_CA"/>
 <meta property="og:url" content={absolute(Astro.url.pathname)}/>
 <meta property="og:image" content={absolute('/images/'+seoImage+'.webp')}/>
@@ -44,6 +49,7 @@ const localSchema={ '@context':'https://schema.org', '@type':'AutoRepair', name:
 <script type="application/ld+json" set:html={JSON.stringify(localSchema)} is:inline></script>
 {breadcrumbSchema&&<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} is:inline></script>}
 {serviceSchema&&<script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} is:inline></script>}
+{articleSchema&&<script type="application/ld+json" set:html={JSON.stringify(articleSchema)} is:inline></script>}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 <link rel="preload" href="/fonts/Manrope_700Bold.woff" as="font" type="font/woff" crossorigin/>
 <link rel="preload" href="/fonts/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin/>
@@ -60,7 +66,7 @@ const localSchema={ '@context':'https://schema.org', '@type':'AutoRepair', name:
       <MegaMenu active={active}/>
       <a class:list={{current:active==='european'}} href={europeanUrl}>European Vehicles</a>
       <a class:list={{current:active==='about'}} href="/about/">About</a>
-      <a class:list={{current:active==='blog'}} href="/blog/">Blog</a>
+      <BlogMenu active={active}/>
       <a class:list={{current:active==='contact'}} href="/contact/">Contact</a>
       <a class="mobile-nav-phone" href={phoneHref}><Icon name="phone" size={18}/> Call {phoneDisplay}</a>
     </nav>

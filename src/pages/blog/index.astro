@@ -1,10 +1,90 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Callout from '../../components/Callout.astro';
-import {articles} from '../../lib/content';
+import BlogCard from '../../components/BlogCard.astro';
+import Icon from '../../components/Icon.astro';
+import {articleUrl,categories,categoryLabel,formatPostDate,latestPosts,publishedPosts,readMinutes} from '../../lib/blog';
+const latest=latestPosts(1)[0];
 ---
-<Base title="Calgary Automotive Care Guides | GTB AUTO Blog" description="Read GTB AUTO’s guides to European car maintenance, winter tires and car detailing in Calgary." active="blog">
-<section class="inner-hero" style="--inner-image:url(/images/winter.webp)"><div class="shell"><div class="breadcrumbs"><a href="/">Home</a> / Blog</div><p class="eyebrow light"><span></span> GTB AUTO Resources</p><h1>Insights for the<br/><em>road ahead.</em></h1><p>Automotive guides for Calgary's changing seasons and your European vehicle.</p></div></section>
-<section class="section"><div class="shell blog-grid">{articles.map(a=><article class="blog-card"><a class="blog-image" href={'/blog/'+a.slug+'/'}><img src={'/images/'+a.image+'.webp'} alt={a.title} width="450" height="250" loading="lazy"/></a><div class="blog-body"><p class="blog-category">{a.category}</p><h2><a href={'/blog/'+a.slug+'/'}>{a.title}</a></h2><p>{a.description}</p><a class="text-link" href={'/blog/'+a.slug+'/'}>Read article</a></div></article>)}</div></section>
-<Callout/>
+<Base title="Calgary Car Care Blog & Automotive Guides | GTB AUTO" description="Explore GTB AUTO’s practical Calgary car care guides on European vehicles, detailing, car washing, maintenance and tires." active="blog" breadcrumbs={[{label:'Blog',href:'/blog/'}]} seoImage={latest?.image||'winter'}>
+<section class="journal-hero">
+  <div class="shell">
+    <nav class="journal-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Blog</span></nav>
+    <div class="journal-hero-grid">
+      <div class="journal-intro">
+        <p class="eyebrow light"><span></span> GTB AUTO blog</p>
+        <h1>Calgary car<br class="journal-break"/> care <em>guides.</em></h1>
+        <p>Practical advice for European car owners and Calgary drivers, from keeping your vehicle looking its best to planning its next service.</p>
+        <a class="button button-outline" href="#articles">Explore all articles</a>
+      </div>
+      {latest&&<article class="journal-feature">
+        <a class="journal-feature-photo" href={articleUrl(latest)} aria-label={latest.title}><img src={'/images/'+latest.image+'.webp'} alt={latest.imageAlt} width="1000" height="690" fetchpriority="high"/></a>
+        <div class="journal-feature-content">
+          <p class="journal-feature-label"><span>Latest guide</span> {categoryLabel(latest.category)}</p>
+          <h2><a href={articleUrl(latest)}>{latest.title}</a></h2>
+          <div class="journal-feature-meta">{latest.publishedAt&&<time datetime={latest.publishedAt}>{formatPostDate(latest.publishedAt)}</time>}<span><Icon name="clock" size={17}/> {readMinutes(latest)} min read</span></div>
+          <a class="button" href={articleUrl(latest)}>Read the guide</a>
+        </div>
+      </article>}
+    </div>
+  </div>
+</section>
+<section class="journal-catalogue section" id="articles">
+  <div class="shell">
+    <div class="section-head journal-control-heading">
+      <div><p class="eyebrow"><span></span> Automotive advice</p><h2>Explore the <em>latest articles.</em></h2><p class="section-sub">Find the information you need to plan your next service.</p></div>
+      <label class="journal-search"><span class="sr-only">Search articles</span><span aria-hidden="true" class="journal-search-icon"></span><input type="search" id="article-search" placeholder="Search articles…" autocomplete="off"/></label>
+    </div>
+    <div class="journal-filters" aria-label="Filter articles by category">
+      <button data-blog-filter="all" type="button" id="category-all" aria-pressed="true">All articles</button>
+      {categories.map(c=><button data-blog-filter={c.id} id={'category-'+c.id} type="button" aria-pressed="false">{c.label}</button>)}
+    </div>
+    <div class="journal-result-row"><p id="article-results" aria-live="polite">{publishedPosts.length} articles</p><p>Newest first</p></div>
+    <div class="blog-grid journal-grid" id="journal-grid">
+      {publishedPosts.map((post,index)=><BlogCard {post} {index} heading="h3" filterable={true} revealed={false}/>)}
+    </div>
+    <div class="journal-empty" id="journal-empty" hidden><h3>No matching articles yet</h3><p>Try a different category or search. We’re building this resource centre with more useful guides.</p><button class="button button-dark-outline" type="button" id="journal-reset">Show all articles</button></div>
+    <noscript><p class="section-sub">All published articles are shown. Enable JavaScript to use search and category filters.</p></noscript>
+  </div>
+</section>
+<Callout title="Need help with your vehicle?" text="Talk to GTB AUTO about the right service for your vehicle at our Calgary location."/>
 </Base>
+<script>
+const filterButtons=[...document.querySelectorAll<HTMLButtonElement>('[data-blog-filter]')];
+const cards=[...document.querySelectorAll<HTMLElement>('[data-blog-card]')];
+const search=document.querySelector<HTMLInputElement>('#article-search');
+const results=document.querySelector<HTMLElement>('#article-results');
+const empty=document.querySelector<HTMLElement>('#journal-empty');
+let category='all';
+function filter(){
+  const terms=(search?.value||'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let count=0;
+  cards.forEach(card=>{
+    const matchesCategory=category==='all'||card.dataset.category===category;
+    const matchesSearch=terms.every(term=>(card.dataset.search||'').includes(term));
+    card.hidden=!(matchesCategory&&matchesSearch);if(!card.hidden)count++;
+  });
+  filterButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.blogFilter===category)));
+  if(results)results.textContent=count===1?'1 article':count+' articles';
+  if(empty)empty.hidden=count!==0;
+}
+function fromHash(){
+  const hash=location.hash;
+  if(hash.startsWith('#category-')){
+    const value=hash.slice(10);
+    category=filterButtons.some(b=>b.dataset.blogFilter===value)?value:'all';
+    if(search)search.value='';
+  }else category='all';
+  filter();
+}
+filterButtons.forEach(button=>button.addEventListener('click',()=>{
+  category=button.dataset.blogFilter||'all';
+  history.replaceState(null,'',location.pathname+location.search+(category==='all'?'#articles':'#category-'+category));
+  filter();
+}));
+search?.addEventListener('input',filter);
+document.querySelector('#journal-reset')?.addEventListener('click',()=>{
+  category='all';if(search)search.value='';history.replaceState(null,'',location.pathname+location.search+'#articles');filter();filterButtons[0]?.focus();
+});
+window.addEventListener('hashchange',fromHash);fromHash();
+</script>

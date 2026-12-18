@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro';
+import {categories,categoryUrl,latestPosts,articleUrl} from '../lib/blog';
+const {active}=Astro.props;
+const latest=latestPosts(1)[0];
+---
+<div class="blog-nav" data-blog-menu>
+  <div class="blog-nav-row">
+    <a href="/blog/" class:list={{current:active==='blog'}}>Blog</a>
+    <button type="button" class="blog-nav-toggle" aria-label="Show blog categories" aria-controls="blog-nav-panel" aria-expanded="false"><Icon name="chevron" size={17}/></button>
+  </div>
+  <div class="blog-nav-panel" id="blog-nav-panel" hidden>
+    <a class="blog-nav-all" href="/blog/">All articles</a>
+    {categories.map(category=><a href={categoryUrl(category.id)}>{category.label}</a>)}
+    {latest&&<a class="blog-nav-feature" href={articleUrl(latest)}><img src={'/images/'+latest.image+'.webp'} width="120" height="85" loading="lazy" alt=""/><span><small>Latest article</small><strong>{latest.title}</strong></span></a>}
+  </div>
+</div>
+<script>
+const wrapper=document.querySelector<HTMLElement>('[data-blog-menu]');
+const toggle=wrapper?.querySelector<HTMLButtonElement>('.blog-nav-toggle');
+const panel=wrapper?.querySelector<HTMLElement>('.blog-nav-panel');
+if(wrapper&&toggle&&panel){
+  let timer:number|undefined;
+  const desktop=matchMedia('(min-width:901px) and (hover:hover)');
+  function open(show:boolean){
+    clearTimeout(timer); panel!.hidden=!show; toggle!.setAttribute('aria-expanded',String(show));
+    toggle!.setAttribute('aria-label',show?'Hide blog categories':'Show blog categories');
+    if(show){const serviceToggle=document.querySelector<HTMLButtonElement>('.mega-toggle[aria-expanded="true"]');serviceToggle?.click();}
+  }
+  toggle.addEventListener('click',()=>open(panel.hidden));
+  wrapper.addEventListener('pointerenter',()=>clearTimeout(timer));
+  wrapper.querySelector('.blog-nav-row>a')?.addEventListener('pointerenter',()=>{if(desktop.matches)open(true)});
+  wrapper.addEventListener('pointerleave',()=>{if(desktop.matches&&!wrapper.contains(document.activeElement))timer=window.setTimeout(()=>open(false),120)});
+  wrapper.addEventListener('focusout',()=>setTimeout(()=>{if(!wrapper.contains(document.activeElement)&&!wrapper.matches(':hover'))open(false)},0));
+  document.addEventListener('pointerdown',event=>{if(!wrapper.contains(event.target as Node))open(false)});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){open(false);toggle.focus()}});
+  panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>open(false)));
+  document.querySelector('.menu-toggle')?.addEventListener('click',()=>open(false));
+  document.querySelector('[data-mega-wrap]')?.addEventListener('pointerenter',()=>{if(desktop.matches)open(false)});
+  desktop.addEventListener('change',()=>open(false));
+}
+</script>
+<style>
+.blog-nav{position:relative}.blog-nav-row{display:flex;align-items:center;gap:2px}
+.blog-nav-toggle{display:grid;place-items:center;padding:6px 3px;border:0;background:transparent;color:var(--ink);min-height:38px}
+.blog-nav-toggle :global(svg){transform:rotate(90deg);transition:transform .2s}
+.blog-nav-toggle[aria-expanded="true"] :global(svg){transform:rotate(-90deg);color:var(--orange-deep)}
+.blog-nav-panel[hidden]{display:none!important}
+.blog-nav-panel{position:absolute;right:-20px;top:100%;width:300px;min-width:220px;white-space:normal;background:#fff;border-top:3px solid var(--orange);box-shadow:0 20px 45px #16212a30;z-index:35;padding:10px 17px}
+.blog-nav-panel>a{display:block;padding:9px 6px;border-bottom:1px solid #edf0f0;font-size:.94rem;color:#39424a;font-weight:400}
+.blog-nav-panel .blog-nav-all{font-weight:700;color:var(--orange-deep)}
+.blog-nav-panel .blog-nav-feature{border:0;margin:11px -5px 1px;padding:10px;background:#f3f4f5;display:flex;align-items:center;gap:12px;line-height:1.35}
+.blog-nav-feature img{width:76px;height:68px;object-fit:cover;flex:none}
+.blog-nav-feature small{font-size:.78rem;color:var(--orange-deep);display:block;font-weight:700;margin-bottom:4px}
+.blog-nav-feature strong{font-size:.9rem}
+@media(max-width:900px){.blog-nav{width:100%}.blog-nav-row{justify-content:space-between}.blog-nav-row>a{flex:1}.blog-nav-toggle{width:50px;min-height:46px;border-bottom:1px solid #ebedef}.blog-nav-panel{position:static;width:100%;min-width:0;box-shadow:none;padding:8px 16px;background:#f6f7f8;border-top:2px solid var(--orange)}.blog-nav-panel>a{padding:9px 5px!important;border-bottom:1px solid #e3e5e6!important}.blog-nav-panel .blog-nav-feature{padding:10px!important;margin:8px 0!important}}
+@media(prefers-reduced-motion:reduce){.blog-nav-toggle :global(svg){transition:none}}
+</style>

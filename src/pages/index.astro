@@ -11,7 +11,9 @@ import EuropeanCTA from '../components/EuropeanCTA.astro';
 import StatsStripe from '../components/StatsStripe.astro';
 import CareShowcase from '../components/CareShowcase.astro';
 import ServiceJourney from '../components/ServiceJourney.astro';
-import {articles,questions} from '../lib/content';
+import {questions} from '../lib/content';
+import {latestPosts} from '../lib/blog';
+import BlogCard from '../components/BlogCard.astro';
 
 ---
 <Base>
@@ -28,7 +30,7 @@ import {articles,questions} from '../lib/content';
 <div class="shell">
 <div class="section-head" data-reveal><div><p class="eyebrow"><span></span> GTB AUTO resources</p><h2>Insights for the <em>road ahead.</em></h2><p class="section-sub">Practical automotive guides for Calgary drivers.</p></div><a class="button button-dark-outline" href="/blog/">View all articles</a></div>
 <div class="blog-grid">
-{articles.map((a,i)=><article class="blog-card" data-reveal style={'--reveal-delay:'+i*100+'ms'}><a href={'/blog/'+a.slug+'/'} class="blog-image"><img src={'/images/'+a.image+'.webp'} alt={a.title} width="450" height="260" loading="lazy"/></a><div class="blog-body"><p class="blog-category">{a.category}</p><h3><a href={'/blog/'+a.slug+'/'}>{a.title}</a></h3><p>{a.description}</p><a class="text-link" href={'/blog/'+a.slug+'/'}>Read article <Icon name="plus" size={17}/></a></div></article>)}
+{latestPosts(3).map((post,index)=><BlogCard {post} {index}/>) }
 </div>
 </div>
 </section>
