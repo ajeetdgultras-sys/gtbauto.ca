@@ -2,19 +2,20 @@
 import Icon from './Icon.astro';
 import {business,fullAddress,phoneDisplay,phoneHref,email,directionsUrl} from '../lib/business';
 import {seoConfig,siteOrigin} from '../lib/seo';
+const {showHubLink=true}=Astro.props;
 ---
 <section class="home-location section" id="calgary-location" aria-labelledby="home-location-title">
  <div class="shell location-layout">
   <div class="location-content" data-reveal>
    <p class="eyebrow"><span></span> Visit us in South Calgary</p>
    <h2 id="home-location-title">Your local<br/><em>auto care destination.</em></h2>
-   <p>GTB AUTO is on Macleod Trail SE in Calgary. Find European vehicle service, mechanical repairs, tire changes, detailing and washing at one address. If you’re coming from the south Calgary area, plan your route and confirm your appointment before visiting.</p>
+   <p>{showHubLink?"GTB AUTO is on Macleod Trail SE in Calgary. Find European vehicle service, mechanical repairs, tire changes, detailing and washing at one address. If you’re coming from the south Calgary area, plan your route and confirm your appointment before visiting.":"Our workshop address is your starting point for planning a service visit from the surrounding communities. Use the map below to choose your route, then call or prepare an appointment request with your vehicle details. Confirm the service scope and arrival arrangements before travelling."}</p>
    <div class="location-contact">
     <div><Icon name="pin" size={26}/><address><strong>{business.street}</strong>{business.city}, {business.region} {business.postal}, {business.country}</address></div>
     <div><Icon name="phone" size={23}/><a href={phoneHref}>{phoneDisplay}</a></div>
     <div><Icon name="mail" size={23}/><a href={'mailto:'+email}>{email}</a></div>
    </div>
-   <div class="location-actions"><a href={directionsUrl} target="_blank" rel="noopener" class="button"><Icon name="pin" size={18}/> Get directions</a><a href="/contact/" class="button button-dark-outline">Contact the shop</a></div>
+   <div class="location-actions"><a href={directionsUrl} target="_blank" rel="noopener" class="button"><Icon name="pin" size={18}/> Get directions</a>{showHubLink?<a href="/locations/south-calgary/" class="button button-dark-outline">Explore South Calgary location</a>:<a href="/contact/" class="button button-dark-outline">Contact the shop</a>}</div>
    {siteOrigin&&seoConfig.businessProfile&&<a class="location-profile" href={seoConfig.businessProfile} target="_blank" rel="noopener">View GTB AUTO on Google</a>}
   </div>
   <div class="location-map" data-reveal style="--reveal-delay:120ms">

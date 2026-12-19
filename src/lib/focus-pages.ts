@@ -1,3 +1,4 @@
+import {localBrandPages} from './local-brand-pages';
 /** Focus pages answer separate purchase intents; keep original pillar URLs stable. */
 export type FocusPage = {
   parent:string; slug:string; name:string; short:string; title:string; description:string; image:string; banner:string; icon:string;
@@ -79,5 +80,6 @@ export const repairTirePages:FocusPage[]=[
  faqs:[['Can I bring my own tires?','Discuss the tire details and wheel configuration with GTB AUTO to confirm compatibility and installation availability.'],['Can you help me find the right tire size?','Provide the vehicle details and existing tire size; fitment can be discussed against the vehicle specifications.']],
  pricing:'Installation and tire costs depend on tire size, selected product, wheel configuration and additional work. Confirm product availability and a tailored estimate before booking.',factors:['Vehicle and tire specifications','Current wheel setup','Tire selection and availability','Installation scope'],prep:'Share the vehicle year, model, existing tire size and whether you have aftermarket wheels or a separate set.'})
 ];
+brandPages.push(...localBrandPages);
 export const focusPages=[...brandPages,...repairTirePages];
 export const focusUrl=(p:{parent:string;slug:string})=>'/services/'+p.parent+'/'+p.slug+'/';
