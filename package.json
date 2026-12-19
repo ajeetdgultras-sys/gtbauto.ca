@@ -15,5 +15,8 @@
     "simple-icons": "16.41.0",
     "simple-icons-archive": "npm:simple-icons@^8.0.0",
     "simple-icons-legacy": "npm:simple-icons@^11.15.0"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
   }
 }
