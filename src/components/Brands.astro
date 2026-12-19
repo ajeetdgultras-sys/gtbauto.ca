@@ -2,7 +2,7 @@
 import * as recent from 'simple-icons';
 import * as legacy from 'simple-icons-legacy';
 const requested=[['BMW','Bmw'],['Mercedes-Benz','Mercedes'],['Audi','Audi'],['Volkswagen','Volkswagen'],['Porsche','Porsche'],['Volvo','Volvo'],['MINI','Mini'],['Jaguar','Jaguar'],['Land Rover','Landrover'],['Bentley','Bentley'],['Rolls-Royce','Rollsroyce'],['Aston Martin','Astonmartin'],['Maserati','Maserati'],['Alfa Romeo','Alfaromeo'],['Ferrari','Ferrari'],['Lamborghini','Lamborghini'],['Fiat','Fiat'],['Peugeot','Peugeot'],['Renault','Renault'],['Škoda','Skoda'],['Citroën','Citroen'],['Opel','Opel'],['SEAT','Seat'],['Dacia','Dacia'],['Bugatti','Bugatti'],['Polestar','Polestar'],['smart','Smart']];
-const brands=requested.map(([name,key])=>({name,path:(recent as any)['si'+key]?.path||(legacy as any)['si'+key]?.path})).filter(x=>x.path);
+const brands=requested.map(([name,key])=>({name,key,path:(recent as any)['si'+key]?.path||(legacy as any)['si'+key]?.path})).filter(x=>x.path);
 const rows=[brands.slice(0,14),brands.slice(14)];
 ---
 <section class="brands-section marque-showcase" id="brands" aria-label="European vehicle brands">
@@ -16,7 +16,7 @@ const rows=[brands.slice(0,14),brands.slice(14)];
       <div class="marque-scroll">
         {[false,true].map(duplicate=><div class="marque-group" aria-hidden={duplicate?'true':undefined} data-duplicate={duplicate?'true':undefined}>
           {row.map(brand=><div class="marque-tile">
-            <div class="marque-mark"><svg viewBox="0 0 24 24" role="img" aria-label={brand.name}><path fill="currentColor" d={brand.path}/></svg></div>
+            <div class="marque-mark"><svg viewBox="0 0 24 24" role="img" aria-label={brand.name}>{duplicate?<use href={'#marque-path-'+brand.key}/>:<path id={'marque-path-'+brand.key} fill="currentColor" d={brand.path}/>}</svg></div>
             <span>{brand.name}</span>
           </div>)}
         </div>)}
@@ -34,24 +34,26 @@ if(show){
     run:lane.querySelector<HTMLElement>('.marque-group')!,
     distance:0,pos:i===0?0:240,speed:i===0?68:-79
   }));
-  let playing=!reduceMotion(),frame=0,previous=0;
+  let playing=!reduceMotion(),frame=0,previous=0,visible=false;
   const normalize=(p:number,w:number)=>((p%w)+w)%w;
   const update=()=>rails.forEach(r=>{const width=r.run.getBoundingClientRect().width;if(width>0){r.distance=width;r.pos=normalize(r.pos,width);r.track.style.transform='translate3d('+(-r.pos)+'px,0,0)'}});
   const tick=(time:number)=>{
-    if(!playing||document.hidden){frame=0;return;}
+    if(!playing||!visible||document.hidden){frame=0;return;}
     const elapsed=previous?Math.min((time-previous)/1000,.08):0;
     previous=time;
     if(rails.some(r=>!r.distance))update();
     rails.forEach(r=>{if(r.distance){r.pos=normalize(r.pos+r.speed*elapsed,r.distance);r.track.style.transform='translate3d('+(-r.pos)+'px,0,0)'}});
     frame=requestAnimationFrame(tick);
   };
-  const schedule=()=>{if(playing&&!document.hidden&&!frame){previous=0;frame=requestAnimationFrame(tick)}};
+  const schedule=()=>{if(playing&&visible&&!document.hidden&&!frame){previous=0;frame=requestAnimationFrame(tick)}};
   const refresh=()=>{
-    if(!playing&&frame){cancelAnimationFrame(frame);frame=0;}
+    if((!playing||!visible)&&frame){cancelAnimationFrame(frame);frame=0;}
     schedule();
   };
   show.classList.add('marque-enhanced');
-  update();refresh();
+  update();
+  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(show);
+  else {visible=true;refresh()}
   onMotionChange(()=>{playing=!reduceMotion();refresh()});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&frame){cancelAnimationFrame(frame);frame=0;}else schedule()});
   if('ResizeObserver' in window){const resize=new ResizeObserver(update);rails.forEach(r=>resize.observe(r.run))}

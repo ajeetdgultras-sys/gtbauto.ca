@@ -15,21 +15,23 @@ import {reduceMotion,onMotionChange} from "../lib/motion";
 const ribbon=document.querySelector<HTMLElement>('.gtb-racing-ribbon');
 if(ribbon){
   const tracks=[...ribbon.querySelectorAll<HTMLElement>('[data-ribbon-rail]')].map((rail,i)=>({belt:rail.querySelector<HTMLElement>('.racing-belt')!,group:rail.querySelector<HTMLElement>('.racing-group')!,offset:i===0?190:0,width:0,speed:i===0?-65:92}));
-  let active=!reduceMotion(),frame=0,last=0;
+  let active=!reduceMotion(),frame=0,last=0,visible=false;
   const mod=(n:number,m:number)=>((n%m)+m)%m;
   const measure=()=>tracks.forEach(t=>{const w=t.group.offsetWidth;if(w){t.width=w;t.offset=mod(t.offset,w);t.belt.style.transform='translate3d('+(-t.offset)+'px,0,0)'}});
   const tick=(time:number)=>{
-    if(!active||document.hidden){frame=0;return}
+    if(!active||!visible||document.hidden){frame=0;return}
     const dt=last?Math.min((time-last)/1000,.08):0;last=time;
     if(tracks.some(t=>!t.width))measure();
     tracks.forEach(t=>{if(t.width){t.offset=mod(t.offset+t.speed*dt,t.width);t.belt.style.transform='translate3d('+(-t.offset)+'px,0,0)'}});
     frame=requestAnimationFrame(tick);
   };
-  const schedule=()=>{if(active&&!document.hidden&&!frame){last=0;frame=requestAnimationFrame(tick)}};
+  const schedule=()=>{if(active&&visible&&!document.hidden&&!frame){last=0;frame=requestAnimationFrame(tick)}};
   const update=()=>{
-    if(!active&&frame){cancelAnimationFrame(frame);frame=0;}schedule();
+    if((!active||!visible)&&frame){cancelAnimationFrame(frame);frame=0;}schedule();
   };
-  measure();update();
+  measure();
+  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(ribbon);
+  else {visible=true;update()}
   onMotionChange(()=>{active=!reduceMotion();update()});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&frame){cancelAnimationFrame(frame);frame=0}else schedule()});
   if('ResizeObserver' in window){const observer=new ResizeObserver(measure);tracks.forEach(t=>observer.observe(t.group))}

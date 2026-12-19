@@ -62,16 +62,22 @@ import {reduceMotion,onMotionChange} from "../lib/motion";
   const markers=Array.from(carousel.querySelectorAll<HTMLElement>('[data-hero-marker]'));
   const status=carousel.querySelector<HTMLElement>('[data-hero-status]')!;
   const interval=5000;
-  let current=0,keyboardFocus=false,clock=0;
-  const canPlay=()=>!reduceMotion()&&!keyboardFocus&&!document.hidden;
-  function clear(){window.clearTimeout(clock);}
+  let current=0,keyboardFocus=false,clock=0,preloadClock=0,visible=true;
+  const canPlay=()=>visible&&!reduceMotion()&&!keyboardFocus&&!document.hidden;
+  function clear(){window.clearTimeout(clock);window.clearTimeout(preloadClock);}
   function schedule(){
     clear();
-    const nextImage=panels[(current+1)%panels.length].querySelector('img');if(nextImage&&canPlay())nextImage.loading='eager';carousel.classList.remove('is-playing');
+    carousel.classList.remove('is-playing');
     // Restart the progress indicator whenever the slideshow timer resets.
     void carousel.offsetWidth;
     carousel.classList.toggle('is-playing',canPlay());
     if(!canPlay())return;
+    // Give the active hero the first opportunity to load; fetch the upcoming
+    // low-priority image before its automatic transition, not at first paint.
+    preloadClock=window.setTimeout(()=>{
+      const nextImage=panels[(current+1)%panels.length].querySelector('img');
+      if(nextImage&&canPlay())nextImage.loading='eager';
+    },1200);
     clock=window.setTimeout(()=>show(current+1,false),interval);
   }
   function show(index:number,manual:boolean){
@@ -117,6 +123,7 @@ import {reduceMotion,onMotionChange} from "../lib/motion";
   stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX;const dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5)show(current+(dx<0?1:-1),true);},{passive:true});
   document.addEventListener('visibilitychange',schedule);
   onMotionChange(schedule);
+  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{const next=entry.isIntersecting;if(next!==visible){visible=next;schedule()}},{threshold:0}).observe(stage);
   schedule();
 </script>
 

@@ -248,3 +248,9 @@ html[data-reduce-motion="true"] .marque-lane{overflow-x:auto;scrollbar-width:thi
 html[data-reduce-motion="true"] .marque-scroll{transform:none!important}
 html[data-reduce-motion="true"] .marque-group[data-duplicate]{display:none}
 @media(prefers-reduced-motion:reduce){.marque-lane{overflow-x:auto!important;scrollbar-width:thin}.marque-scroll{transform:none!important}.marque-group[data-duplicate]{display:none!important}}
+
+/* Maintain comfortable touch targets on phones without changing desktop navigation. */
+@media(max-width:900px){
+  .header .menu-toggle{flex:0 0 44px;width:44px;height:44px;min-height:44px;display:grid;place-items:center;padding:0}
+  .header .nav-book{min-height:44px}
+}
