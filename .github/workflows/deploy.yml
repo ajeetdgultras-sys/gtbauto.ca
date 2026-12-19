@@ -34,7 +34,7 @@ jobs:
         run: npm ci
 
       - name: Build Astro website
-        run: npx astro build --site https://ajeetdgultras-sys.github.io --base /gtbauto.ca
+        run: npm run build:review-hold
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v3

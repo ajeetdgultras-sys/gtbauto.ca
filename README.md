@@ -22,3 +22,14 @@ Mirror each reviewed and built update to `https://github.com/ajeetdgultras-sys/g
 
 ## SEO workspace and launch
 Every `npm run build` now includes the automated SEO audit. Open `reports/seo-audit.html` locally for the searchable page inventory, editable title/description/canonical/index settings, and export. Import the exported JSON using `npm run seo:import -- /path/to/seo-overrides.json` and rebuild. Reports are not deployed. See [Calgary search intent map](docs/seo-keyword-map.md) and [production launch checklist](docs/seo-launch-checklist.md).
+
+## Temporary client-review protection (Hostinger)
+
+Public-domain builds default to protected review mode. The full built site is moved into the non-public `review-site/` directory; the static `dist/` output contains only a locked holding page, blocked robots.txt and an empty sitemap. The Node server authenticates before serving any page or asset, applies noindex headers, rate limits access attempts and issues an expiring secure session cookie.
+
+In Hostinger configure an application with server entry `server.mjs`, build command `npm run build`, Node 22.x or newer supported by Astro, and runtime environment variables:
+- `PUBLIC_SITE_URL=https://gtbauto.ca`
+- `GTB_REVIEW_PASSWORD`: the owner's chosen 4-digit review code, entered privately in hPanel.
+- `GTB_REVIEW_MODE=on`
+
+For public launch, set `GTB_REVIEW_MODE=off`, remove the password variable and redeploy (build and runtime). Verify the public site is accessible, that robots.txt allows crawling, and that the sitemap contains the approved URLs. The separate ChatGPT Sites copy retains its existing private audience. Four-digit codes are intended for short review windows only, not long-term sensitive data.

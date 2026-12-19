@@ -8,7 +8,7 @@ import BlogMenu from '../components/BlogMenu.astro';
 import FooterCTA from '../components/FooterCTA.astro';
 import ExitIntent from '../components/ExitIntent.astro';
 import AnalyticsConsent from '../components/AnalyticsConsent.astro';
-import {siteOrigin,absolute,canonicalPath,indexable,pageMetadata,seoConfig} from '../lib/seo';
+import {siteOrigin,clientReview,absolute,canonicalPath,indexable,pageMetadata,seoConfig} from '../lib/seo';
 import {serviceSubtypes,subtypeUrl} from '../lib/service-subtypes';
 import {business,fullAddress,directionsUrl,europeanUrl,europeanBooking,phoneHref,phoneDisplay,email} from '../lib/business';
 import {services} from '../lib/content';
@@ -18,7 +18,7 @@ const metadata=pageMetadata(Astro.url.pathname,{title:defaultTitle,description:d
 const title=metadata.title,description=metadata.description,seoImage=metadata.image;
 const origin=siteOrigin;
 const canonical=origin?absolute(canonicalPath(Astro.url.pathname)):null;
-const allowIndex=Boolean(origin)&&indexable(Astro.url.pathname)&&!noindex;
+const allowIndex=Boolean(origin)&&!clientReview&&indexable(Astro.url.pathname)&&!noindex;
 const priorityServices=[services[0],services[3],services[4],services[1],services[2]];
 const faqSchema=faqItems.length?{'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqItems.map(([q,a]:string[])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}:null;
 const websiteSchema={'@context':'https://schema.org','@type':'WebSite','@id':absolute('/#website'),name:business.name,url:absolute('/'),inLanguage:'en-CA',publisher:{'@id':absolute('/#business')}};
@@ -42,7 +42,7 @@ const localSchema={ '@context':'https://schema.org', '@type':'AutoRepair', name:
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>{title}</title>
 <meta name="description" content={description}/>
-{!allowIndex?<meta name="robots" content={origin?"noindex,follow":"noindex,nofollow"}/>:<meta name="robots" content="index,follow,max-image-preview:large"/>}
+{!allowIndex?<meta name="robots" content={origin&&!clientReview?"noindex,follow":"noindex,nofollow"}/>:<meta name="robots" content="index,follow,max-image-preview:large"/>}
 {origin&&seoConfig.googleVerification&&<meta name="google-site-verification" content={seoConfig.googleVerification}/>}
 {origin&&seoConfig.bingVerification&&<meta name="msvalidate.01" content={seoConfig.bingVerification}/>}
 <meta name="theme-color" content="#202327"/>
