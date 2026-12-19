@@ -24,14 +24,16 @@ const washing=serviceSubtypes.filter(s=>s.parent===wash.slug);
     <div class="mega-col"><a href={url(detail)} class="mega-heading"><Icon name="sparkles" size={23}/><span>Car detailing</span></a>
      <ul>{detailingServices.map(s=><li><a href={detailUrl(s.slug)}>{s.short.charAt(0).toUpperCase()+s.short.slice(1)}</a></li>)}</ul><a href={url(detail)} class="mega-all">All detailing treatments</a>
     </div>
-    <div class="mega-col"><a href={url(wash)} class="mega-heading"><Icon name="droplet" size={23}/><span>Car washing</span></a>
-     <ul>{washing.map(s=><li><a href={subtypeUrl(s)}>{s.name}</a></li>)}</ul>
-     <a href={url(repair)} class="mega-heading mega-secondary"><Icon name="wrench" size={23}/><span>Auto repair</span></a>
+    <div class="mega-col"><a href={url(repair)} class="mega-heading"><Icon name="wrench" size={23}/><span>Auto repair</span></a>
      <ul>{serviceSubtypes.filter(s=>s.parent===repair.slug).map(s=><li><a href={subtypeUrl(s)}>{s.short}</a></li>)}</ul>
+     <a href={url(repair)} class="mega-all">All mechanical services</a>
+    </div>
+    <div class="mega-col mega-support">
+     <a href={url(wash)} class="mega-heading"><Icon name="droplet" size={23}/><span>Car washing</span></a>
+     <ul>{washing.map(s=><li><a href={subtypeUrl(s)}>{s.name}</a></li>)}</ul>
      <a href={url(tires)} class="mega-heading mega-secondary"><Icon name="wheel" size={23}/><span>Tire shop</span></a>
      <ul>{serviceSubtypes.filter(s=>s.parent===tires.slug).map(s=><li><a href={subtypeUrl(s)}>{s.short}</a></li>)}</ul>
-    </div>
-    <div class="mega-feature"><img src="/images/workshop.webp" width="560" height="370" alt="" loading="lazy"/><div><strong>80 years in business</strong><p>One destination for Calgary automotive care.</p><a class="button" href="/book-appointment/">Book an appointment</a><a class="mega-phone" href={phoneHref}><Icon name="phone" size={16}/>{phoneDisplay}</a></div></div>
+    <div class="mega-feature"><img src="/images/workshop.webp" width="560" height="370" alt="" loading="lazy"/><div><strong>80 years in business</strong><p>One destination for Calgary automotive care.</p><a class="button" href="/book-appointment/">Book an appointment</a><a class="mega-phone" href={phoneHref}><Icon name="phone" size={16}/>{phoneDisplay}</a></div></div></div>
    </div>
    <div class="mega-bottom"><a href="/services/" class="mega-all-services">View all automotive services</a><a href="/contact/"><Icon name="pin" size={17}/> 7330 Macleod Trl SE, Calgary</a></div>
   </div>
@@ -84,4 +86,6 @@ desktop.addEventListener('change',()=>show(false));
 @media(max-width:900px){.mega-trigger-wrap{width:100%}.mega-trigger-row{justify-content:space-between}.mega-trigger-row>a{flex:1}.mega-toggle{min-height:46px;width:50px;border-bottom:1px solid #ebedef}.mega-panel{position:static;max-height:none;overflow:visible;box-shadow:none;border-top:2px solid var(--orange);background:#f6f7f8}.mega-shell{padding:0;width:100%}.mega-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:17px}.mega-col{padding:0;border:0}.mega-col ul{margin:5px 0}.mega-col :global(a),.mega-bottom :global(a){padding:6px 0!important;border-bottom:none!important;white-space:normal;font-size:.88rem!important}.mega-heading{font-size:.95rem!important}.mega-feature{min-height:190px}.mega-feature a.button{padding:10px!important}.mega-bottom{padding:12px 17px;flex-wrap:wrap;margin-top:0}}
 @media(max-width:520px){.mega-main{grid-template-columns:1fr;gap:15px}.mega-col{padding-bottom:10px;border-bottom:1px solid #ddd}.mega-feature{min-height:215px}.mega-feature strong{font-size:1.25rem}}
 @media(prefers-reduced-motion:reduce){.mega-toggle :global(svg){transition:none}}
+
+.mega-support{border:0;padding:0}.mega-support .mega-feature{min-height:165px;margin-top:14px}.mega-support .mega-feature>div{padding:14px}.mega-support .mega-feature strong{font-size:1.16rem}.mega-support .mega-feature p{margin:5px 0 9px}.mega-support .mega-feature a.button{min-height:40px}.mega-support .mega-feature .mega-phone{margin-top:6px}
 </style>

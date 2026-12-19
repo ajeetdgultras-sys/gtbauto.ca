@@ -7,13 +7,16 @@ import FocusServiceContent from '../../../components/FocusServiceContent.astro';
 import {serviceSubtypes,subtypeParent,subtypeUrl} from '../../../lib/service-subtypes';
 import {leafEditorial} from '../../../lib/leaf-editorial';
 import {services} from '../../../lib/content';
+import {detailingServices,detailUrl} from '../../../lib/detailing';
+import {mechanicalRelated} from '../../../lib/mechanical-pages';
 export const getStaticPaths=()=>serviceSubtypes.map(sub=>({params:{slug:sub.parent,subtype:sub.slug},props:{sub}}));
 const {sub}=Astro.props;
 const parent=subtypeParent(sub),parentUrl='/services/'+parent.slug+'/';
 const guide=leafEditorial[sub.slug];
-const related=serviceSubtypes.filter(s=>s.parent===sub.parent&&s.slug!==sub.slug&&!('brand' in s && s.brand)).map(s=>({name:s.name,description:s.description,image:s.image,href:subtypeUrl(s)}));
-related.push({name:parent.name,description:parent.description,image:parent.image,href:parentUrl});
-if(related.length<3){const s=services.find(s=>s.slug==='car-detailing-calgary')!;related.push({name:s.name,description:s.description,image:s.image,href:'/services/'+s.slug+'/'});}
+const catalogue=[...serviceSubtypes.map(s=>({name:s.name,description:s.description,image:s.image,icon:s.icon,href:subtypeUrl(s)})),...services.map(s=>({name:s.name,description:s.description,image:s.image,icon:s.icon,href:'/services/'+s.slug+'/'})),...detailingServices.map(s=>({name:s.name,description:s.description,image:s.image,icon:'sparkles',href:detailUrl(s.slug)}))];
+const siblingPaths=serviceSubtypes.filter(s=>s.parent===sub.parent&&s.slug!==sub.slug&&!('brand' in s && s.brand)).map(subtypeUrl);
+const targetPaths=[...(mechanicalRelated[sub.slug]||[]),...siblingPaths,parentUrl,'/services/car-detailing-calgary/'];
+const related=[...new Set(targetPaths)].filter(h=>h!==subtypeUrl(sub)).map(h=>catalogue.find(s=>s.href===h)).filter(Boolean);
 const name=sub.slug==='repair-calgary'?'European Mechanical Repair':sub.name;
 const crumbs=[{label:'Services',href:'/services/'},{label:parent.name,href:parentUrl},{label:sub.name}];
 ---

@@ -1,4 +1,5 @@
 import {localBrandDecisions} from './local-brand-pages';
+import {mechanicalDecisions} from './mechanical-pages';
 /** Decision support, written for the existing service hierarchy. No claims of unverified
  * technician credentials, equipment, outcomes or pricing. Every choice is crawlable. */
 export type Choice = { label:string; title:string; body:string; next:string; href:string; icon:string };
@@ -191,4 +192,4 @@ export const decisions:Record<string,Decision>={
  ],'Before Calgary’s colder months, review tire condition, service history and any warnings that appear during cold starts.',['Volvo model and powertrain','Service records and mileage','Warning messages or wheel details'],{label:'Volvo Cars Canada: maintenance information',href:'https://www.volvocars.com/en-ca/l/scheduled-maintenance/'}),
 };
 
-Object.assign(decisions,localBrandDecisions);
+Object.assign(decisions,localBrandDecisions,mechanicalDecisions);
