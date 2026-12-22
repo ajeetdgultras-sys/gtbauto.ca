@@ -15,7 +15,8 @@ const route=f=>f.endsWith('/index.html')?'/'+relative(root,f).replace('index.htm
 const pages=new Map(),errors=[],warnings=[];
 const sitemap=readFileSync(join(root,'sitemap.xml'),'utf8');
 const locs=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>unescape(m[1]));
-const production=locs.length>0;const origin=production?new URL(locs[0]).origin:null;
+const origin=process.env.PUBLIC_SITE_URL?.replace(/\/+$/,'')||null;
+const production=Boolean(origin)&&process.env.GTB_INDEXING_ENABLED==='true';
 for(const f of html){
  const path=route(f),raw=readFileSync(f,'utf8'),clean=raw.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,'');
  const metas=tags(clean,'meta'),links=tags(clean,'link'),title=strip(clean.match(/<title>([\s\S]*?)<\/title>/i)?.[1]||'');
@@ -29,8 +30,8 @@ for(const f of html){
  add(!title,'missing title');add(!desc,'missing description');add(h1.length!==1,'expected exactly one H1, found '+h1.length);
  add(setSize(ids)!==ids.length,'duplicate IDs');add(!schemas.some(x=>x['@type']==='AutoRepair'),'missing business schema');
  add(!metas.some(m=>m.property==='og:image'),'missing share image');
- add(!production&&!robots.includes('noindex'),'private build must be noindex');
- add(production&&!canonical,'missing canonical');add(production&&!robots.includes('noindex')&&!locs.includes(canonical),'indexable URL missing from sitemap');
+ add(!production&&!robots.includes('noindex'),'non-indexing build must be noindex');
+ add(Boolean(origin)&&!canonical,'missing canonical');add(production&&!robots.includes('noindex')&&!locs.includes(canonical),'indexable URL missing from sitemap');
  add(production&&robots.includes('noindex')&&locs.includes(canonical),'noindex URL in sitemap');
  for(const i of images){add(!('alt'in i),'image missing ALT attribute: '+i.src);if(i.src?.startsWith('/'))add(!existsSync(join(root,i.src.slice(1))),'missing image: '+i.src)}
  for(const m of metas.filter(m=>m.property==='og:image')){try{add(!existsSync(join(root,new URL(m.content).pathname.slice(1))),'missing social image')}catch{add(true,'invalid social image')}}
@@ -60,18 +61,20 @@ if(production)for(const loc of locs){const u=new URL(loc);if(u.origin!==origin||
 if(setSize(locs)!==locs.length)errors.push('Duplicate sitemap URLs');
 const robot=readFileSync(join(root,'robots.txt'),'utf8');
 if(production&&(!robot.includes('Allow: /')||!robot.includes(origin+'/sitemap.xml')))errors.push('Production robots.txt is incorrect');
-if(!production&&!robot.includes('Disallow: /'))errors.push('Preview robots.txt is not private');
+if(!production&&locs.length)errors.push('Non-indexing build must have an empty sitemap');
+if(!production&&origin&&(!robot.includes('Allow: /')||robot.includes('Disallow: /')||robot.includes('Sitemap:')))errors.push('Public noindex robots.txt must allow crawling without advertising a sitemap');
+if(!origin&&!robot.includes('Disallow: /'))errors.push('Preview robots.txt is not private');
 const redirectsSeen=new Set();
 for(const r of redirects){
  if(!/^\/[a-z0-9/-]+\/$/.test(r.from)||!/^\/[a-z0-9/-]+\/$/.test(r.to)||![301,302].includes(r.status)||pages.has(r.from)||!pages.has(r.to)||redirectsSeen.has(r.from))errors.push('Invalid redirect '+JSON.stringify(r));
  redirectsSeen.add(r.from);
 }
-if(production&&!errors.length){
+if(origin&&!errors.length){
  // Apache/LiteSpeed (Hostinger): match exact paths; never shadow an existing route.
- const ht=['# Generated from config/redirects.json; review before Hostinger upload.','ErrorDocument 404 /404.html','<IfModule mod_rewrite.c>','RewriteEngine On',...redirects.map(r=>'RewriteRule ^'+r.from.slice(1,-1)+'/?$ '+r.to+' [R='+r.status+',L]'),'</IfModule>','<IfModule mod_expires.c>','ExpiresActive On','ExpiresByType image/webp "access plus 1 month"','ExpiresByType font/woff "access plus 1 month"','ExpiresByType font/woff2 "access plus 1 month"','</IfModule>'].join('\n')+'\n';
+ const ht=['# Generated from config/redirects.json; review before Hostinger upload.', 'ErrorDocument 404 /404.html',...(!production?['<IfModule mod_headers.c>','Header always set X-Robots-Tag "noindex, nofollow"','</IfModule>']:[]),'<IfModule mod_rewrite.c>','RewriteEngine On',...redirects.map(r=>'RewriteRule ^'+r.from.slice(1,-1)+'/?$ '+r.to+' [R='+r.status+',L]'),'</IfModule>','<IfModule mod_expires.c>','ExpiresActive On','ExpiresByType image/webp "access plus 1 month"','ExpiresByType font/woff "access plus 1 month"','ExpiresByType font/woff2 "access plus 1 month"','</IfModule>'].join('\n')+'\n';
  writeFileSync(join(root,'.htaccess'),ht);
 }
-const unique=[...new Set(errors)],mode=production?'Production configuration':'Private preview';
+const unique=[...new Set(errors)],mode=production?'Production indexing enabled':origin?'Public access — noindex':'Private preview';
 mkdirSync('reports',{recursive:true});
 const records=[...pages.values()].map(({ids,anchors,...p})=>p).sort((a,b)=>a.path.localeCompare(b.path));
 writeFileSync('reports/seo-audit.json',JSON.stringify({mode,origin,pages:records,errors:unique,warnings, sitemapUrls:locs.length,redirects},null,2));

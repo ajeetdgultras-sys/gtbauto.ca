@@ -6,7 +6,7 @@ const configuredOrigin=import.meta.env.PUBLIC_SITE_URL?.replace(/\/+$/,'');
 if(configuredOrigin&&(!/^https:\/\/[a-z0-9.-]+(?::443)?$/i.test(configuredOrigin)||/\.chatgpt\.site$/i.test(configuredOrigin)))throw new Error('PUBLIC_SITE_URL must be the verified public HTTPS origin, not the private preview.');
 export const siteOrigin=configuredOrigin;
 // Public-domain builds stay out of search engines until the client approves launch.
-export const clientReview=Boolean(configuredOrigin)&&process.env.GTB_REVIEW_MODE!=='off';
+export const indexingEnabled=Boolean(configuredOrigin)&&process.env.GTB_INDEXING_ENABLED==='true';
 export const previewOrigin='https://gtb-auto-calgary.ajeetmauray424.chatgpt.site';
 export const pathOf=(path:string)=>path==='/'?'/':path.replace(/\/+$/,'')+'/';
 export const canonicalPath=(path:string)=>pathOf(pageSeoOverrides[pathOf(path)]?.canonicalPath||path);

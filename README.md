@@ -8,7 +8,7 @@ Astro static site, with custom CSS animation and locally served vehicle imagery,
 - npm run build
 
 ## Hostinger deployment
-The private preview intentionally emits noindex/nofollow and disallows crawling. Set PUBLIC_SITE_URL to the verified production HTTPS domain before building for public launch (e.g., in the deployment build environment). This enables canonical URLs, robots.txt and the sitemap. Upload the contents of dist/ to the correct Hostinger public directory, or configure the Hostinger build/deployment workflow supported by the plan. Ensure old URLs have appropriate redirects where relevant. Do not overwrite a live site until backup and authorization.
+The private preview intentionally emits noindex/nofollow and disallows crawling. Set PUBLIC_SITE_URL to the verified production HTTPS domain before building for public launch (e.g., in the deployment build environment). This enables production canonical URLs. Indexing and sitemap population remain disabled unless GTB_INDEXING_ENABLED=true. Upload the contents of dist/ to the correct Hostinger public directory, or configure the Hostinger build/deployment workflow supported by the plan. Ensure old URLs have appropriate redirects where relevant. Do not overwrite a live site until backup and authorization.
 
 The appointment forms are client-side previews only and do not send or store data; connect a validated, spam-protected backend to the confirmed destination before production. Add verified phone, street address, hours, actual service coverage, customer reviews, privacy information and analytics/consent configuration at launch. Add appropriate structured data based on verified business information. Check desktop/mobile layouts and real-world Core Web Vitals after deployment.
 
@@ -23,13 +23,12 @@ Mirror each reviewed and built update to `https://github.com/ajeetdgultras-sys/g
 ## SEO workspace and launch
 Every `npm run build` now includes the automated SEO audit. Open `reports/seo-audit.html` locally for the searchable page inventory, editable title/description/canonical/index settings, and export. Import the exported JSON using `npm run seo:import -- /path/to/seo-overrides.json` and rebuild. Reports are not deployed. See [Calgary search intent map](docs/seo-keyword-map.md) and [production launch checklist](docs/seo-launch-checklist.md).
 
-## Temporary client-review protection (Hostinger)
+## Public access, indexing disabled (Hostinger)
 
-Public-domain builds default to protected review mode. The full built site is moved into the non-public `review-site/` directory; the static `dist/` output contains only a locked holding page, blocked robots.txt and an empty sitemap. The Node server authenticates before serving any page or asset, applies noindex headers, rate limits access attempts and issues an expiring secure session cookie.
+The official domain serves the full website from `dist/` without a password. Old GTB_REVIEW_MODE and GTB_REVIEW_PASSWORD variables are ignored and can be removed from hPanel.
 
-In Hostinger configure an application with server entry `server.mjs`, build command `npm run build`, Node 22.x or newer supported by Astro, and runtime environment variables:
-- `PUBLIC_SITE_URL=https://gtbauto.ca`
-- `GTB_REVIEW_PASSWORD`: the owner's chosen 4-digit review code, entered privately in hPanel.
-- `GTB_REVIEW_MODE=on`
+Set `PUBLIC_SITE_URL=https://gtbauto.ca` and leave `GTB_INDEXING_ENABLED` unset or false. Build with `npm run build`; if using Node runtime, its entry is `server.mjs`.
 
-For public launch, set `GTB_REVIEW_MODE=off`, remove the password variable and redeploy (build and runtime). Verify the public site is accessible, that robots.txt allows crawling, and that the sitemap contains the approved URLs. The separate ChatGPT Sites copy retains its existing private audience. Four-digit codes are intended for short review windows only, not long-term sensitive data.
+Every page emits noindex/nofollow, the sitemap is empty, and public robots.txt allows crawlers to read noindex. The Node server and Apache-compatible configuration additionally set X-Robots-Tag. Noindex is not a privacy or security control.
+
+After explicit owner approval for indexing, set `GTB_INDEXING_ENABLED=true` and redeploy. Verify canonical URLs, robots.txt and sitemap before submitting to search engines. Keep the separate ChatGPT Sites preview private and GitHub Pages as a holding page.
