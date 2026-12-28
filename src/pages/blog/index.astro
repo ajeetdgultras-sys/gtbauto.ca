@@ -6,7 +6,7 @@ import Icon from '../../components/Icon.astro';
 import {articleUrl,categories,categoryLabel,formatPostDate,latestPosts,publishedPosts,readMinutes} from '../../lib/blog';
 const latest=latestPosts(1)[0];
 ---
-<Base title="Calgary Car Care Blog & Automotive Guides | GTB AUTO" description="Explore GTB AUTO’s practical Calgary car care guides on European vehicles, detailing, car washing, maintenance and tires." active="blog" breadcrumbs={[{label:'Blog',href:'/blog/'}]} seoImage={latest?.image||'winter'}>
+<Base title="Calgary Car Care Blog & Automotive Guides | GTB AUTO" description="Explore GTB AUTO’s practical Calgary car care guides on European vehicles, detailing, car washing, maintenance." active="blog" breadcrumbs={[{label:'Blog',href:'/blog/'}]} seoImage={latest?.image||'winter'}>
 <section class="journal-hero">
   <div class="shell">
     <nav class="journal-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Blog</span></nav>

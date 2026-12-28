@@ -13,13 +13,13 @@ import {serviceSubtypes,subtypeUrl} from '../lib/service-subtypes';
 import {business,fullAddress,directionsUrl,europeanUrl,europeanBooking,phoneHref,phoneDisplay,email} from '../lib/business';
 import {services} from '../lib/content';
 import {detailingServices,detailUrl} from '../lib/detailing';
-const {title:defaultTitle='GTB AUTO | European Car Care, Detailing & Repairs Calgary',description:defaultDescription='Explore European vehicle care, car detailing, car washing, auto repair and tire services at GTB AUTO in Calgary, Alberta.',active='home',breadcrumbs=[],serviceName,serviceDescription,seoImage:defaultImage='logo',articleMeta,faqItems=[],noindex=false}=Astro.props;
+const {title:defaultTitle='GTB AUTO | European Car Care, Detailing & Repairs Calgary',description:defaultDescription='Explore European vehicle care, car detailing, car washing, auto repair services at GTB AUTO in Calgary, Alberta.',active='home',breadcrumbs=[],serviceName,serviceDescription,seoImage:defaultImage='logo',articleMeta,faqItems=[],noindex=false}=Astro.props;
 const metadata=pageMetadata(Astro.url.pathname,{title:defaultTitle,description:defaultDescription,image:defaultImage});
 const title=metadata.title,description=metadata.description,seoImage=metadata.image;
 const origin=siteOrigin;
 const canonical=origin?absolute(canonicalPath(Astro.url.pathname)):null;
 const allowIndex=indexingEnabled&&indexable(Astro.url.pathname)&&!noindex;
-const priorityServices=[services[0],services[3],services[4],services[1],services[2]];
+const priorityServices=[services[0],services[1],services[3],services[2]];
 const faqSchema=faqItems.length?{'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqItems.map(([q,a]:string[])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}:null;
 const websiteSchema={'@context':'https://schema.org','@type':'WebSite','@id':absolute('/#website'),name:business.name,url:absolute('/'),inLanguage:'en-CA',publisher:{'@id':absolute('/#business')}};
 const pageSchema={'@context':'https://schema.org','@type':active==='contact'?'ContactPage':active==='about'?'AboutPage':active==='blog'&&!articleMeta?'CollectionPage':'WebPage','@id':absolute(Astro.url.pathname)+'#webpage',url:absolute(Astro.url.pathname),name:title,description,inLanguage:'en-CA',isPartOf:{'@id':absolute('/#website')},about:{'@id':absolute('/#business')}};
@@ -27,7 +27,7 @@ const breadcrumbSchema=breadcrumbs.length?{'@context':'https://schema.org','@typ
 const serviceSchema=serviceName?{'@context':'https://schema.org','@type':'Service',name:serviceName,description:serviceDescription||description,serviceType:serviceName,url:absolute(Astro.url.pathname),image:absolute('/images/'+seoImage+'.webp'),provider:{'@type':'AutoRepair','@id':absolute('/#business'),name:business.name},areaServed:{'@type':'City',name:'Calgary'}}:null;
 const articleSchema=articleMeta?{'@context':'https://schema.org','@type':'BlogPosting',headline:articleMeta.title,description:description,image:[absolute('/images/'+seoImage+'.webp')],mainEntityOfPage:{'@type':'WebPage','@id':absolute(Astro.url.pathname)+'#webpage'},url:absolute(Astro.url.pathname),author:{'@type':'Organization',name:business.name,url:absolute('/')},publisher:{'@type':'Organization',name:business.name,logo:{'@type':'ImageObject',url:absolute('/images/logo.webp')}},inLanguage:'en-CA',articleSection:articleMeta.category,...(articleMeta.publishedAt?{datePublished:articleMeta.publishedAt}:{}),...(articleMeta.updatedAt?{dateModified:articleMeta.updatedAt}:{})}:null;
 const localSchema={ '@context':'https://schema.org', '@type':'AutoRepair', name:business.name,
-  description:'European car specialists, automotive repair, detailing, car washing and tires in Calgary, Alberta.',
+  description:'European car specialists, automotive repair, detailing, car washing in Calgary, Alberta.',
   telephone:'+14033348473',email,
   '@id':absolute('/#business'),url:absolute('/'),image:absolute('/images/hero-european-1880.webp'),logo:absolute('/images/logo.webp'),hasMap:directionsUrl,...(seoConfig.businessProfile?{sameAs:[seoConfig.businessProfile]}:{}),
   address:{'@type':'PostalAddress',streetAddress:business.street,addressLocality:business.city,addressRegion:business.region,postalCode:business.postal,addressCountry:'CA'},
@@ -68,7 +68,7 @@ const localSchema={ '@context':'https://schema.org', '@type':'AutoRepair', name:
 {breadcrumbSchema&&<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} is:inline></script>}
 {serviceSchema&&<script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} is:inline></script>}
 {articleSchema&&<script type="application/ld+json" set:html={JSON.stringify(articleSchema)} is:inline></script>}
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="/favicon.webp" type="image/webp"/>
 <link rel="preload" href="/fonts/Manrope_700Bold.woff" as="font" type="font/woff" crossorigin/>
 <link rel="preload" href="/fonts/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin/>
 </head>
@@ -77,7 +77,7 @@ const localSchema={ '@context':'https://schema.org', '@type':'AutoRepair', name:
 <div class="topbar"><div class="shell topbar-inner"><a class="top-address" href={directionsUrl} target="_blank" rel="noopener"><Icon name="pin" size={17}/><span>{fullAddress}</span></a><div class="topline"><a href={'mailto:'+email}>{email}</a><i></i><a href={phoneHref}>{phoneDisplay}</a><i></i><a href="/contact/">Contact &amp; location</a><i></i><a href={directionsUrl} target="_blank" rel="noopener">Get directions</a></div></div></div>
 <header class="header">
   <div class="shell nav-inner">
-    <a href="/" class="brand" aria-label="GTB AUTO home"><img src="/images/logo.webp" width="240" height="55" alt="GTB AUTO European Auto Care"/></a>
+    <a href="/" class="brand" aria-label="GTB AUTO home"><img src="/images/logo.webp" width="240" height="96" alt="GTB AUTO"/></a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><Icon name="menu" size={27}/></button>
     <nav id="nav" aria-label="Main navigation">
       <a class:list={{current:active==='home'}} href="/">Home</a>
@@ -95,12 +95,12 @@ const localSchema={ '@context':'https://schema.org', '@type':'AutoRepair', name:
 <footer class="footer">
   <FooterCTA/>
   <div class="shell footer-grid">
-    <div class="footer-brand"><a href="/"><img src="/images/logo-light.webp" width="240" height="55" alt="GTB AUTO"/></a><p>European car specialists and complete automotive care on Macleod Trail SE, Calgary.</p><div class="footer-experience"><strong>80</strong><span>years in<br/>business</span></div></div>
-    <div><h2>Our services</h2>{priorityServices.map(s=><a href={'/services/'+s.slug+'/'}>{s.name}</a>)}<a href="/services/">All automotive services</a>{serviceSubtypes.filter(s=>["engine-repair-calgary","transmission-repair-calgary","car-diagnostics-calgary","oil-change-calgary","seasonal-tire-change-calgary","tire-installation-calgary"].includes(s.slug)).map(s=><a href={subtypeUrl(s)}>{s.short}</a>)}<a href="/services/car-repair-calgary/#service-options">Explore all mechanical repair services</a></div><div><h2>Car detailing</h2>{detailingServices.map(d=><a href={detailUrl(d.slug)}>{d.short}</a>)}</div>
+    <div class="footer-brand"><a href="/"><img src="/images/logo-light.webp" width="240" height="96" alt="GTB AUTO"/></a><p>European car repair, premium detailing and complete automotive care on Macleod Trail SE, Calgary.</p><div class="footer-experience"><strong>80</strong><span>years in<br/>business</span></div></div>
+    <div><h2>Our services</h2>{priorityServices.map(s=><a href={'/services/'+s.slug+'/'}>{s.name}</a>)}<a href="/services/">All automotive services</a>{serviceSubtypes.filter(s=>["engine-repair-calgary","transmission-repair-calgary","car-diagnostics-calgary","oil-change-calgary"].includes(s.slug)).map(s=><a href={subtypeUrl(s)}>{s.short}</a>)}<a href="/services/car-repair-calgary/#service-options">Explore all mechanical repair services</a></div><div><h2>Car detailing</h2>{detailingServices.map(d=><a href={detailUrl(d.slug)}>{d.short}</a>)}</div>
     <div><h2>European vehicles</h2><a href={europeanUrl}>European vehicle care</a><a href={europeanUrl+'diagnostics-calgary/'}>European diagnostics</a><a href={europeanUrl+'maintenance-calgary/'}>European maintenance</a><a href={europeanUrl+'repair-calgary/'}>European car repair</a><a href={europeanUrl+'#brands'}>European brands</a><a href={europeanBooking}>Book European car care</a></div>
     <div class="footer-visit"><h2>Visit our Calgary location</h2><address><Icon name="pin" size={22}/><div><strong>{business.street}</strong><br/>{business.city}, {business.region} {business.postal}<br/>{business.country}</div></address><a class="footer-contact" href={phoneHref}>{phoneDisplay}</a><a class="footer-contact" href={'mailto:'+email}>{email}</a><a class="footer-directions" href={directionsUrl} target="_blank" rel="noopener">Get directions on Google Maps</a>{origin&&seoConfig.businessProfile&&<a href={seoConfig.businessProfile} target="_blank" rel="noopener">Google Business Profile &amp; reviews</a>}<a class="button button-outline" href="/book-appointment/">Request an appointment</a></div>
   </div>
-  <nav class="shell footer-explore" aria-label="Explore GTB AUTO"><strong>Explore GTB AUTO</strong><a href="/about/">About us</a><a href="/blog/">Car care guides</a><a href="/blog/winter-tire-change-calgary/">Winter tire guide</a><a href="/#faq">Common questions</a><a href="/contact/">Contact &amp; location</a><a href="/locations/south-calgary/">South Calgary location</a><a href="/book-appointment/">Book appointment</a></nav>
+  <nav class="shell footer-explore" aria-label="Explore GTB AUTO"><strong>Explore GTB AUTO</strong><a href="/about/">About us</a><a href="/blog/">Car care guides</a><a href="/blog/european-car-maintenance-checklist/">European maintenance guide</a><a href="/#faq">Common questions</a><a href="/contact/">Contact &amp; location</a><a href="/locations/south-calgary/">South Calgary location</a><a href="/book-appointment/">Book appointment</a></nav>
   <div class="shell footer-bottom"><span>© {new Date().getFullYear()} GTB AUTO. All rights reserved.</span><span>Calgary, Alberta, Canada</span><a href="/privacy/">Privacy</a><a href="/contact/">Contact GTB AUTO</a><button type="button" class="footer-motion" data-motion-setting aria-pressed="false">Reduce motion</button></div>
 </footer>
 {!["booking","contact","privacy","notfound"].includes(active)&&<ExitIntent/>}

@@ -23,7 +23,7 @@ const primaryCTA=post.service==='Car Detailing'?'Find the right detailing treatm
         <p class="eyebrow light"><span></span> <a href={categoryUrl(post.category)}>{category}</a></p>
         <h1>{post.title}</h1>
         <p class="post-description">{post.description}</p>
-        <div class="post-byline"><span class="post-author-logo"><img src="/favicon.svg" width="27" height="27" alt=""/></span><div><strong>GTB AUTO</strong><div class="post-byline-meta">{post.publishedAt&&<time datetime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>}<span><Icon name="clock" size={17}/> {readMinutes(post)} min read</span></div></div></div>
+        <div class="post-byline"><span class="post-author-logo"><img src="/favicon.webp" width="27" height="27" alt=""/></span><div><strong>GTB AUTO</strong><div class="post-byline-meta">{post.publishedAt&&<time datetime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>}<span><Icon name="clock" size={17}/> {readMinutes(post)} min read</span></div></div></div>
       </div>
       <div class="post-hero-photo"><img src={'/images/'+post.image+'.webp'} alt={post.imageAlt} width="1000" height="690" fetchpriority="high" decoding="async"/></div>
     </div>
@@ -64,5 +64,5 @@ const primaryCTA=post.service==='Car Detailing'?'Find the right detailing treatm
 {related.length>0&&<section class="post-related section">
   <div class="shell"><div class="section-head"><div><p class="eyebrow"><span></span> More from GTB AUTO</p><h2>Keep <em>reading.</em></h2></div><a class="button button-dark-outline" href="/blog/">All articles</a></div><div class="blog-grid journal-grid">{related.map((p,i)=><BlogCard post={p} index={i}/>)}</div></div>
 </section>}
-<Callout title="Your vehicle deserves the right care." text="European auto care, detailing, washing, repairs and tires on Macleod Trail SE in Calgary."/>
+<Callout title="Your vehicle deserves the right care." text="European auto care, detailing, washing, repairs on Macleod Trail SE in Calgary."/>
 </Base>

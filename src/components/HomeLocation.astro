@@ -9,7 +9,7 @@ const {showHubLink=true}=Astro.props;
   <div class="location-content" data-reveal>
    <p class="eyebrow"><span></span> Visit us in South Calgary</p>
    <h2 id="home-location-title">Your local<br/><em>auto care destination.</em></h2>
-   <p>{showHubLink?"GTB AUTO is on Macleod Trail SE in Calgary. Find European vehicle service, mechanical repairs, tire changes, detailing and washing at one address. If you’re coming from the south Calgary area, plan your route and confirm your appointment before visiting.":"Our workshop address is your starting point for planning a service visit from the surrounding communities. Use the map below to choose your route, then call or prepare an appointment request with your vehicle details. Confirm the service scope and arrival arrangements before travelling."}</p>
+   <p>{showHubLink?"GTB AUTO is on Macleod Trail SE in Calgary. Find European vehicle service, mechanical repairs, detailing and washing at one address. If you’re coming from the south Calgary area, plan your route and confirm your appointment before visiting.":"Our workshop address is your starting point for planning a service visit from the surrounding communities. Use the map below to choose your route, then call or prepare an appointment request with your vehicle details. Confirm the service scope and arrival arrangements before travelling."}</p>
    <div class="location-contact">
     <div><Icon name="pin" size={26}/><address><strong>{business.street}</strong>{business.city}, {business.region} {business.postal}, {business.country}</address></div>
     <div><Icon name="phone" size={23}/><a href={phoneHref}>{phoneDisplay}</a></div>

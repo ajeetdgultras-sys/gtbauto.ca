@@ -6,23 +6,22 @@ const art=[
   {image:'detailing',alt:'Detailer polishing premium blue automotive paintwork',detail:'Interior · Exterior · Paint finish'},
   {image:'washing',alt:'Vehicle being hand washed in a professional wash bay',detail:'Exterior wash · Road grime removal'},
   {image:'repair',alt:'Automotive technician inspecting a European engine',detail:'Mechanical · Brakes · Suspension'},
-  {image:'tires',alt:'Performance wheels and winter tires in an automotive workshop',detail:'Seasonal changes · Tire & wheel care'}
 ];
 ---
 <section class="services-section service-showcase section" id="services" aria-label="Automotive services in Calgary">
   <div class="shell">
     <div class="section-head showcase-head" data-reveal>
       <div><p class="eyebrow"><span></span> Complete automotive care</p><h2>Expert car care.<br/><em>Right here in Calgary.</em></h2></div>
-      <p class="section-sub">European car specialists, detailing, car washing, auto repair and tires. Find the care that suits your vehicle.</p>
+      <p class="section-sub">European car specialists, professional detailing, mechanical repairs and car washing. Find the care that suits your vehicle.</p>
     </div>
-    <div class="showcase-toolbar"><div class="showcase-current"><span class="showcase-index" data-service-index>01 / 05</span><span data-service-title>European Car Specialists</span><span class="showcase-progress" aria-hidden="true"><i></i></span></div>
+    <div class="showcase-toolbar"><div class="showcase-current"><span class="showcase-index" data-service-index>01 / 04</span><span data-service-title>European Car Specialists</span><span class="showcase-progress" aria-hidden="true"><i></i></span></div>
       <div class="showcase-controls" aria-label="Service carousel controls">
         <button type="button" class="showcase-control" data-service-prev aria-label="Previous services"><Icon name="chevron" size={20}/></button>
 
         <button type="button" class="showcase-control" data-service-next aria-label="Next services"><Icon name="chevron" size={20}/></button>
       </div>
     </div>
-    <div class="showcase-viewport"><div class="showcase-track" data-service-track aria-label="Explore five automotive services">
+    <div class="showcase-viewport"><div class="showcase-track" data-service-track aria-label="Explore four automotive services">
       {services.map((s,i)=><article data-service-card={i} data-service-name={s.name} class:list={['showcase-card',{'showcase-featured':i===0}]}>
         <a class="showcase-link" href={'/services/'+s.slug+'/'} aria-label={s.name+' in Calgary'}>
           <img class="showcase-photo" src={'/images/'+art[i].image+'.webp'} alt={art[i].alt} loading="lazy" width="766" height={i===0?510:340}/>
@@ -38,7 +37,7 @@ const art=[
       </article>)}
     </div></div>
     <nav class="showcase-links" aria-label="All Calgary automotive services">
-      {[services[0],services[3],services[4],services[1],services[2]].map(s=><a href={'/services/'+s.slug+'/'}>{s.slug==='car-repair-calgary'?'Auto Repair & Car Mechanic':s.name}</a>)}
+      {[services[0],services[1],services[3],services[2]].map(s=><a href={'/services/'+s.slug+'/'}>{s.slug==='car-repair-calgary'?'Auto Repair & Car Mechanic':s.name}</a>)}
     </nav>
     <div class="showcase-footer">
       <div><strong>Not sure which service you need?</strong><p>Tell us about your vehicle and we’ll help you find the right next step.</p></div>
@@ -61,7 +60,7 @@ const update=()=>{
   const cards=Array.from(track.querySelectorAll<HTMLElement>('[data-service-card]'));
   const count=Math.max(1,Math.floor((viewport.clientWidth+(parseFloat(getComputedStyle(track).gap)||0)+2)/step()));
   cards.forEach((card,i)=>{card.inert=i>=count;card.setAttribute('aria-hidden',String(i>=count));card.classList.toggle('showcase-featured',i===0)});
-  const first=cards[0];root.querySelector('[data-service-index]')!.textContent=String(Number(first.dataset.serviceCard)+1).padStart(2,'0')+' / 05';root.querySelector('[data-service-title]')!.textContent=first.dataset.serviceName!;
+  const first=cards[0];root.querySelector('[data-service-index]')!.textContent=String(Number(first.dataset.serviceCard)+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');root.querySelector('[data-service-title]')!.textContent=first.dataset.serviceName!;
   root.querySelectorAll('.showcase-links a').forEach((a,i)=>a.classList.toggle('is-current',i===Number(first.dataset.serviceCard)));
 };
 const schedule=()=>{
@@ -140,7 +139,7 @@ schedule();
   .showcase-link:hover .showcase-cta{color:#ff965d}
   .showcase-link:hover::after,.showcase-link:focus-visible::after{transform:scaleX(1)}
   .showcase-link:focus-visible{outline-offset:-5px}
-  .showcase-links{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#d3d5d7;margin-top:13px;border-block:1px solid #d3d5d7}
+  .showcase-links{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#d3d5d7;margin-top:13px;border-block:1px solid #d3d5d7}
   .showcase-links a{background:#fff;padding:14px 12px;font-size:.88rem;text-align:center;font-weight:700}
   .showcase-links a:hover{color:var(--orange-deep);background:#fff8f4}
   .showcase-footer{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-top:15px;padding:20px 25px;background:#e7e8e8;border-left:4px solid var(--orange)}

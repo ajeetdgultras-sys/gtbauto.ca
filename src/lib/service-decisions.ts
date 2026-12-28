@@ -9,15 +9,12 @@ const euro=root+'european-car-specialists-calgary/';
 const repair=root+'car-repair-calgary/';
 const detail=root+'car-detailing-calgary/';
 const wash=root+'car-wash-calgary/';
-const tire=root+'tire-shop-calgary/';
 const diag=euro+'diagnostics-calgary/';
 const maintenance=euro+'maintenance-calgary/';
 const mechanical=euro+'repair-calgary/';
 const genDiag=repair+'car-diagnostics-calgary/';
 const brakes=repair+'brake-suspension-repair-calgary/';
 const genMaint=repair+'vehicle-maintenance-calgary/';
-const seasonal=tire+'seasonal-tire-change-calgary/';
-const fit=tire+'tire-installation-calgary/';
 const interior=detail+'interior-car-detailing-calgary/';
 const exterior=detail+'exterior-car-detailing-calgary/';
 const full=detail+'full-car-detailing-calgary/';
@@ -30,7 +27,6 @@ const exteriorWash=wash+'exterior-car-wash-calgary/';
 const bothWash=wash+'interior-exterior-car-wash-calgary/';
 const request='#service-request-form';
 const city={label:'City of Calgary: winter road materials',href:'https://www.calgary.ca/roads/conditions/snow-ice-salt.html'};
-const transport={label:'Transport Canada: winter tire guidance',href:'https://tc.canada.ca/en/road-transportation/stay-safe-when-driving/winter-driving/using-winter-tires'};
 const c=(label:string,title:string,body:string,next:string,href:string,icon='check'):Choice=>({label,title,body,next,href,icon});
 const d=(heading:string,intro:string,choices:Choice[],local:string,prep:string[],source?:Decision['source']):Decision=>({heading,intro,choices,local,prep,source});
 export const decisions:Record<string,Decision>={
@@ -38,7 +34,7 @@ export const decisions:Record<string,Decision>={
  c('Warning light or new noise','Start with diagnosis','An assessment helps identify the cause before you commit to a repair. Share the exact message and when the symptom occurs.','Explore auto repair',repair,'diagnostic'),
  c('Maintenance due','Plan model-specific care','Maintenance depends on the manufacturer schedule, mileage and recent work. European owners can start with our dedicated vehicle service directory.','European vehicle care',euro,'calendar'),
  c('Dirty cabin or paint','Choose the right cleaning level','Routine washing is for loose dirt; detailing addresses embedded debris, contamination and finish protection.','Explore detailing',detail,'sparkles'),
- c('Seasonal tires','Review your wheel setup','Already-mounted wheels and loose tires require different service scopes. Bring the correct fitment details.','Explore tires',tire,'wheel')
+ c('Regular cleaning','Refresh your vehicle','Remove everyday grime with suitable exterior or interior and exterior washing.','Explore car washing',wash,'droplet')
  ],'Whether you travel Macleod Trail daily or take longer trips outside the city, match the appointment to the vehicle and the conditions it encounters.',['Vehicle year, make and model','Mileage and any warning messages','Desired outcome and preferred timing']),
  'european-car-specialists-calgary':d('European car care that starts with your vehicle.','Find the right approach for your make, configuration and service history.',[
  c('Warning or rough running','Investigate the underlying issue','A fault message is a starting point, not a final diagnosis. The same warning can have different causes depending on the engine, electronics and conditions.','European diagnostics',diag,'diagnostic'),
@@ -64,12 +60,7 @@ export const decisions:Record<string,Decision>={
  c('Embedded salt or stains','Choose a detail instead','Deeply embedded contamination, stubborn salt marks or extensive pet hair can require longer and more intensive cabin care.','Interior detailing',interior,'sparkles'),
  c('Bonded exterior dirt','Beyond routine washing','A wash does not remove all bonded contamination or paint defects. Exterior detailing is the appropriate next conversation.','Exterior detailing',exterior,'shield')
  ],'Salt and brine are among Calgary’s winter road materials. Regular, suitable washing can address loose residue; choose the drying method with the weather and vehicle in mind.',['Vehicle size','Interior and exterior priorities','Any matte, wrap, coating or PPF','Stubborn dirt needing a separate detail'],city),
- 'tire-shop-calgary':d('Choose the right tire service.','The type of wheel set, fitment and tire condition affects what is required.',[
- c('Two wheel sets','Swap mounted seasonal wheels','If your winter and summer tires are already fitted to separate rims, explain this when requesting the appointment. Bring the correct wheel hardware and key if applicable.','Seasonal changeover',seasonal,'wheel'),
- c('Loose tires or replacement','Tire installation and fitment','If you have unmounted tires or need replacements, provide vehicle details, sizes and wheel specifications. Different front and rear sizes may require separate information.','Tire installation',fit,'wheel'),
- c('Winter tire planning','Discuss winter-suitable tires','Transport Canada recommends winter tires for winter conditions and notes that non-winter tires lose flexibility below about 7°C. Match your tire choice to vehicle specification and conditions.','Plan seasonal service',seasonal,'calendar'),
- c('Vibration or uneven wear','Do not assume it is just the tires','A vibration may involve wheel fitment, tire condition or another mechanical issue. Describe when it started and whether recent tire work preceded it.','Request assessment',brakes,'diagnostic')
- ],'Transport Canada recommends properly inflated winter tires fitted to all four wheel positions for winter driving. Follow the vehicle’s placard and have fitment confirmed.',['Tire sizes and exact vehicle','Mounted or loose tire setup','Wheel-lock key if applicable','Existing tire wear or vibration concern'],transport),
+
  'diagnostics-calgary':d('Give the diagnosis a clearer starting point.','Choose the symptom that best describes what your European vehicle is doing.',[
  c('Dashboard message','Capture the exact warning','The wording, colour and timing of a message can help establish which system to investigate. A photo is useful if it can be taken safely while parked.','Request European diagnostics',request,'diagnostic'),
  c('Intermittent fault','Describe the circumstances','Note whether it appears after a cold start, once warm, under acceleration or during a particular trip. Avoid clearing messages before an assessment unless instructed.','Arrange diagnostic assessment',request,'calendar'),
@@ -103,23 +94,14 @@ export const decisions:Record<string,Decision>={
  'brake-suspension-repair-calgary':d('What changed when you drive?','Describe the symptom without assuming a particular part is at fault.',[
  c('Noise during braking','Brake concern','Mention whether the sound is constant or only while braking, and any difference in pedal feel. If braking seems unsafe, stop safely and seek professional assistance.','Arrange brake assessment',request,'wrench'),
  c('Knock over rough roads','Suspension concern','Record when the sound occurs and whether steering, braking or uneven surfaces change it. Inspection can help establish the affected system.','Arrange suspension assessment',request,'diagnostic'),
- c('Vibration after tire change','Check wheel and tire context','Recent wheel or tire work is relevant to investigating new vibration. Share current fitment and any changes to wheels or tires.','Tire & wheel care',tire,'wheel')
+ c('Steering or brake concerns','Assess handling changes','Describe new vibrations, noises or changes in braking and steering. Inspection can establish an appropriate repair plan.','Brake & suspension care',brakes,'wrench')
  ],'Calgary roads may develop uneven surfaces through seasonal freeze and thaw. Tell us if a concern first appeared after an impact or on an uneven road.',['When noise or vibration occurs','Recent wheel or brake work','Any changes in steering or braking']),
  'vehicle-maintenance-calgary':d('Service the items your car actually needs.','Use vehicle history to choose a maintenance appointment.',[
  c('Routine scheduled service','Confirm required maintenance items','Bring your vehicle’s schedule and last service information. Ask which fluids, filters or checks are due now, rather than selecting a universal mileage package.','Request maintenance',request,'calendar'),
  c('Unknown service record','Review maintenance gaps','For a recently purchased vehicle, identify verified previous work and items without documentation. Discuss priorities based on the model and condition.','Discuss maintenance plan',request,'check'),
  c('New fault or noise','Separate maintenance from diagnosis','Routine servicing is not a substitute for investigating a warning or drivability concern. Tell us both needs before making the appointment.','Car diagnostics',genDiag,'diagnostic')
  ],'If you often drive short city trips or make long highway journeys, include that information when discussing the manufacturer’s schedule.',['Current odometer','Service records and reminder','Driving use and upcoming trips']),
- 'seasonal-tire-change-calgary':d('Ready to switch your seasonal set?','The setup you bring determines the work involved.',[
- c('Mounted on separate rims','Seasonal wheel swap','Share the wheel and tire sizes and whether both sets are mounted. Bring any wheel-lock key needed for your vehicle.','Request seasonal swap',request,'wheel'),
- c('Not mounted on rims','Installation work instead','Loose tires need a different scope than mounted wheels. Tell us if you need replacement tires or already have a set to install.','Tire installation',fit,'wrench'),
- c('Unsure of timing','Plan around conditions','Transport Canada notes that summer and all-season tires lose flexibility in cold weather; plan for the forecast, trip conditions and manufacturer guidance.','Discuss seasonal change',request,'calendar')
- ],'Transport Canada’s guidance recommends winter tires on all four wheel positions. Check the condition of the set before driving on it.',['Vehicle and tire sizes','Mounted or unmounted set','Wheel-lock key if applicable'],transport),
- 'tire-installation-calgary':d('Get fitment right before ordering or installing.','Bring the specifications, not just an approximate size.',[
- c('Replace worn tires','Match vehicle requirements','Use the vehicle information label or owner’s manual for the original fitment. Tell us about changes to wheels and intended road use.','Request replacement & installation',request,'wheel'),
- c('Have a loose set','Confirm compatibility','Provide all tire sizes and wheel details. The team can discuss suitability and required installation scope for the vehicle.','Request installation',request,'wrench'),
- c('Already mounted','A seasonal changeover may fit','If your tires already sit on separate wheels, the requested work is a different scope from fitting loose tires.','Seasonal tire change',seasonal,'calendar')
- ],'Transport Canada recommends following the vehicle tire information label for tire size and pressure; do not rely only on the sidewall pressure marking.',['Vehicle identification and year','Front and rear tire sizes','Wheel details and intended use'],transport),
+
  'interior-car-detailing-calgary':d('Choose the right cabin treatment.','Tell us what has accumulated and which materials need attention.',[
  c('Winter salt buildup','Carpet and mat assessment','White crusts and gritty residue often accumulate in footwells. Explain whether the mats are rubber or fabric and how long the buildup has been present so cleaning and drying can be planned.','Request interior detailing',request,'sparkles'),
  c('Pet hair or staining','Targeted cabin cleaning','Embedded hair and stains depend on fibre type, age and depth. Share photos of affected seats or carpets before booking; complete removal cannot be promised without assessment.','Discuss cabin condition',request,'check'),
@@ -163,12 +145,12 @@ export const decisions:Record<string,Decision>={
  'bmw-service-calgary':d('BMW: choose an appointment around your model.','The 3 Series, X3, 5 Series and X5 are examples of different vehicle configurations; the exact model matters.',[
  c('Maintenance reminder','Review your BMW service display','Bring the actual maintenance item and remaining distance or due date if displayed. Confirm the scope against your vehicle records instead of assuming the same oil or fluid requirements across generations.','European scheduled maintenance',maintenance,'calendar'),
  c('Warning or intermittent running','Diagnostic assessment','Share the full message, engine or model designation, and whether the symptom occurs cold or warm. A warning alone does not establish a repair.','European diagnostics',diag,'diagnostic'),
- c('xDrive or wheel concern','Wheel and drivetrain context','If your BMW has different front and rear tire sizes, share both sizes and the current fitment. Mention recent tire changes before discussing a vibration.','Tire fitment',fit,'wheel')
+ c('Steering or brake concerns','Assess handling changes','Describe new vibrations, noises or changes in braking and steering. Inspection can establish an appropriate repair plan.','Brake & suspension care',brakes,'wrench')
  ],'Before winter, review your BMW’s maintenance history and the condition of the wheel set you intend to use.',['BMW model designation and year','Service reminder and mileage','Current tire specification or symptoms']),
  'audi-service-calgary':d('Audi: match the scope to your drivetrain.','From A4 and Q5 to other Audi models, exact engine and transmission information matters.',[
  c('Scheduled maintenance','Use Audi’s model-specific schedule','Audi Canada provides vehicle-specific owner information. Bring your maintenance records and exact trim or VIN details so the required service items can be established.','European maintenance',maintenance,'calendar'),
  c('Warning or power change','Request diagnostic assessment','Note the exact message, engine configuration and whether the issue appeared at cold start, idle or acceleration. Discuss testing before choosing replacement components.','European diagnostics',diag,'diagnostic'),
- c('quattro or steering vibration','Review the wheel setup','Share vehicle drivetrain, tire sizes and recent wheel work. Fitment and mechanical assessment may both be relevant; a noise alone does not identify the cause.','Tire fitment',fit,'wheel')
+ c('Steering or brake concerns','Assess handling changes','Describe new vibrations, noises or changes in braking and steering. Inspection can establish an appropriate repair plan.','Brake & suspension care',brakes,'wrench')
  ],'If your Audi’s symptoms occur only in cold weather, record the circumstances before arriving at our Calgary location.',['Model, trim and drivetrain','Prior fluid and maintenance records','Warning photos or tire details'],{label:'Audi Canada: owner and maintenance information',href:'https://www.audi.ca/en/customer-area/maintenance-service/'}),
  'mercedes-benz-service-calgary':d('Mercedes-Benz: plan the service that is due.','C-Class, E-Class, GLC and GLE models may need different work depending on their vehicle schedule.',[
  c('Service A or Service B','Bring the service indicator','Mercedes-Benz Canada describes alternating A and B maintenance visits, with applicable items varying by model. Bring the exact message and records to discuss the required scope.','European maintenance',maintenance,'calendar'),
@@ -178,17 +160,17 @@ export const decisions:Record<string,Decision>={
  'volkswagen-service-calgary':d('Volkswagen: keep everyday care model-specific.','For Golf, GTI, Jetta, Tiguan and other VW models, service requirements depend on the exact configuration.',[
  c('Mileage-based service','Review your vehicle schedule','Volkswagen Canada offers a maintenance lookup by model or VIN. Bring its schedule and the work already completed so you can discuss what is due now.','European maintenance',maintenance,'calendar'),
  c('Warning or running issue','Investigate the symptoms','Report the actual message and circumstances, including cold start or after a drive. A service reminder and an engine warning may require separate appointment scopes.','European diagnostics',diag,'diagnostic'),
- c('Seasonal commute','Plan the tire change','Share tire sizes and whether your alternate set is mounted on wheels. Include any recent wear or vibration concerns before booking.','Seasonal changeover',seasonal,'wheel')
+ c('Steering or brake concerns','Assess handling changes','Describe new vibrations, noises or changes in braking and steering. Inspection can establish an appropriate repair plan.','Brake & suspension care',brakes,'wrench')
  ],'Daily commuting and short journeys are relevant context when reviewing your Volkswagen’s manufacturer schedule.',['VW model, year and mileage','Service lookup or maintenance records','Tire setup and recent work'],{label:'Volkswagen Canada: official maintenance lookup',href:'https://maintenance.vw.ca/'}),
  'porsche-service-calgary':d('Porsche: plan care around how you use the vehicle.','A 911 or Cayman driven occasionally has different priorities from a Macan or Cayenne used daily.',[
  c('Seasonal or limited mileage','Time matters as well as distance','Porsche describes model-tailored maintenance. Share how long your car has been stored, the last service date and the schedule rather than assuming very low mileage means no service is due.','European maintenance',maintenance,'calendar'),
- c('Performance wheel setup','Confirm the exact sizes','Different front and rear sizes, specialty rims and tyre specifications affect fitment. Share the complete setup before a tire request.','Tire installation',fit,'wheel'),
+ c('Steering or brake concerns','Assess handling changes','Describe new vibrations, noises or changes in braking and steering. Inspection can establish an appropriate repair plan.','Brake & suspension care',brakes,'wrench'),
  c('Preserve the exterior','Consider panel protection','If you want to protect a high-value finish from everyday gravel exposure, discuss PPF coverage or coating separately from mechanical service.','Paint protection film',ppf,'shield')
  ],'Tell us whether your Porsche is used year-round or stored through Calgary winter, and confirm vehicle-specific service suitability before your visit.',['Exact Porsche model and year','Last service date and usage','Wheel fitment and finish protection details'],{label:'Porsche Canada: model-tailored service information',href:'https://www.porsche.com/canada/en/accessoriesandservice/porscheservice/serviceandmaintenance/'}),
  'volvo-service-calgary':d('Volvo: identify the powertrain before booking.','S60, V60, XC60 and XC90 models differ by year and powertrain.',[
  c('Scheduled maintenance','Match your specific Volvo','Volvo Canada provides scheduled-maintenance guidance. Confirm the exact model, age, mileage and records; do not assume the published example schedule applies to every powertrain.','European maintenance',maintenance,'calendar'),
  c('Dashboard or electrical warning','Confirm service suitability','Describe the exact warning and whether the car uses a hybrid or electric powertrain. Specific high-voltage work must be confirmed before arranging an appointment.','European diagnostics',diag,'diagnostic'),
- c('Winter wheel change','Match tire fitment','Share your current tire sizes, wheel set and whether the tires are already mounted. Plan fitment around the model requirements and driving conditions.','Seasonal tire changes',seasonal,'wheel')
+ c('Steering or brake concerns','Assess handling changes','Describe new vibrations, noises or changes in braking and steering. Inspection can establish an appropriate repair plan.','Brake & suspension care',brakes,'wrench')
  ],'Before Calgary’s colder months, review tire condition, service history and any warnings that appear during cold starts.',['Volvo model and powertrain','Service records and mileage','Warning messages or wheel details'],{label:'Volvo Cars Canada: maintenance information',href:'https://www.volvocars.com/en-ca/l/scheduled-maintenance/'}),
 };
 

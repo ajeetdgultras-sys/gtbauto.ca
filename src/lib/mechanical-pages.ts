@@ -5,7 +5,7 @@ const repair='/services/'+parent+'/';
 const euro='/services/european-car-specialists-calgary/';
 const diagnostics=repair+'car-diagnostics-calgary/', maintenance=repair+'vehicle-maintenance-calgary/';
 const engines=repair+'engine-repair-calgary/', transmission=repair+'transmission-repair-calgary/', electrical=repair+'auto-electrical-repair-calgary/', ac=repair+'car-ac-repair-calgary/', oil=repair+'oil-change-calgary/', inspection=repair+'vehicle-inspection-calgary/';
-const brakes=repair+'brake-suspension-repair-calgary/', tire='/services/tire-shop-calgary/';
+const brakes=repair+'brake-suspension-repair-calgary/';
 const make=(p:Omit<FocusPage,'parent'|'title'|'banner'>):FocusPage=>({...p,parent,title:p.name+' Calgary | GTB AUTO',banner:'hero-repair-1880'});
 export const mechanicalPages:FocusPage[]=[
 make({
@@ -119,7 +119,7 @@ make({
  ['European cars and routine service reminders','European vehicles may display a reminder about service due or remaining time and distance. Capture the exact message before the appointment and bring your records. The reminder may relate to a broader maintenance service rather than only oil and filter work. Share the full model, powertrain and intended scope so the team can discuss which maintenance items are relevant. No assumption should be made about authorization, warranty coverage or the work required based only on a dashboard reminder.'],
  ['Oil warnings and abnormal loss','An oil change is preventative maintenance; it is not a diagnosis for an oil pressure warning, visible leak or other unusual symptom. If you have a warning, record the wording and follow the operating instructions in the vehicle manual. When the vehicle cannot be operated safely, stop in a safe place and arrange professional assistance. Explain how often you have noticed fluid loss or added oil and what previous work was done, rather than assuming a routine service will resolve the underlying issue.'],
  ['Compare oil change quotes by what they include','An estimate should reflect the required oil quantity and specification, appropriate filter and agreed work. Ask whether additional inspection or other maintenance is included or quoted separately. If you have a vehicle-specific service requirement, discuss it before arrival. Do not compare different quotes solely by the headline amount without confirming that the quoted scope and materials are suitable for the vehicle. Request an estimate matched to your car.'],
- ['Make maintenance records useful for the next visit','Keep the date, mileage and invoice from each completed service. If you bought a used vehicle and do not know its previous service history, tell us what documents you have. Combining the records with the manufacturer’s schedule helps identify upcoming maintenance and gaps that deserve review. In Calgary, it can be convenient to plan oil care around seasonal tire changes when they actually fall due, while completing any symptom-led diagnosis as a separate service if needed.']
+ ['Make maintenance records useful for the next visit','Keep the date, mileage and invoice from each completed service. If you bought a used vehicle and do not know its previous service history, tell us what documents you have. Combining the records with the manufacturer’s schedule helps identify upcoming maintenance and gaps that deserve review. In Calgary, plan oil care around the vehicle’s maintenance schedule, while completing symptom-led diagnosis as a separate service if needed.']
  ],
  faqs:[
  ['How often should I change my oil?','Follow the applicable manufacturer’s schedule or service indicator for your exact model and engine; tell us about your last service and driving patterns.'],
@@ -127,7 +127,7 @@ make({
  ['Can I book an oil change for my BMW or Audi?','Yes. Share the exact model, engine, year and service reminder or oil requirement so the scope can be confirmed.'],
  ['Does an oil change include the entire maintenance service?','Not necessarily. Confirm which maintenance items are due and included in the estimate.'],
  ['Can I get a quote before my appointment?','Yes. Provide the vehicle and engine details so the required oil and filter can be considered in the quote.'],
- ['Can I combine an oil change with a tire change?','Yes. Mention the work you need so the team can discuss scheduling and availability.']
+ ['Can I combine an oil change with a mechanical assessment?','Yes. Mention the work you need so the team can discuss scheduling and availability.']
  ],
  pricing:'The oil-change estimate depends on the engine’s approved oil specification, required volume, filter and any additional agreed maintenance. Request a quote for your exact vehicle and review the scope.',
  factors:['Vehicle year and engine specification','Required oil type and quantity','Appropriate filter and related materials','Agreed maintenance and inspection scope'],
@@ -142,7 +142,7 @@ make({
  ['A pre-purchase assessment has a specific purpose','When considering a used vehicle, a seller’s description and service invoices are useful evidence, but they do not necessarily describe its present condition. Tell us the model, year, mileage and any concerns that surfaced during your viewing. Arrange the inspection with the owner’s permission. Ask about the areas the assessment will cover, whether access is available and how findings will be communicated. A condition review cannot guarantee that no fault will arise in the future.'],
  ['Understand the scope before arriving','A general inspection might focus on documented concerns, visible wear or maintenance priorities depending on the agreed scope. Explain why you want the assessment and any known issue. For a vehicle with a particular warning, leaking fluid or intermittent concern, diagnostic work may be appropriate in addition to a general condition check. Agree in advance which tasks are included and which additional investigations would need authorization.'],
  ['Use the history to inform the questions','A maintenance invoice, accident or repair history and documented modifications can change the priorities of a condition review. If certain records are missing, tell us which information you have and what the seller claims was completed. Ask about service items that may be worth reviewing based on the applicable vehicle schedule. Keep the scope and limitations of the inspection in mind when making a purchase decision or budgeting for future maintenance.'],
- ['Trip and seasonal readiness','Before a longer trip from Calgary, describe the intended use, any symptoms and the maintenance already completed. Tire condition and fitment, braking, fluid-related concerns and the current service schedule can inform the inspection discussion. A general assessment should be planned with enough time for findings and any subsequent repair, particularly if parts need to be ordered. An unsafe vehicle should not be driven to the workshop merely because an inspection is booked.'],
+ ['Trip and seasonal readiness','Before a longer trip from Calgary, describe the intended use, any symptoms and the maintenance already completed. Braking, fluid-related concerns and the current service schedule can inform the inspection discussion. A general assessment should be planned with enough time for findings and any subsequent repair, particularly if parts need to be ordered. An unsafe vehicle should not be driven to the workshop merely because an inspection is booked.'],
  ['General assessment versus an official Alberta inspection','Alberta’s Vehicle Inspection Program includes regulated inspection categories, including out-of-province and salvage inspections. Those official inspections have separate authorization requirements and must be completed by appropriately licensed parties. GTB AUTO’s general vehicle inspection page does not claim authorization for any regulated category. If you need an inspection certificate, official form or registration-related inspection, confirm the precise requirement directly and consult Alberta’s official inspection facility information before making arrangements.'],
  ['Interpreting the inspection findings','A reported observation should be understood in context: something visible today, an item that may need further testing or maintenance that may be due later. Ask which findings relate to safety and what the team recommends as next steps. Request the cost and scope of any proposed work separately from the inspection. The aim is to support a decision with relevant information, not to turn every observation into an automatic repair authorization.']
  ],
@@ -186,7 +186,7 @@ export const mechanicalDecisions:Record<string,Decision>={
  choice('Scheduled oil and filter','Request the correct oil specification','Bring the exact engine and maintenance schedule to discuss oil and filter service matched to the vehicle.','#service-request-form','calendar','Request oil service'),
  choice('Service reminder','Review other maintenance due','The reminder may cover more than an oil change. Use the service history and manufacturer requirements to identify items due.',maintenance,'calendar'),
  choice('Oil warning or leak','Arrange assessment for the concern','A warning or abnormal fluid loss deserves inspection. Follow the manual and seek assistance if unsafe.',engines,'wrench')
- ],'Calgary seasonal tire appointments may be convenient for oil service when your actual schedule calls for it.',['Engine and model year','Last service date and mileage','Manufacturer specification or reminder']),
+ ],'Schedule oil service according to mileage, time and the manufacturer’s requirements.',['Engine and model year','Last service date and mileage','Manufacturer specification or reminder']),
  'vehicle-inspection-calgary':decision('Find the correct type of inspection.','A general condition assessment differs from official licensing requirements or symptom-led diagnostics.',[
  choice('Before buying a vehicle','Request a pre-purchase condition assessment','Tell us the car details, seller arrangements and known concerns. Agree what will be included before booking.','#service-request-form','shield','Request inspection'),
  choice('New warning or symptom','Start with diagnostics','A general condition review may not establish the cause of a specific warning. Request a focused diagnostic appointment.',diagnostics,'diagnostic'),
@@ -199,19 +199,19 @@ export const mechanicalRelated:Record<string,string[]> = {
  'transmission-repair-calgary':[diagnostics,engines,maintenance,inspection],
  'auto-electrical-repair-calgary':[diagnostics,engines,ac,inspection],
  'car-ac-repair-calgary':[electrical,diagnostics,'/services/car-detailing-calgary/interior-car-detailing-calgary/',maintenance],
- 'oil-change-calgary':[maintenance,engines,inspection,tire],
+ 'oil-change-calgary':[maintenance,engines,inspection],
  'vehicle-inspection-calgary':[diagnostics,brakes,maintenance,engines],
  'car-diagnostics-calgary':[engines,transmission,electrical,ac],
- 'vehicle-maintenance-calgary':[oil,inspection,brakes,tire],
- 'brake-suspension-repair-calgary':[inspection,tire,diagnostics,maintenance],
+ 'vehicle-maintenance-calgary':[oil,inspection,brakes],
+ 'brake-suspension-repair-calgary':[inspection,diagnostics,maintenance],
  'repair-calgary':[engines,transmission,electrical,ac],
  'diagnostics-calgary':[diagnostics,engines,electrical,transmission],
- 'maintenance-calgary':[oil,inspection,maintenance,tire],
+ 'maintenance-calgary':[oil,inspection,maintenance],
  'bmw-service-calgary':[euro+'diagnostics-calgary/',engines,oil,brakes],
- 'audi-service-calgary':[euro+'maintenance-calgary/',transmission,electrical,tire],
+ 'audi-service-calgary':[euro+'maintenance-calgary/',transmission,electrical],
  'mercedes-benz-service-calgary':[euro+'maintenance-calgary/',oil,brakes,electrical],
  'volkswagen-service-calgary':[euro+'diagnostics-calgary/',transmission,oil,engines],
- 'porsche-service-calgary':[euro+'maintenance-calgary/',inspection,oil,tire],
+ 'porsche-service-calgary':[euro+'maintenance-calgary/',inspection,oil],
  'volvo-service-calgary':[euro+'diagnostics-calgary/',electrical,ac,inspection],
  'mini-service-calgary':[engines,oil,electrical,brakes],
  'land-rover-service-calgary':[euro+'repair-calgary/',transmission,brakes,inspection],

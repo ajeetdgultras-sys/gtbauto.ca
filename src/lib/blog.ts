@@ -8,7 +8,6 @@ export const categories = [
   { id: 'car-detailing', label: 'Car detailing' },
   { id: 'car-washing', label: 'Car washing' },
   { id: 'auto-repair', label: 'Auto repair' },
-  { id: 'tires-wheels', label: 'Tires & wheels' },
 ] as const;
 export type BlogCategory = typeof categories[number]['id'];
 export type BlogLink = { label: string; href: string; description?: string };
@@ -110,7 +109,7 @@ const posts: BlogPost[] = [
   },
   {
     slug:'winter-tire-change-calgary',title:'When to plan your winter tire change in Calgary',category:'tires-wheels',image:'winter',
-    imageAlt:'A vehicle on a snowy Calgary road',description:'A practical guide to getting your wheels ready before colder weather arrives.',status:'published',service:'Tire Shop',serviceUrl:'/services/tire-shop-calgary/',
+    imageAlt:'A vehicle on a snowy Calgary road',description:'A practical guide to getting your wheels ready before colder weather arrives.',status:'draft',service:'Tire Shop',serviceUrl:'/services/tire-shop-calgary/',
     sections:[
       {id:'plan-ahead',heading:'Plan before the weather changes',paragraphs:['Calgary’s weather can change quickly. Review your winter tire condition before the first cold spell and check availability for seasonal appointments.']},
       {id:'condition-fitment',heading:'Check condition and fitment',paragraphs:['Look for visible wear, damage and uneven wear patterns. Your vehicle manual and the tire sidewall provide useful fitment information. An experienced technician can help confirm the correct specification.']},

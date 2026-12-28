@@ -5,7 +5,7 @@ import {detailingServices,detailUrl} from '../lib/detailing';
 import {serviceSubtypes,subtypeUrl} from '../lib/service-subtypes';
 import {phoneHref,phoneDisplay} from '../lib/business';
 const {active}=Astro.props;
-const euro=services[0], detail=services[1], wash=services[2], repair=services[3], tires=services[4];
+const euro=services[0], detail=services[1], wash=services[2], repair=services[3];
 const url=(s:any)=>'/services/'+s.slug+'/';
 const european=serviceSubtypes.filter(s=>s.parent===euro.slug&&!('brand' in s && s.brand));
 const washing=serviceSubtypes.filter(s=>s.parent===wash.slug);
@@ -31,8 +31,6 @@ const washing=serviceSubtypes.filter(s=>s.parent===wash.slug);
     <div class="mega-col mega-support">
      <a href={url(wash)} class="mega-heading"><Icon name="droplet" size={23}/><span>Car washing</span></a>
      <ul>{washing.map(s=><li><a href={subtypeUrl(s)}>{s.name}</a></li>)}</ul>
-     <a href={url(tires)} class="mega-heading mega-secondary"><Icon name="wheel" size={23}/><span>Tire shop</span></a>
-     <ul>{serviceSubtypes.filter(s=>s.parent===tires.slug).map(s=><li><a href={subtypeUrl(s)}>{s.short}</a></li>)}</ul>
     <div class="mega-feature"><img src="/images/workshop.webp" width="560" height="370" alt="" loading="lazy"/><div><strong>80 years in business</strong><p>One destination for Calgary automotive care.</p><a class="button" href="/book-appointment/">Book an appointment</a><a class="mega-phone" href={phoneHref}><Icon name="phone" size={16}/>{phoneDisplay}</a></div></div></div>
    </div>
    <div class="mega-bottom"><a href="/services/" class="mega-all-services">View all automotive services</a><a href="/contact/"><Icon name="pin" size={17}/> 7330 Macleod Trl SE, Calgary</a></div>

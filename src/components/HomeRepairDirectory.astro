@@ -2,20 +2,17 @@
 import Icon from './Icon.astro';
 import {bookService,phoneHref,phoneDisplay} from '../lib/business';
 const repair='/services/car-repair-calgary/';
-const tire='/services/tire-shop-calgary/';
 const euro='/services/european-car-specialists-calgary/';
 const problems=[
  {icon:'diagnostic',label:'Check engine light',title:'Start with a diagnostic assessment.',copy:'A warning light can have more than one cause. Tell us when it appeared, what you noticed and your vehicle details so we can discuss the appropriate assessment.',href:repair+'car-diagnostics-calgary/',link:'Explore car diagnostics'},
  {icon:'disc',label:'Brake noises',title:'Discuss your braking concerns.',copy:'Squeaking, grinding or changes in brake feel are worth investigating. Share the symptoms with GTB AUTO and arrange a suitable assessment.',href:repair+'brake-suspension-repair-calgary/',link:'Explore brake & suspension repair'},
- {icon:'wheel',label:'Steering or vibration',title:'Find the source of a change in handling.',copy:'Describe when vibration starts, whether it changes with speed, and whether you recently changed tires. We can discuss tire fitment, steering or suspension concerns.',href:repair+'brake-suspension-repair-calgary/',link:'Explore steering & suspension care'},
+ {icon:'wheel',label:'Steering or vibration',title:'Find the source of a change in handling.',copy:'Describe when vibration starts, whether it changes with speed, and whether you recently had work done. We can discuss steering or suspension concerns.',href:repair+'brake-suspension-repair-calgary/',link:'Explore steering & suspension care'},
  {icon:'calendar',label:'Service reminder',title:'Plan your next maintenance visit.',copy:'Tell us the make, model, year, mileage and known service history. Request maintenance suited to your vehicle and its requirements.',href:repair+'vehicle-maintenance-calgary/',link:'Explore vehicle maintenance'},
  {icon:'battery',label:'Starting difficulty',title:'Let’s discuss the starting issue.',copy:'A slow start or intermittent starting problem needs an assessment rather than a guess. Let us know the conditions and symptoms.',href:repair+'auto-electrical-repair-calgary/',link:'Explore auto electrical repair'},
- {icon:'wheel',label:'Tire concerns',title:'Get your wheels ready for the road.',copy:'Share your vehicle, current tire size and whether you need seasonal changes, installation or fitment advice.',href:tire,link:'Explore tire & wheel services'}
 ];
 const groups=[
  {icon:'wrench',title:'Mechanical repair',text:'Address changes in performance, braking or handling.',items:[['Auto repair',repair],['Brake & suspension repair',repair+'brake-suspension-repair-calgary/'],['Engine repair',repair+'engine-repair-calgary/'],['Transmission repair',repair+'transmission-repair-calgary/'],['European vehicle repair',euro+'repair-calgary/']]},
  {icon:'diagnostic',title:'Diagnostics & maintenance',text:'A planned approach to warning lights and routine upkeep.',items:[['Car diagnostics',repair+'car-diagnostics-calgary/'],['Vehicle maintenance',repair+'vehicle-maintenance-calgary/'],['Oil changes',repair+'oil-change-calgary/'],['Vehicle inspections',repair+'vehicle-inspection-calgary/'],['European maintenance',euro+'maintenance-calgary/']]},
- {icon:'wheel',title:'Tires & wheels',text:'Practical tire care through Calgary’s changing seasons.',items:[['Tire shop',tire],['Seasonal tire changes',tire+'seasonal-tire-change-calgary/'],['Tire installation & fitment',tire+'tire-installation-calgary/']]},
  {icon:'diagnostic',title:'Electrical & cabin comfort',text:'Investigate starting, charging, electrical warnings and climate control.',items:[['Auto electrical repair',repair+'auto-electrical-repair-calgary/'],['Car AC repair',repair+'car-ac-repair-calgary/'],['Car diagnostics',repair+'car-diagnostics-calgary/']]}
 ];
 ---
@@ -23,7 +20,7 @@ const groups=[
   <div class="shell">
     <div class="rd-head" data-reveal>
       <div><p class="eyebrow"><span></span> Auto repair & maintenance</p><h2 id="repair-directory-title">Car troubles?<br/><em>Find the right service.</em></h2></div>
-      <p>From a warning light to routine servicing, explore mechanical repair, diagnostics and tire care at GTB AUTO in Calgary. Start with what you’re experiencing.</p>
+      <p>From a warning light to routine servicing, explore mechanical repair, diagnostics and maintenance at GTB AUTO in Calgary. Start with what you’re experiencing.</p>
     </div>
     <div class="rd-console" data-reveal>
       <div class="rd-picker">

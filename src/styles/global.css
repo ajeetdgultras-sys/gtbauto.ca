@@ -254,3 +254,6 @@ html[data-reduce-motion="true"] .marque-group[data-duplicate]{display:none}
   .header .menu-toggle{flex:0 0 44px;width:44px;height:44px;min-height:44px;display:grid;place-items:center;padding:0}
   .header .nav-book{min-height:44px}
 }
+
+/* GTB AUTO client-approved shield identity */
+.footer{background:#1a1f20}.brand img{display:block;max-height:76px;object-fit:contain;object-position:left center}.footer-brand img{display:block;max-width:100%;height:auto}@media(max-width:640px){.brand img{max-height:57px}}

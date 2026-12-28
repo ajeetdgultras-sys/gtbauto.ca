@@ -5,7 +5,7 @@ import {phoneHref,phoneDisplay} from '../lib/business';
 const {slug,id='service-decisions',theme='light'}=Astro.props as {slug:string,id?:string,theme?:'light'|'dark'};
 const data=decisions[slug];
 if(!data)throw new Error('Missing service-specific decision guide: '+slug);
-const images:Record<string,string>={diagnostic:'diagnostics',calendar:'workshop',wrench:'repair',car:'european',wheel:'tires',droplet:'washing',sparkles:'detail-polish',shield:'detail-ppf',check:'workshop'};
+const images:Record<string,string>={diagnostic:'diagnostics',calendar:'workshop',wrench:'repair',car:'european',wheel:'repair',droplet:'washing',sparkles:'detail-polish',shield:'detail-ppf',check:'workshop'};
 const detailImages:Record<string,string>={'interior-car-detailing-calgary':'detail-interior','exterior-car-detailing-calgary':'washing','full-car-detailing-calgary':'detailing','paint-correction-calgary':'detail-polish','ceramic-coating-calgary':'detail-ceramic','paint-protection-film-calgary':'detail-ppf','engine-bay-detailing-calgary':'detail-engine','headlight-restoration-calgary':'detail-headlight'};
 const imageFor=(choice:typeof data.choices[number])=>{
  const parts=choice.href.split('/').filter(Boolean),target=parts.at(-1)||'';
