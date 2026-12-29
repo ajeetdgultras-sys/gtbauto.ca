@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import {services} from '../lib/content';
 import {detailingServices} from '../lib/detailing';
-import {phoneHref,phoneDisplay,email,bookService} from '../lib/business';
+import {email,bookService,phoneNumbers} from '../lib/business';
 const {selected='',detail='',topic=''}=Astro.props;
 const fullBooking=selected?bookService(selected,detail)+(topic?'&topic='+encodeURIComponent(topic):''):'/book-appointment/';
 ---
@@ -24,7 +24,7 @@ const fullBooking=selected?bookService(selected,detail)+(topic?'&topic='+encodeU
   <div class="quick-result" hidden role="status" tabindex="-1"><strong>Your request is ready.</strong><p>Open the email draft to review and send your request. We’ll confirm availability.</p><a data-quick-mail class="button" href={'mailto:'+email}>Open email draft</a></div>
  </form>
  <noscript><p><a href={'mailto:'+email}>Email GTB AUTO</a> or call to request your appointment.</p></noscript>
- <div class="quick-bottom"><a href={phoneHref}><Icon name="phone" size={18}/> {phoneDisplay}</a><a data-full-booking href={fullBooking}>Full booking form</a></div>
+ <div class="quick-bottom"><span class="phone-pair">{phoneNumbers.map(p=><a href={p.href}><Icon name="phone" size={18}/> {p.display}</a>)}</span><a data-full-booking href={fullBooking}>Full booking form</a></div>
 </aside>
 <script>
 document.querySelectorAll<HTMLFormElement>('[data-quick-request]').forEach(form=>{

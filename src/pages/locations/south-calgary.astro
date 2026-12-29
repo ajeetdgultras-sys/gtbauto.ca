@@ -8,7 +8,7 @@ import HomeLocation from '../../components/HomeLocation.astro';
 import {services} from '../../lib/content';
 import {brandPages,focusUrl} from '../../lib/focus-pages';
 import {mechanicalPages} from '../../lib/mechanical-pages';
-import {fullAddress,phoneDisplay,phoneHref,email,directionsUrl} from '../../lib/business';
+import {fullAddress,phoneDisplay,phoneHref,email,directionsUrl,phoneText} from '../../lib/business';
 const crumbs=[{label:'South Calgary location'}];
 const title='Auto Repair & European Car Service in South Calgary | GTB AUTO';
 const description='Find GTB AUTO on Macleod Trail SE in South Calgary for European car repair, general auto maintenance, car detailing and washing. Plan your visit.';
@@ -35,12 +35,12 @@ const faqs=[
  ['Do you service vehicles other than European cars?','Yes. GTB AUTO offers general car repair, maintenance, detailing and washing. Confirm your vehicle and service details with the team.'],
  ['Can I arrange multiple services in one visit?','Yes. Select the main service in the appointment form and describe the additional work in the notes so availability can be discussed.'],
  ['How can I get a quote before travelling to the shop?','Call or send an appointment request with the make, model, year and symptoms. Diagnostic or inspection work may be required before a full estimate is possible.'],
- ['What are your opening hours?','Please call '+phoneDisplay+' to confirm opening hours and appointment availability before visiting.'],
+ ['What are your opening hours?','Please call '+phoneText+' to confirm opening hours and appointment availability before visiting.'],
  ['Can I drive to the shop with a serious warning?','If the vehicle may be unsafe, stop in a safe place and arrange appropriate professional assistance. Call the shop to discuss your situation before travelling.']
 ];
 ---
 <Base title={title} description={description} active="contact" breadcrumbs={crumbs} seoImage="hero-european-1880" faqItems={faqs}>
-<PageHero title="Auto repair & car care" accent="in South Calgary." description="European car specialists, mechanical repairs, detailing and car washing at one Macleod Trail SE location." image="hero-european-1880" breadcrumbs={crumbs} requestForm={true} topic="South Calgary location" features={['7330 Macleod Trl SE, Calgary','European and general automotive care','80 years in business']} href="#service-request-form" cta="Request an appointment" secondary="Get directions" secondaryHref={directionsUrl}/>
+<PageHero title="Auto repair & car care" accent="in South Calgary." description="European car specialists, mechanical repairs, detailing and car washing at one Macleod Trail SE location." image="hero-european-1880" breadcrumbs={crumbs} requestForm={true} topic="South Calgary location" features={['7330 Macleod Trl SE, Calgary','European and general automotive care','80+ years of combined technical experience with European cars']} href="#service-request-form" cta="Request an appointment" secondary="Get directions" secondaryHref={directionsUrl}/>
 <ServiceJump links={[{label:'Our location',href:'#calgary-location'},{label:'Services',href:'#local-services'},{label:'Neighbourhoods',href:'#neighbourhoods'},{label:'European makes',href:'#local-brands'},{label:'Seasonal care',href:'#seasonal-visit'},{label:'FAQs',href:'#local-faq'}]}/>
 <HomeLocation showHubLink={false}/>
 <ServiceVisualCards id="local-services" eyebrow="Automotive services" heading="Find the care your vehicle needs." intro="Four service categories from our one Macleod Trail SE workshop." cards={services.map(s=>({title:s.name,body:s.description,image:s.image,href:'/services/'+s.slug+'/',icon:s.icon}))} carousel={true} dark={true} link="/services/" linkLabel="Explore all services"/>

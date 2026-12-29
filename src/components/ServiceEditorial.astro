@@ -2,13 +2,13 @@
 import Icon from './Icon.astro';
 import ServiceDeep from './ServiceDeep.astro';
 import ServiceDecisionGuide from './ServiceDecisionGuide.astro';
-import {phoneHref,phoneDisplay,directionsUrl,fullAddress} from '../lib/business';
+import {phoneHref,phoneDisplay,directionsUrl,fullAddress,phoneNumbers} from '../lib/business';
 const {data,service,book}=Astro.props;
 ---
 <section class="section editorial-overview" id="overview">
  <div class="shell editorial-split">
-  <div class="editorial-visual" data-reveal><img src={'/images/'+data.introImage+'.webp'} width="850" height="650" loading="lazy" alt={service.name+' automotive care illustration'}/><div class="editorial-badge"><strong>80</strong><span>YEARS IN<br/>BUSINESS</span></div><div class="editorial-location"><Icon name="pin" size={21}/> Calgary, Alberta</div></div>
-  <div data-reveal><p class="eyebrow"><span></span> GTB AUTO · {service.name}</p><h2>{data.introHeading}</h2>{data.intro.map((p:string)=><p class="editorial-paragraph">{p}</p>)}<div class="editorial-actions"><a href="#service-request-form" class="button">Request an appointment</a><a href={phoneHref} class="text-link">Call {phoneDisplay}</a></div></div>
+  <div class="editorial-visual" data-reveal><img src={'/images/'+data.introImage+'.webp'} width="850" height="650" loading="lazy" alt={service.name+' automotive care illustration'}/><div class="editorial-badge"><strong>80+</strong><span>YEARS OF COMBINED<br/>EUROPEAN CAR<br/>TECHNICAL EXPERIENCE</span></div><div class="editorial-location"><Icon name="pin" size={21}/> Calgary, Alberta</div></div>
+  <div data-reveal><p class="eyebrow"><span></span> GTB AUTO · {service.name}</p><h2>{data.introHeading}</h2>{data.intro.map((p:string)=><p class="editorial-paragraph">{p}</p>)}<div class="editorial-actions"><a href="#service-request-form" class="button">Request an appointment</a><span class="phone-pair">{phoneNumbers.map(p=><a href={p.href} class="text-link">Call {p.display}</a>)}</span></div></div>
  </div>
 </section>
 <slot name="service-options"/>
@@ -22,7 +22,7 @@ const {data,service,book}=Astro.props;
 <section class="section editorial-local" id="calgary-service">
  <div class="shell local-editorial-grid">
  <div data-reveal><p class="eyebrow"><span></span> South Calgary · Macleod Trail SE</p><h2>{data.localHeading}</h2><p class="editorial-paragraph">{data.local}</p><a href={directionsUrl} target="_blank" rel="noopener" class="text-link">Get directions to GTB AUTO</a></div>
- <div class="local-editorial-card" data-reveal><Icon name="pin" size={31}/><h3>Visit GTB AUTO</h3><address>{fullAddress}</address><a href={phoneHref} class="local-editorial-phone">{phoneDisplay}</a><a href="/contact/" class="button button-dark-outline">Contact &amp; location</a></div>
+ <div class="local-editorial-card" data-reveal><Icon name="pin" size={31}/><h3>Visit GTB AUTO</h3><address>{fullAddress}</address><span class="phone-pair">{phoneNumbers.map(p=><a href={p.href} class="local-editorial-phone">{p.display}</a>)}</span><a href="/contact/" class="button button-dark-outline">Contact &amp; location</a></div>
  </div>
 </section>
 <section class="section editorial-faq" id="service-faq">

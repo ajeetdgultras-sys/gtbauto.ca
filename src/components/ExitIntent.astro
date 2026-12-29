@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import {phoneHref,phoneDisplay} from '../lib/business';
+import {phoneNumbers} from '../lib/business';
 import {services} from '../lib/content';
 import {detailingServices} from '../lib/detailing';
 
@@ -21,7 +21,7 @@ const bookingHref='/book-appointment/'+(params.size?'?'+params.toString():'');
       <h2 id="exit-heading">Before you go,<br/> <em>let’s talk about your car.</em></h2>
       <p id="exit-description">Tell us what your vehicle needs. We’ll help you choose the right service at our Macleod Trail SE location.</p>
       <a class="button exit-book" href={bookingHref}><Icon name="calendar" size={20}/> Request an appointment</a>
-      <a class="exit-call" href={phoneHref}><Icon name="phone" size={18}/> Call {phoneDisplay}</a>
+      <span class="phone-pair">{phoneNumbers.map(p=><a class="exit-call" href={p.href}><Icon name="phone" size={18}/> Call {p.display}</a>)}</span>
       <button type="button" class="exit-continue" data-exit-close>Continue browsing</button>
     </div>
   </div>

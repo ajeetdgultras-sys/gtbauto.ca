@@ -149,3 +149,15 @@
 #service-pricing.editorial-guide{padding-top:18px}
 #service-pricing.editorial-guide .editorial-quote{margin-top:0}
 @media(max-width:700px){.service-jump .shell{gap:0}.service-jump a{padding:11px 8px}#service-pricing{padding-top:28px}}
+
+/* Combined team-experience labels fit on service and About imagery. */
+.experience-overlay,.editorial-badge{max-width:100%;box-sizing:border-box}
+.experience-overlay strong,.editorial-badge strong{white-space:nowrap}
+.experience-overlay span{font-size:clamp(.66rem,1.2vw,.9rem);letter-spacing:.02em}
+.editorial-badge span{font-size:.68rem;letter-spacing:.025em}
+@media(max-width:600px){
+  .experience-overlay{padding:14px 16px;gap:10px}
+  .experience-overlay strong{font-size:clamp(48px,13.2vw,68px)}
+  .editorial-badge strong{font-size:44px}
+  .editorial-badge span{font-size:.61rem}
+}

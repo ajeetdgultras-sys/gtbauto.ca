@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import {decisions} from '../lib/service-decisions';
-import {phoneHref,phoneDisplay} from '../lib/business';
+import {phoneNumbers} from '../lib/business';
 const {slug,id='service-decisions',theme='light'}=Astro.props as {slug:string,id?:string,theme?:'light'|'dark'};
 const data=decisions[slug];
 if(!data)throw new Error('Missing service-specific decision guide: '+slug);
@@ -22,7 +22,7 @@ const imageFor=(choice:typeof data.choices[number])=>{
     <div class="decision-buttons" role="group" aria-label="Choose your service concern">
      {data.choices.map((choice,i)=><button type="button" aria-pressed={i===0?'true':'false'} aria-controls={id+'-choice-'+i} data-decision-choice={i}><span><Icon name={choice.icon} size={26}/></span><strong>{choice.label}</strong><span class="decision-indicator" aria-hidden="true"></span></button>)}
     </div>
-    <div class="decision-help"><p>Unsure which applies?</p><a href={phoneHref}>Call {phoneDisplay}</a></div>
+    <div class="decision-help"><p>Unsure which applies?</p><span class="phone-pair">{phoneNumbers.map(p=><a href={p.href}>Call {p.display}</a>)}</span></div>
    </div>
    <div class="decision-panels" data-decision-panels>
     {data.choices.map((choice,i)=><article class="decision-panel" id={id+'-choice-'+i} data-decision-panel={i}>

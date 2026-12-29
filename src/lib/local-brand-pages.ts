@@ -27,7 +27,7 @@ export const localBrandPages:FocusPage[]=[
  ['Can you diagnose a MINI check-engine warning?','Request an assessment and provide the message, symptoms and any previous diagnostic findings. Testing informs the repair recommendation.'],
  
  ['What about an all-electric MINI?','State the powertrain when booking. Confirm suitability for specific electrical or high-voltage work before bringing the car in.'],
- ['Where is your MINI repair shop?','GTB AUTO is at 7330 Macleod Trl SE, Calgary, AB T2H 0L8. Call 403-334-8473 to confirm the appointment.']
+ ['Where is your MINI repair shop?','GTB AUTO is at 7330 Macleod Trl SE, Calgary, AB T2H 0L8. Call (587) 742-8473 or (403) 334-8473 to confirm the appointment.']
  ],
  pricing:'MINI service costs depend on the model, engine or powertrain, the maintenance items due and whether testing is required. Ask for an estimate for the actual work rather than a generic price for every MINI.',
  factors:['Model, year and powertrain','Maintenance items due','Diagnostic time and findings','Parts specification and availability'],

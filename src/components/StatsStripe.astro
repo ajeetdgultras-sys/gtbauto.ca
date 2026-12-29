@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import {services} from '../lib/content';
 import {detailingServices} from '../lib/detailing';
-const metrics=[{value:80,label:'Years in business',icon:'shield'},{value:services.length,label:'Automotive services',icon:'wrench'},{value:detailingServices.length,label:'Detailing treatments',icon:'sparkles'}];
+const metrics=[{value:80,plus:true,label:'Years of combined European car technical experience',icon:'shield'},{value:services.length,label:'Automotive services',icon:'wrench'},{value:detailingServices.length,label:'Detailing treatments',icon:'sparkles'}];
 ---
 <section class="gtb-impact" id="statistics" aria-labelledby="stats-title">
   <div class="shell impact-inner">
@@ -13,7 +13,7 @@ const metrics=[{value:80,label:'Years in business',icon:'shield'},{value:service
     <div class="impact-metrics">
       {metrics.map((m,i)=><div class="impact-metric" style={'--stat-delay:'+i*130+'ms'}>
         <span class="impact-icon"><Icon name={m.icon} size={28}/></span>
-        <div><strong class="impact-number" aria-label={m.value.toLocaleString('en-CA')}><span aria-hidden="true" data-count={m.value}>{m.value.toLocaleString('en-CA')}</span></strong><p>{m.label}</p></div>
+        <div><strong class="impact-number" aria-label={m.value.toLocaleString('en-CA')+(m.plus?'+':'')}><span aria-hidden="true" data-count={m.value}>{m.value.toLocaleString('en-CA')}</span>{m.plus&&<span class="impact-plus" aria-hidden="true">+</span>}</strong><p>{m.label}</p></div>
         <span class="impact-underline" aria-hidden="true"></span>
       </div>)}
     </div>
@@ -41,13 +41,13 @@ const metrics=[{value:80,label:'Years in business',icon:'shield'},{value:service
   .impact-inner{padding-block:21px 18px;gap:14px}
   .impact-intro{padding-bottom:13px;gap:0}
   .impact-intro h2{font-size:clamp(1.32rem,5.8vw,1.8rem);line-height:1.15}
-  .impact-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:stretch}
+  .impact-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 0;align-items:stretch}
   .impact-metric{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:4px 5px 14px;text-align:center;border-right:1px solid #ffffff40}
-  .impact-metric:last-child{border-right:0}
+  .impact-metric:first-child{grid-column:1/-1;flex-direction:row;justify-content:flex-start;text-align:left;border-right:0;gap:12px;padding:5px 7px 13px}.impact-metric:first-child>div{display:flex;gap:10px;align-items:center}.impact-metric:first-child p{margin-top:0;max-width:190px;font-size:.78rem}.impact-metric:first-child .impact-underline{left:0;width:100%}.impact-metric:last-child{border-right:0}
   .impact-icon{width:37px;height:37px}
   .impact-icon :global(svg){width:22px;height:22px}
   .impact-number{font-size:clamp(2.05rem,9vw,3rem)}
-  .impact-metric p{font-size:clamp(.79rem,3.15vw,.91rem);line-height:1.27;margin-top:5px;overflow-wrap:normal}
+  .impact-metric p{font-size:clamp(.73rem,2.9vw,.88rem);line-height:1.27;margin-top:5px;overflow-wrap:normal}
   .impact-underline{left:10%;width:80%;bottom:1px}
 }
 </style>
